@@ -561,6 +561,7 @@
     font-size:15px; line-height:1.85; color:var(--ink,#201d17);
     margin:0 0 22px; white-space:pre-wrap;
   }
+  #appConfirmMsg{ white-space:pre-wrap; }
   .app-confirm-msg a{ color:var(--vermilion,#9c4a35); font-weight:700; text-decoration:underline; word-break:break-all; }
   .app-confirm-row{display:flex; gap:12px; justify-content:center;}
   .app-confirm-row button{
@@ -1734,6 +1735,10 @@
   .hd-y{ font-size:12.5px; color:var(--ink-soft); }
   .hd-tag{ font-size:12px; color:var(--brass); margin-top:2px; letter-spacing:.06em; }
   /* 今日卡 */
+  .hb-tip{ display:flex; align-items:center; gap:10px; margin:-4px 0 14px; padding:10px 12px; border:1px dashed var(--line-strong); border-radius:12px; font-size:13.5px; line-height:1.6; color:var(--ink); }
+  .hb-tip > span{ flex:1; min-width:0; }
+  .hb-tip button{ flex:0 0 auto; font:inherit; font-size:13px; border:1.5px solid var(--brass); color:var(--brass); background:transparent; border-radius:999px; padding:4px 11px; cursor:pointer; white-space:nowrap; }
+  .hb-tip button.later{ border:0; color:var(--ink-soft); padding:4px 2px; }
   .home-today{ background:#fbf7ee; border:1px solid var(--line-strong); border-radius:14px; padding:12px 14px; margin:0 0 14px; }
   .home-today:empty{ display:none; }
   .ht-row{ display:flex; gap:10px; }
@@ -2621,6 +2626,18 @@
       </div>
       <input type="file" id="importDataFile" accept="application/json" class="hidden">
       <p id="exportImportStatus" style="text-align:center;font-size:12px;color:var(--brass);min-height:18px;margin-top:8px;"></p>
+      <p id="backupLastInfo" style="text-align:center;font-size:12px;color:var(--ink-soft);margin-top:2px;"></p>
+    </div>
+
+    <div class="help-section" id="aboutSection">
+      <h3>關於與回報問題</h3>
+      <p>目前版本：<b id="appVersionText"></b></p>
+      <p style="margin-top:8px;">遇到問題時，先按「複製錯誤資訊」，再貼到回報裡，比較容易查出原因。複製的內容只有版本、手機型號、畫面大小和最近的錯誤訊息，不含你的生辰、問題或 API 金鑰。</p>
+      <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+        <button class="mystic secondary" id="copyDiagBtn" style="flex:1;min-width:140px;">複製錯誤資訊</button>
+        <button class="mystic" id="feedbackBtn" type="button" style="flex:1;min-width:140px;" onclick="window.open(FEEDBACK_URL,'_blank','noopener')">回報問題</button>
+      </div>
+      <p id="diagStatus" style="text-align:center;font-size:12px;color:var(--brass);min-height:18px;margin-top:8px;"></p>
     </div>
   </div>
 </div>
@@ -2653,6 +2670,14 @@
         <label>API Key</label>
         <input type="password" id="chatgptApiKeyInput" placeholder="sk-...">
       </div>
+    </div>
+
+    <div class="help-section">
+      <h3>模型名稱（進階，通常不用改）</h3>
+      <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:8px;">AI 公司會定期淘汰舊模型。如果分析時出現「找不到模型」，到各家官網查目前的模型名稱填進來；留空就用預設值。</p>
+      <div class="field"><label>Claude 模型</label><input type="text" id="claudeModelInput" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="field"><label>Gemini 模型</label><input type="text" id="geminiModelInput" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="field"><label>ChatGPT 模型</label><input type="text" id="chatgptModelInput" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
     </div>
 
     <div class="help-section">
@@ -2746,6 +2771,7 @@
   <div id="homeSection">
     <div id="homeDate" class="home-date"></div>
     <div id="homeToday" class="home-today"></div>
+    <div id="homeBackupTip"></div>
     <div id="homeMine"></div>
     <details id="homeMonthMore" class="home-more hidden">
       <summary>本月完整分析・12 個月走勢表</summary>
@@ -3801,7 +3827,7 @@
         </details>
         <button class="mystic" id="combineBtn" disabled style="width:100%;">❐ 產生整合分析腳本（至少選2筆）</button>
         <button class="mystic secondary" id="combineAiBtn" disabled style="width:100%;margin-top:8px;">🤖 直接請AI分析（需先設定API金鑰）</button>
-        <p id="combineStatus" style="text-align:center;font-size:12.7px;color:var(--brass);min-height:16px;margin:6px 0 0;"></p>
+        <p id="combineStatus" style="text-align:center;font-size:12.7px;color:var(--brass);min-height:16px;margin:6px 0 0;white-space:pre-line;"></p>
         <textarea id="combineOutput" class="hidden" readonly style="width:100%;min-height:200px;font-size:13.2px;line-height:1.7;background:rgba(255,252,240,0.5);border:1px solid var(--line-strong);border-radius:2px;padding:12px;color:var(--ink);font-family:'Noto Sans TC';margin-top:8px;"></textarea>
       </div>
     </div>
@@ -5083,10 +5109,10 @@ function renderZiweiHistory(){
   el.innerHTML = list.map((r,i)=>`
     <div class="hist-item">
       <button class="hist-del" data-idx="${i}" title="刪除">✕</button>
-      <div class="hist-time">${r.timeText}</div>
-      <div class="hist-q">${r.y}/${r.m}/${r.d}　${r.gender==='M'?'男':'女'}命</div>
-      <div class="hist-result">命宮${r.mingZhi}（${r.mingGanZhi}）${r.mainStars}</div>
-      <div class="hist-detail">${r.ju}</div>
+      <div class="hist-time">${escapeHtml(r.timeText)}</div>
+      <div class="hist-q">${escapeHtml(r.y)}/${escapeHtml(r.m)}/${escapeHtml(r.d)}　${r.gender==='M'?'男':'女'}命</div>
+      <div class="hist-result">命宮${escapeHtml(r.mingZhi)}（${escapeHtml(r.mingGanZhi)}）${escapeHtml(r.mainStars)}</div>
+      <div class="hist-detail">${escapeHtml(r.ju)}</div>
       <button class="mystic secondary hist-reload" data-idx="${i}" style="margin-top:8px;">重新載入此命盤</button>
     </div>
   `).join('');
@@ -7514,33 +7540,33 @@ function renderHistory(){
     let body = '';
     if(r.type === '銅錢問卦'){
       body = `
-        <div class="hist-q">${r.question ? '「'+r.question+'」' : '（未填寫問題）'}　<span style="color:var(--brass);font-size:12.1px;">${r.topicLabel||''}</span></div>
-        <div class="hist-result">${r.hexName}${r.changedHexName ? ' → '+r.changedHexName : ''}</div>
-        <div class="hist-detail">${r.movingPositions && r.movingPositions.length ? '動爻：'+r.movingPositions.join('、') : '六爻皆靜'}</div>
+        <div class="hist-q">${r.question ? '「'+escapeHtml(r.question)+'」' : '（未填寫問題）'}　<span style="color:var(--brass);font-size:12.1px;">${escapeHtml(r.topicLabel||'')}</span></div>
+        <div class="hist-result">${escapeHtml(r.hexName)}${r.changedHexName ? ' → '+escapeHtml(r.changedHexName) : ''}</div>
+        <div class="hist-detail">${r.movingPositions && r.movingPositions.length ? '動爻：'+escapeHtml(r.movingPositions.join('、')) : '六爻皆靜'}</div>
       `;
     } else if(r.type === '陽宅方位查詢'){
       body = `
-        <div class="hist-q">${r.identity}居${r.position}</div>
-        <div class="hist-result">${r.hexName}</div>
+        <div class="hist-q">${escapeHtml(r.identity)}居${escapeHtml(r.position)}</div>
+        <div class="hist-result">${escapeHtml(r.hexName)}</div>
       `;
     } else if(r.type === '小六壬速斷'){
       body = `
-        <div class="hist-result">${r.result}</div>
-        <div class="hist-detail">${r.reading||''}</div>
+        <div class="hist-result">${escapeHtml(r.result)}</div>
+        <div class="hist-detail">${escapeHtml(r.reading||'')}</div>
       `;
     } else if(r.type === '紫微流年' || r.type === '紫微大限' || r.type === '紫微命盤' || r.type === '紫微流月'){
       body = `
-        <div class="hist-q">${r.summary}</div>
+        <div class="hist-q">${escapeHtml(r.summary)}</div>
         <div class="hist-detail">來自紫微斗數，可與卦象一起整合分析</div>
       `;
     } else if(r.type === '八字'){
       body = `
-        <div class="hist-q">四柱：${r.summary}</div>
+        <div class="hist-q">四柱：${escapeHtml(r.summary)}</div>
         <div class="hist-detail">來自八字排盤，可與卦象、紫微一起整合分析</div>
       `;
     } else if(r.type === '消法比對'){
       body = `
-        <div class="hist-q">${r.summary}</div>
+        <div class="hist-q">${escapeHtml(r.summary)}</div>
         <div class="hist-detail">來自紫微消法比對，可與卦象、八字一起整合分析</div>
       `;
     }
@@ -7552,7 +7578,7 @@ function renderHistory(){
           <input type="checkbox" class="hist-select" data-idx="${i}" style="width:15px;height:15px;">選取
         </label>` : ''}
         <button class="hist-del" data-idx="${i}" title="刪除">✕</button>
-        <div class="hist-time" style="${canCombine?'margin-left:56px;':''}"><span class="hist-type">${r.type}</span>${roleBadge}${r.timeText}</div>
+        <div class="hist-time" style="${canCombine?'margin-left:56px;':''}"><span class="hist-type">${escapeHtml(r.type)}</span>${roleBadge}${escapeHtml(r.timeText)}</div>
         ${body}
       </div>
     `;
@@ -7586,7 +7612,7 @@ function renderRoleDeleteControl(list){
   row.style.display='block';
   let optionsHtml = roles.map(r=>{
     const count = list.filter(x=>x.role===r).length;
-    return `<option value="${r}">${r}（${count}筆）</option>`;
+    return `<option value="${escapeHtml(r)}">${escapeHtml(r)}（${count}筆）</option>`;
   }).join('');
   if(noRoleCount){
     optionsHtml += `<option value="__NO_ROLE__">（無角色）（${noRoleCount}筆）</option>`;
@@ -8217,11 +8243,14 @@ const BACKUP_KEYS = {
   divinationHistory: 'divination_history_v1',
   objMode: 'ai_obj_mode_v1',
   apiSettings: 'sancai_api_settings_v1',
-  aiResults: 'sancai_ai_results_v1'
+  aiResults: 'sancai_ai_results_v1',
+  me: 'sancai_me_v1',
+  proMode: 'sancai_pro_v1',
+  huaMode: 'sancai_hua_mode'
 };
 document.getElementById('exportDataBtn').addEventListener('click', ()=>{
   const statusEl = document.getElementById('exportImportStatus');
-  const backup = { exportedAt: new Date().toISOString(), app: '三才', version: 1, data: {} };
+  const backup = { exportedAt: new Date().toISOString(), app: '三才', version: 1, appVersion: (typeof APP_VERSION!=='undefined'?APP_VERSION:''), data: {} };
   Object.entries(BACKUP_KEYS).forEach(([label, key])=>{
     const raw = localStorage.getItem(key);
     if(raw === null) return;
@@ -8239,6 +8268,8 @@ document.getElementById('exportDataBtn').addEventListener('click', ()=>{
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
   statusEl.textContent = '✓ 已匯出備份檔，請妥善保存';
+  try{ localStorage.setItem('sancai_last_backup_v1', String(Date.now())); }catch(e){}
+  try{ backupInfoRender(); backupTipRender(); }catch(e){}
 });
 
 document.getElementById('importDataBtn').addEventListener('click', ()=>{
@@ -8299,6 +8330,7 @@ function saveApiSettings(s){
     document.getElementById('claudeApiKeyInput').value = s.claudeKey || '';
     document.getElementById('geminiApiKeyInput').value = s.geminiKey || '';
     document.getElementById('chatgptApiKeyInput').value = s.chatgptKey || '';
+    ['claude','gemini','chatgpt'].forEach(p=>{ const el = document.getElementById(p+'ModelInput'); if(el){ el.value = (s.models||{})[p] || ''; el.placeholder = '預設：' + AI_MODEL_DEFAULTS[p]; } });
     const provider = s.defaultProvider || 'claude';
     document.querySelectorAll('#defaultProviderRow label').forEach(lb=>{
       lb.classList.toggle('active', lb.dataset.provider===provider);
@@ -8320,15 +8352,28 @@ function saveApiSettings(s){
     const geminiKey = document.getElementById('geminiApiKeyInput').value.trim();
     const chatgptKey = document.getElementById('chatgptApiKeyInput').value.trim();
     const defaultProvider = document.querySelector('#defaultProviderRow input:checked').value;
-    saveApiSettings({ claudeKey, geminiKey, chatgptKey, defaultProvider });
+    const models = {}; ['claude','gemini','chatgpt'].forEach(p=>{ const v = (document.getElementById(p+'ModelInput')||{}).value; if(v && v.trim()) models[p] = v.trim(); });
+    saveApiSettings({ claudeKey, geminiKey, chatgptKey, defaultProvider, models });
     document.getElementById('apiSettingsStatus').textContent = '✓ 已儲存';
   });
 })();
 
 /* ===================== AI API 直接呼叫（Claude / Gemini） ===================== */
-const CLAUDE_MODEL = 'claude-sonnet-5';
-const GEMINI_MODEL = 'gemini-3.6-flash';
-const CHATGPT_MODEL = 'gpt-5.1';
+/* 預設模型（2026-11-25 依各家官方文件更新）；使用者可在「API 設定」自訂 */
+const AI_MODEL_DEFAULTS = { claude:'claude-sonnet-5-5', gemini:'gemini-3.8-flash', chatgpt:'gpt-6-sol' };
+function aiModel(p){ const m = (loadApiSettings().models || {})[p]; return (m && String(m).trim()) || AI_MODEL_DEFAULTS[p]; }
+const AI_PROV_NAME = { claude:'Claude', gemini:'Gemini', chatgpt:'ChatGPT' };
+function aiApiError(p, status, errText){
+  const name = AI_PROV_NAME[p], model = aiModel(p), t = String(errText||'');
+  let why;
+  if(status===401 || status===403) why = 'API 金鑰無效、已過期，或沒有使用這個模型的權限。請到「API 設定」確認金鑰。';
+  else if(status===404 || (status===400 && /model/i.test(t))) why = `找不到模型「${model}」，可能已經被淘汰。請到「API 設定」的「模型名稱」改成目前可用的模型（可到 ${name} 官網的模型列表查）。`;
+  else if(status===429) why = '使用額度用完，或短時間內呼叫太多次。請稍後再試，或到官網確認帳戶額度。';
+  else if(status>=500) why = `${name} 的服務暫時忙碌或故障，請過幾分鐘再試。`;
+  else why = '請稍後再試；若一直失敗，可改用「複製提詞」貼到 AI 網頁版。';
+  const e = new Error(`${name} API 錯誤（${status}）：${why}\n\n原始訊息：${t.slice(0,160)}`);
+  e.aiStatus = status; return e;
+}
 
 async function callClaudeAPI(promptText, apiKey){
   const resp = await fetch('https://api.anthropic.com/v1/messages', {
@@ -8340,21 +8385,21 @@ async function callClaudeAPI(promptText, apiKey){
       'anthropic-dangerous-direct-browser-access': 'true'
     },
     body: JSON.stringify({
-      model: CLAUDE_MODEL,
+      model: aiModel('claude'),
       max_tokens: 2000,
       messages: [{ role: 'user', content: promptText }]
     })
   });
   if(!resp.ok){
     const errText = await resp.text().catch(()=> '');
-    throw new Error(`Claude API 錯誤（${resp.status}）：${errText.slice(0,200)}`);
+    throw aiApiError('claude', resp.status, errText);
   }
   const data = await resp.json();
   return data.content.map(b=> b.text || '').join('\n');
 }
 
 async function callGeminiAPI(promptText, apiKey){
-  const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`, {
+  const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(aiModel('gemini'))}:generateContent?key=${encodeURIComponent(apiKey)}`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
@@ -8363,7 +8408,7 @@ async function callGeminiAPI(promptText, apiKey){
   });
   if(!resp.ok){
     const errText = await resp.text().catch(()=> '');
-    throw new Error(`Gemini API 錯誤（${resp.status}）：${errText.slice(0,200)}`);
+    throw aiApiError('gemini', resp.status, errText);
   }
   const data = await resp.json();
   return data.candidates[0].content.parts.map(p=> p.text || '').join('\n');
@@ -8377,13 +8422,13 @@ async function callChatGPTAPI(promptText, apiKey){
       'Authorization': `Bearer ${apiKey}`
     },
     body: JSON.stringify({
-      model: CHATGPT_MODEL,
+      model: aiModel('chatgpt'),
       messages: [{ role: 'user', content: promptText }]
     })
   });
   if(!resp.ok){
     const errText = await resp.text().catch(()=> '');
-    throw new Error(`ChatGPT API 錯誤（${resp.status}）：${errText.slice(0,200)}${resp.status===0?'（可能是瀏覽器CORS限制，OpenAI官方對直接瀏覽器呼叫的支援不像Claude/Gemini完整）':''}`);
+    throw aiApiError('chatgpt', resp.status, errText);
   }
   const data = await resp.json();
   return data.choices.map(c=> c.message.content || '').join('\n');
@@ -8394,13 +8439,13 @@ async function callAI(promptText, provider){
   const useProvider = provider || s.defaultProvider || 'claude';
   if(useProvider === 'claude'){
     if(!s.claudeKey) throw new Error('尚未設定 Claude API Key，請先到右上角「說明・設定」裡的「API 設定」輸入。');
-    return { provider:'claude', model:CLAUDE_MODEL, text: await callClaudeAPI(promptText, s.claudeKey) };
+    return { provider:'claude', model:aiModel('claude'), text: await callClaudeAPI(promptText, s.claudeKey) };
   } else if(useProvider === 'gemini'){
     if(!s.geminiKey) throw new Error('尚未設定 Gemini API Key，請先到右上角「說明・設定」裡的「API 設定」輸入。');
-    return { provider:'gemini', model:GEMINI_MODEL, text: await callGeminiAPI(promptText, s.geminiKey) };
+    return { provider:'gemini', model:aiModel('gemini'), text: await callGeminiAPI(promptText, s.geminiKey) };
   } else {
     if(!s.chatgptKey) throw new Error('尚未設定 ChatGPT API Key，請先到右上角「說明・設定」裡的「API 設定」輸入。');
-    return { provider:'chatgpt', model:CHATGPT_MODEL, text: await callChatGPTAPI(promptText, s.chatgptKey) };
+    return { provider:'chatgpt', model:aiModel('chatgpt'), text: await callChatGPTAPI(promptText, s.chatgptKey) };
   }
 }
 
@@ -8427,10 +8472,10 @@ function renderAiResults(){
       <div class="hist-time">
         <span class="hist-type" style="background:var(--blue,#3a5a8c);">${r.provider==='claude'?'Claude':(r.provider==='gemini'?'Gemini':'ChatGPT')}</span>
         ${r.role? `<span class="hist-role">${escapeHtml(r.role)}</span>` : ''}
-        ${r.timeText}
+        ${escapeHtml(r.timeText)}
       </div>
-      <div class="hist-q">${r.sourceLabel || ''}</div>
-      <div class="hist-detail" style="white-space:pre-wrap;line-height:1.85;">${r.text}</div>
+      <div class="hist-q">${escapeHtml(r.sourceLabel || '')}</div>
+      <div class="hist-detail" style="white-space:pre-wrap;line-height:1.85;">${escapeHtml(r.text)}</div>
       <button class="report-ai-btn" data-idx="${i}" style="margin-top:10px;background:transparent;border:1px solid var(--line-strong);border-radius:10px;padding:4px 12px;font-size:11px;color:var(--paper-dim);cursor:pointer;">⚑ 回報這則內容</button>
     </div>
   `).join('');
@@ -10669,7 +10714,7 @@ function bzShensha(bz){
     add(nm, ks, D[nm][0], D[nm][1]);
   });
   if(BZ_YANGREN[P.day.gan]) add('羊刃', BZ_PK.filter(k=> P[k].zhi===BZ_YANGREN[P.day.gan]), '極端剛強之星：為喜則威權顯赫；為忌時，傳統上與刀械、手術、破財一類的象有關。', '倪師很重視羊刃，常把它和金屬器械、開刀一類的事連在一起看。');
-  if(['庚辰','庚戌','壬辰','戊戌'].includes(P.day.gan+P.day.zhi)) add('魁罡', ['day'], '日柱魁罡，主性格剛烈、果斷、有領導力。', '倪師：魁罡之人不可吃牛肉，否則破格。');
+  if(['庚辰','庚戌','壬辰','戊戌'].includes(P.day.gan+P.day.zhi)) add('魁罡', ['day'], '日柱魁罡，主性格剛烈、果斷、有領導力。', '傳統說法：魁罡最怕刑沖，日主身強較能發揮。');
   const kong = bz.xunKongDay || [];
   add('空亡', BZ_PK.filter(k=> k!=='day' && kong.includes(P[k].zhi)), `日柱旬空在「${kong.join('')}」，落在空亡的那一柱力量減半，主虛而不實。`);
   return out;
@@ -12603,6 +12648,112 @@ function lyIsStock(q){ return !!q && LY_STOCK_RE.test(q); }
 
 /* 節日程式載入後重畫一次日期標題 */
 try{ renderHome(); }catch(e){}
+
+/* 問卦提醒（2026-11-12）：同一天同一題再問、或一天問超過三卦時，溫和提醒，不擋 */
+const LY_LOG_KEY = 'sancai_cast_log_v1';
+function lyLogToday(){ const d = new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function lyLogGet(){ try{ const o = JSON.parse(localStorage.getItem(LY_LOG_KEY)||'null'); if(o && o.day===lyLogToday() && Array.isArray(o.qs)) return o; }catch(e){} return {day:lyLogToday(), qs:[]}; }
+function lyLogAdd(q){ try{ const o = lyLogGet(); o.qs.push(lyNormQ(q)); localStorage.setItem(LY_LOG_KEY, JSON.stringify(o)); }catch(e){} }
+function lyNormQ(q){ return String(q||'').replace(/[\s，。、？！?!,.：:；;「」『』（）()~～…—\-]/g,'').replace(/[嗎呢啊呀吧]/g,''); }
+function lySameQ(a, b){
+  if(!a || !b) return false; if(a===b) return true;
+  if(a.length>=4 && b.length>=4 && (a.includes(b) || b.includes(a))) return true;
+  const bg = t=>{ const m = new Set(); for(let i=0;i<t.length-1;i++) m.add(t.slice(i,i+2)); return m; };
+  const A = bg(a), B = bg(b); if(!A.size || !B.size) return false;
+  let hit = 0; A.forEach(x=>{ if(B.has(x)) hit++; });
+  return hit / Math.min(A.size, B.size) >= 0.7;
+}
+function lyRecastMsg(q){
+  const log = lyLogGet(), n = lyNormQ(q);
+  if(n && log.qs.some(x=> lySameQ(x, n))) return '這件事今天已經問過了。\n\n《易經》蒙卦說：「初筮告，再三瀆，瀆則不告。」同一件事，傳統上以第一卦為準；等情況有變化，或換一個角度，再問比較好。';
+  if(log.qs.length >= 3) return '今天已經問了 ' + log.qs.length + ' 卦。\n\n《禮記》說「卜筮不過三」。問多了，容易只挑自己想聽的那一卦。要不要先放一放，明天再問？';
+  return '';
+}
+let lyRecastPass = false, lyCastOpen = false;
+document.addEventListener('click', e=>{
+  const btn = e.target.closest && e.target.closest('#beginBtn'); if(!btn) return;
+  if(lyRecastPass){ lyRecastPass = false; lyCastOpen = true; return; }
+  const q = (document.getElementById('questionInput')||{}).value || '';
+  try{ if(sancaiLocalCare(q.trim(), (document.getElementById('castNoteInput')||{}).value)) return; }catch(err){}
+  const msg = lyRecastMsg(q); if(!msg){ lyCastOpen = true; return; }
+  e.stopImmediatePropagation(); e.preventDefault();
+  const ok = document.getElementById('appConfirmOkBtn'), no = document.getElementById('appConfirmCancelBtn');
+  const o1 = ok.textContent, o2 = no.textContent; ok.textContent = '還是要問'; no.textContent = '先不問';
+  appConfirm(msg).then(yes=>{ ok.textContent = o1; no.textContent = o2; if(yes){ lyRecastPass = true; btn.click(); } });
+}, true);
+{ const __rcvLog = renderCastVerdict;
+  renderCastVerdict = function(v, origName, chgName){ __rcvLog(v, origName, chgName); try{ if(lyCastOpen){ lyCastOpen = false; lyLogAdd(questionText); } }catch(e){} }; }
+
+/* ===== 長期維運（2026-11-25）：版本號、錯誤紀錄、資料保存、備份提醒 ===== */
+const APP_VERSION = '2026.11.25';
+const FEEDBACK_URL = 'https://github.com/iDrifting/ZenSanCai-app_v1.0/issues';
+const ERRLOG_KEY = 'sancai_errlog_v1';
+function errLogAdd(msg, where){
+  try{
+    const a = JSON.parse(localStorage.getItem(ERRLOG_KEY)||'[]');
+    const tab = (document.querySelector('.bottom-nav .active, [data-tab].active')||{}).dataset;
+    a.push({ t: new Date().toISOString(), v: APP_VERSION, m: String(msg||'').slice(0,300), w: String(where||'').slice(0,120), tab: tab && tab.tab || '' });
+    while(a.length > 20) a.shift();
+    localStorage.setItem(ERRLOG_KEY, JSON.stringify(a));
+  }catch(e){}
+}
+window.addEventListener('error', e=>{ if(e && e.message) errLogAdd(e.message, (e.filename||'').split('/').pop()+':'+e.lineno+':'+e.colno); });
+window.addEventListener('unhandledrejection', e=>{ const r = e && e.reason; errLogAdd('Promise: ' + (r && (r.message||r)) , ''); });
+function diagText(){
+  let errs = []; try{ errs = JSON.parse(localStorage.getItem(ERRLOG_KEY)||'[]'); }catch(e){}
+  const twa = (typeof document!=='undefined' && (document.referrer||'').startsWith('android-app://')) ? '（App）' : '';
+  return [
+    '三才 版本：' + APP_VERSION + twa,
+    '裝置：' + navigator.userAgent,
+    '畫面：' + screen.width + '×' + screen.height + '，視窗 ' + innerWidth + '×' + innerHeight + '，dpr ' + (window.devicePixelRatio||1),
+    '語系：' + navigator.language + '，時區：' + (Intl.DateTimeFormat().resolvedOptions().timeZone||''),
+    '最近錯誤（' + errs.length + '）：',
+    ...(errs.length ? errs.slice(-10).map(x=>{ const d = new Date(x.t), pd = n=> String(n).padStart(2,'0'); const ts = isNaN(d) ? x.t : `${d.getFullYear()}-${pd(d.getMonth()+1)}-${pd(d.getDate())} ${pd(d.getHours())}:${pd(d.getMinutes())}`; return `・${ts} [${x.v}] ${x.m}${x.w?' @'+x.w:''}`; }) : ['・無'])
+  ].join('\n');
+}
+(function(){
+  const v = document.getElementById('appVersionText'); if(v) v.textContent = APP_VERSION;
+  const btn = document.getElementById('copyDiagBtn');
+  if(btn) btn.addEventListener('click', async ()=>{
+    const txt = diagText(), st = document.getElementById('diagStatus');
+    try{ await navigator.clipboard.writeText(txt); if(st) st.textContent = '✓ 已複製，可以貼到回報裡'; }
+    catch(e){ appNotice(escapeHtml(txt).replace(/\n/g,'<br>')); }
+  });
+})();
+/* 請瀏覽器盡量保留本機資料（不會跳出詢問） */
+try{ if(navigator.storage && navigator.storage.persist){ navigator.storage.persisted().then(p=>{ if(!p) navigator.storage.persist().catch(()=>{}); }).catch(()=>{}); } }catch(e){}
+/* 備份提醒：有資料、使用超過 14 天、超過 30 天沒備份時，在今日頁提醒；按「稍後」30 天內不再出現 */
+const BK_LAST = 'sancai_last_backup_v1', BK_SNOOZE = 'sancai_backup_snooze_v1', FIRST_SEEN = 'sancai_first_seen_v1';
+try{ if(!localStorage.getItem(FIRST_SEEN)) localStorage.setItem(FIRST_SEEN, String(Date.now())); }catch(e){}
+function bkNum(k){ try{ return parseInt(localStorage.getItem(k)||'0',10) || 0; }catch(e){ return 0; } }
+function bkHasData(){
+  const n = k=>{ try{ const a = JSON.parse(localStorage.getItem(k)||'[]'); return Array.isArray(a) ? a.length : 0; }catch(e){ return 0; } };
+  return n('ziwei_my_presets_v1') >= 1 || (n('divination_history_v1') + n('ziwei_history_v1') + n('sancai_ai_results_v1')) >= 5;
+}
+function bkDue(){
+  const now = Date.now(), D = 864e5;
+  if(!bkHasData()) return false;
+  if(now - bkNum(FIRST_SEEN) < 14*D) return false;
+  if(now - bkNum(BK_SNOOZE) < 30*D) return false;
+  const last = bkNum(BK_LAST);
+  return !last || now - last > 30*D;
+}
+function backupInfoRender(){
+  const el = document.getElementById('backupLastInfo'); if(!el) return;
+  const last = bkNum(BK_LAST);
+  el.textContent = last ? ('上次備份：' + new Date(last).toLocaleDateString('zh-TW') + '（' + Math.floor((Date.now()-last)/864e5) + ' 天前）') : '這支手機還沒有備份過。';
+}
+function backupTipRender(){
+  const el = document.getElementById('homeBackupTip'); if(!el) return;
+  if(!bkDue()){ el.innerHTML = ''; return; }
+  const last = bkNum(BK_LAST);
+  const msg = last ? `已經 ${Math.floor((Date.now()-last)/864e5)} 天沒備份了。換手機或清除資料時，紀錄會不見。` : '你的命盤和紀錄只存在這支手機裡，建議匯出一份備份。';
+  el.innerHTML = `<div class="hb-tip"><span>${msg}</span><button type="button" onclick="backupNow()">備份</button><button type="button" class="later" onclick="backupLater()">稍後</button></div>`;
+}
+function backupNow(){ const b = document.getElementById('exportDataBtn'); if(b) b.click(); }
+function backupLater(){ try{ localStorage.setItem(BK_SNOOZE, String(Date.now())); }catch(e){} backupTipRender(); }
+try{ backupInfoRender(); backupTipRender(); }catch(e){}
+document.getElementById('helpOpenBtn').addEventListener('click', ()=>{ try{ backupInfoRender(); }catch(e){} });
 
 /* 網址捷徑：?go=cast 開問卦、?go=today 開今日 */
 window.addEventListener('load', ()=>{ try{
