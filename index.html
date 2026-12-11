@@ -5,13 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- 字型樣式表不擋畫面（media=print 載入後才切成 all）：連不到 Google 時先用手機內建字型，不會白畫面；字型到了再換上 -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <meta name="theme-color" content="#f0e8d8">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>三才 — 紫微斗數・卜卦・風水</title>
+<meta name="description" content="三才：紫微斗數、八字、易經六爻問卦、陽宅風水。排盤與紀錄只存在你的手機，不用註冊。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="三才">
+<meta property="og:title" content="三才 — 紫微斗數・八字・問卦・風水">
+<meta property="og:description" content="排命盤、問一卦、看今日。排盤與紀錄只存在你的手機，不用註冊。">
+<meta property="og:url" content="https://idrifting.github.io/ZenSanCai-app_v1.0/">
+<meta property="og:image" content="https://idrifting.github.io/ZenSanCai-app_v1.0/icon-512.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
 <style>
 
   /* ============ 開場動畫 ============ */
@@ -824,16 +834,6 @@
   .sanfang{display:flex;gap:8px;flex-wrap:wrap;font-size:13.2px;color:var(--ink-soft);}
   .sanfang b{color:var(--gold-bright);font-weight:500;}
 
-  .xiaofa-box{
-    border:1px dashed var(--line-strong);
-    border-radius:5px;padding:12px;margin-top:8px;
-    background:rgba(197,168,107,0.05);
-  }
-  .xiaofa-box.hit{border-color:var(--red-bright);background:rgba(168,67,58,0.12);}
-  .xiaofa-box .verdict{font-weight:700;font-family:'Noto Serif TC';margin-bottom:4px;}
-  .xiaofa-box .verdict.yes{color:var(--red-bright);}
-  .xiaofa-box .verdict.no{color:var(--ink-soft);}
-
   /* liunian */
   .lnrow{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;}
   .lnrow .field{flex:1;min-width:120px;margin-bottom:0;}
@@ -847,7 +847,7 @@
   .flypair .from{color:var(--ink-soft);}
   .flypair .to{color:var(--gold-bright);}
 
-  /* xiaofa case studies */
+  /* 風水理論篇的條目卡 */
   .case{
     border-left:2px solid var(--gold);
     padding:10px 14px;margin-bottom:12px;
@@ -1028,7 +1028,7 @@
     font-weight:700;
   }
 
-  /* 進階參考（面相手相經絡對照等，與核心排盤流程無直接關聯的附錄內容） */
+  /* 進階參考（面相、手相、閑宮對照等，與核心排盤流程無直接關聯的附錄內容） */
   .adv-ref{
     margin:28px 0 18px;
     border-top:1px solid rgba(32,29,23,0.12);
@@ -1344,11 +1344,11 @@
     --paper2:#e4d8bd;
     --paper-shadow: rgba(74,58,36,0.1);
     --ink:#3a2f22;
-    --ink-soft:#7d6f58;
+    --ink-soft:#6f624d; /* 2026-12-09：原 #7d6f58，在紙色上對比只有 4.0:1，小字不易讀；加深到 4.9:1 */
     --ink-faint: rgba(58,47,34,0.4);
-    --vermilion:#a8543c;
+    --vermilion:#9c4a35; /* 2026-12-09：原 #a8543c，朱紅底上的米色字只有 4.25:1；加深到 4.9:1 */
     --vermilion-deep:#8a4530;
-    --brass:#8a7248;
+    --brass:#7a6440; /* 2026-12-09：原 #8a7248（3.8:1），加深到 4.6:1 */
     --brass-bright:#a68a54;
     --line: rgba(58,47,34,0.12);
     --line-strong: rgba(58,47,34,0.22);
@@ -1362,7 +1362,7 @@
     --green: #5f7a5e;
     --purple: #7a6a8e;
     --blue: #5c7386;
-    --calm-jade:#5f7a5e;
+    --calm-jade:#536c52; /* 2026-12-09：原 #5f7a5e，青綠按鈕上的米色字只有 4.0:1、紙上的青綠字 3.9:1；加深到 4.7～4.9:1 */
     --paper-dim: var(--ink-soft); /* 修正：此變數原本從未定義，靠瀏覽器容錯繼承矇混，現正式定義以支援深色模式 */
   }
   body{
@@ -1567,6 +1567,19 @@
   .pc-tag.lu{ background:var(--calm-jade); } .pc-tag.ke{ background:#7a6390; } .pc-tag.ji{ background:var(--vermilion); }
   .pc-now{ font-size:13.6px; line-height:1.8; color:var(--ink); margin:6px 0 0; padding:8px 12px; background:rgba(138,114,72,0.08); border-radius:6px; }
   .pc-actions, .vc-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .pc-cg{ display:flex; align-items:baseline; gap:8px; width:100%; margin-top:10px; padding:8px 2px; border:0; border-top:1px dashed var(--line-strong); background:transparent; font:inherit; font-size:13.5px; color:var(--ink-soft); cursor:pointer; text-align:left; }
+  .pc-cg b{ font-family:'Noto Serif TC',serif; font-size:16px; color:var(--ink); }
+  .pc-cg span{ margin-left:auto; font-size:12.5px; color:var(--brass); }
+  .cg-intro{ font-size:13.5px; color:var(--ink-soft); line-height:1.75; margin-bottom:10px; }
+  .cg-res{ text-align:center; }
+  .cg-w{ font-family:'Noto Serif TC',serif; font-weight:900; font-size:38px; color:var(--ink); letter-spacing:.06em; margin:4px 0 6px; }
+  .cg-parts{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px 14px; font-size:12.5px; color:var(--ink-soft); }
+  .cg-parts b{ margin-left:4px; color:var(--ink); font-weight:700; }
+  .cg-verse{ margin:14px auto 10px; padding:12px 0; border-top:1px dashed var(--line-strong); border-bottom:1px dashed var(--line-strong); }
+  .cg-verse p{ font-family:'Noto Serif TC',serif; font-size:17px; line-height:1.9; color:var(--ink); letter-spacing:.08em; }
+  .cg-plain{ text-align:left; font-size:14px; line-height:1.8; color:var(--ink); margin-top:6px; }
+  .cg-note{ text-align:left; font-size:12px; line-height:1.7; color:var(--ink-soft); margin-top:8px; }
+  .cg-res .cg-share{ display:block; width:100%; margin-top:12px; }
   .pc-btn{ flex:1 1 auto; padding:10px 14px; border-radius:20px; border:1px solid var(--calm-jade); background:transparent; color:var(--calm-jade);
     font-size:13.5px; font-weight:600; cursor:pointer; font-family:'Noto Sans TC'; white-space:nowrap; }
   .pc-btn.primary{ background:var(--calm-jade); color:#f2ecd9; }
@@ -1735,6 +1748,14 @@
   .hd-y{ font-size:12.5px; color:var(--ink-soft); }
   .hd-tag{ font-size:12px; color:var(--brass); margin-top:2px; letter-spacing:.06em; }
   /* 今日卡 */
+  .dsp-row{ display:flex; align-items:center; gap:10px; margin-top:10px; flex-wrap:wrap; }
+  .dsp-k{ flex:0 0 4.5em; font-size:14px; color:var(--ink); }
+  .dsp-seg{ flex:1; display:flex; min-width:200px; border:1px solid var(--line-strong); border-radius:10px; overflow:hidden; }
+  .dsp-seg button{ flex:1; font:inherit; font-size:14px; padding:8px 4px; border:0; background:transparent; color:var(--ink-soft); cursor:pointer; }
+  .dsp-seg button + button{ border-left:1px solid var(--line-strong); }
+  .dsp-seg button.on{ background:var(--vermilion); color:#fff; font-weight:700; }
+  .dsp-demo{ margin:8px 0 0 calc(4.5em + 10px); font-family:'Noto Serif TC',serif; font-size:15px; color:var(--ink); }
+  .dsp-note{ font-size:12px; color:var(--ink-soft); margin-top:8px; }
   .hb-tip{ display:flex; align-items:center; gap:10px; margin:-4px 0 14px; padding:10px 12px; border:1px dashed var(--line-strong); border-radius:12px; font-size:13.5px; line-height:1.6; color:var(--ink); }
   .hb-tip > span{ flex:1; min-width:0; }
   .hb-tip button{ flex:0 0 auto; font:inherit; font-size:13px; border:1.5px solid var(--brass); color:var(--brass); background:transparent; border-radius:999px; padding:4px 11px; cursor:pointer; white-space:nowrap; }
@@ -2174,6 +2195,8 @@
   .bz-chip small{ font-family:'Noto Sans TC'; font-weight:400; font-size:10.5px; color:var(--ink-soft); }
   .bz-hero-act{ display:flex; gap:8px; margin-top:12px; }
   .bz-hero-act .pc-btn{ flex:1; }
+  html[data-fs="lg"] .bz-hero-act, html[data-fs="xl"] .bz-hero-act{ flex-wrap:wrap; }
+  html[data-fs="lg"] .bz-hero-act .pc-btn, html[data-fs="xl"] .bz-hero-act .pc-btn{ flex:1 1 100%; }
   .bz-ni-line{ font-size:11.5px; color:#6b5a3a; margin:8px 0 0; line-height:1.7; }
 
   /* 四柱 */
@@ -2437,7 +2460,197 @@
   .sc3-r i{ width:32px; height:32px; flex:0 0 auto; border-radius:50%; background:var(--celadon-deep,#4f7068); color:#f7ead2; display:flex; align-items:center; justify-content:center; font-style:normal; font-family:'Noto Serif TC',serif; font-weight:700; font-size:16px; }
   .sc3-r b{ font-family:'Noto Serif TC',serif; font-size:15px; color:var(--ink); min-width:2.6em; }
   .sc3-r span{ font-size:13px; color:var(--ink-soft); line-height:1.6; }
+  .dst-hint{ font-size:12.6px; line-height:1.7; color:#7a5418; background:rgba(201,164,92,.14); border-radius:8px; padding:8px 10px; margin:8px 0 0; }
+  .bj-list{ list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .bj-list li{ display:flex; gap:10px; align-items:flex-start; font-size:13.4px; line-height:1.7; color:var(--ink-soft); }
+  .bj-list li > b{ flex:0 0 auto; min-width:3.6em; font-family:'Noto Serif TC',serif; color:var(--ink); }
+  .bj-list li > span{ min-width:0; overflow-wrap:anywhere; }
+  .bj-list em{ font-style:normal; display:block; margin-top:3px; }
+  .bj-list em.g{ color:#4f7068; }
+  .bj-list em.w{ color:#9a5a2a; }
+  /* 命盤四欄固定平分：特大字＋360px 時不被最長的星名撐寬，字在格內換行 */
+  .chartgrid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .chartgrid .palace{ min-width:0; overflow-wrap:anywhere; }
+  @media (max-width:380px){ html[data-fs="xl"] .chartgrid .palace .zhi{ font-size:.84em; } }
+  /* ===== 問卦白話答案（2026-12-05） ===== */
+  .topic-auto{ margin:10px 0 2px; padding:10px 12px; border:1px solid var(--line-strong); border-radius:12px; background:#fbf7ee; }
+  .topic-auto .ta-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .topic-auto .ta-lab{ font-size:13px; color:var(--ink-soft); }
+  .topic-auto .ta-hint{ font-size:12px; color:var(--paper-dim,#9a8f7a); }
+  .topic-auto .ta-k{ font-family:'Noto Serif TC'; font-size:17px; color:var(--celadon-deep,#4f7068); }
+  .topic-auto .ta-chg{ margin-left:auto; background:transparent; border:1px solid var(--celadon-deep,#4f7068); color:var(--celadon-deep,#4f7068); border-radius:16px; padding:3px 12px; font-size:12.5px; font-family:inherit; cursor:pointer; white-space:nowrap; }
+  .topic-auto .ta-ang{ font-size:12.5px; color:var(--ink-soft); margin-top:3px; line-height:1.6; }
+  .topic-auto i{ font-style:normal; }
+  .topic-auto .ta-hit{ display:block; font-size:11.5px; color:var(--paper-dim,#9a8f7a); }
+  .topic-auto .ta-seg{ display:flex; gap:8px; margin-top:6px; }
+  .topic-auto .ta-seg .ta-opt{ flex:1 1 0; min-width:0; margin-top:0; }
+  .topic-auto .ta-opt small{ display:block; line-height:1.5; margin-top:2px; }
+  #topicYs{ display:none !important; }
+  #sheetBody .topic-grid{ margin-top:6px; }
+  .cast-lab{ display:block; font-size:12.5px; color:var(--ink-soft); margin:10px 0 4px; }
+  #castMoreWrap{ margin-top:14px; }
+  #step1 #beginBtn{ position:sticky; bottom:calc(var(--ly-navh, 80px) + 10px); z-index:4; box-shadow:0 4px 14px rgba(32,29,23,.18); }
+  .ritual-skip{ text-align:center; font-size:11.5px; color:var(--paper-dim,#9a8f7a); margin:6px 0 0; letter-spacing:.1em; }
+  #ritualTransition{ transition:opacity .3s ease !important; cursor:pointer; }
+  #step2{ transition:opacity .35s ease !important; }
+  button.cast-auto{ display:block; flex:none; width:auto; margin:12px auto 0; padding:8px 18px; }
+  button.cast-auto.hidden{ display:none !important; }
+  .vc-ans{ font-family:'Noto Serif TC'; font-weight:900; font-size:22px; line-height:1.45; letter-spacing:.04em; margin:10px 0 10px; color:var(--ink); overflow-wrap:anywhere; text-wrap:balance; }
+  .vc-ans + .vc-note{ margin:0 0 10px; }
+  #castWhyBlock p, #aiSection .cast-ai-box p, #yongshenSec p.ly-note{ font-size:13.4px !important; line-height:1.85 !important; }
+  #castWhyBlock p.ly-why-lv, #castWhyBlock p.vc-foot, #aiSection .cast-ai-box p.vc-small{ font-size:12px !important; line-height:1.7 !important; color:var(--ink-soft); }
+  .vc-ans.lv5, .vc-ans.lv4{ color:var(--calm-jade); } .vc-ans.lv3, .vc-ans.lv2{ color:#7d5f24; } .vc-ans.lv1{ color:var(--seal,#b5352a); }
+  .vc-main.vc-sm{ gap:12px; }
+  .vc-main.vc-sm b.vc-stamp{ font-size:16px; border-width:2px; padding:1px 8px 2px 10px; border-radius:6px; }
+  .vc-scale{ display:flex; align-items:center; gap:6px; flex:1 1 auto; min-width:0; }
+  .vc-scale em{ font-style:normal; font-size:11px; color:var(--paper-dim,#9a8f7a); flex:0 0 auto; }
+  .vc-main .vc-scale .vc-meter{ flex:1 1 auto; min-width:56px; max-width:126px; }
+  .vc-bec{ font-size:14.5px; line-height:1.85; color:var(--ink); margin:12px 0 0; }
+  .vc-sub{ font-size:12.5px; color:var(--brass); letter-spacing:.1em; margin:12px 0 2px; }
+  .vc-do{ margin:0; padding:0; list-style:none; }
+  .vc-do li{ position:relative; padding-left:18px; font-size:14px; line-height:1.8; color:var(--ink); }
+  .vc-do li::before{ content:'・'; position:absolute; left:2px; color:var(--calm-jade); font-weight:700; }
+  .vc-when b{ display:inline-block; margin-right:8px; color:var(--brass); }
+  .vc-hexl{ margin:12px 0 0; padding-top:10px; border-top:1px dashed var(--line); }
+  .vc-hexl .vc-hk{ font-size:12.5px; color:var(--brass); letter-spacing:.1em; }
+  .vc-hexl p{ font-size:13.6px; line-height:1.8; color:var(--ink); margin:2px 0 0; }
+  .vc-hexl b{ font-family:'Noto Serif TC'; }
+  .vc-hexl small{ display:block; font-size:11.5px; color:var(--paper-dim,#9a8f7a); line-height:1.6; margin-top:2px; }
+  button.vc-link{ display:block; margin:10px 0 0; padding:4px 0; background:none; border:none; color:var(--celadon-deep,#4f7068); font-size:13.5px; font-weight:600; font-family:inherit; cursor:pointer; }
+  body.pro .ly-plain{ display:none !important; }
+  .ly-why-intro{ font-size:13.6px; line-height:1.85; color:var(--ink); margin:4px 0 8px; }
+  .ly-why-lv{ font-size:12px; color:var(--ink-soft); line-height:1.7; margin:8px 0 0; }
+  .reading-section.ly-sub{ margin-top:16px; }
+  .ly-note{ font-size:12.5px; color:var(--ink-soft); line-height:1.75; margin:4px 0 8px; }
+  #yongshenSec .synth-box{ margin-top:14px; }
+  .cast-ai-box{ background:#fbf7ee; border:1px solid var(--line-strong); border-radius:10px; padding:12px; margin:4px 0 12px; }
+  .cast-ai-box.hidden{ display:none !important; }
+  .cast-ai-h{ font-weight:700; font-size:14px; color:var(--ink); margin-bottom:6px; }
+  .cast-ai-h small{ font-weight:400; font-size:11.5px; color:var(--paper-dim,#9a8f7a); margin-left:8px; }
+  .cast-ai-t{ white-space:pre-wrap; font-size:14px; line-height:1.9; color:var(--ink); overflow-wrap:anywhere; }
+  .cast-ai-wait{ font-size:13.5px; color:var(--ink-soft); margin:0; }
+  .cast-ai-err{ font-size:13px; color:var(--seal,#b5352a); white-space:pre-wrap; margin:0; overflow-wrap:anywhere; }
+  #castAiDirectBtn{ width:100%; margin-bottom:10px; }
+  #castAiDirectBtn.hidden{ display:none !important; }
+
+  /* ===== 2026-12-09 全面檢查 ===== */
+  /* 國曆年月日三格原本是瀏覽器預設樣式（21px 高、灰色內陷框、13px 字），是 App 裡唯一沒套樣式的欄位；改成和其他欄位一致，手指也比較好點 */
+  input[type=number]{ width:100%; min-width:0; box-sizing:border-box; min-height:44px; padding:10px 4px;
+    background: rgba(255,252,244,0.5) !important; border:1px solid var(--line-strong) !important; color: var(--ink) !important;
+    border-radius:3px !important; font-size:16px; font-family:'Noto Sans TC',sans-serif; -moz-appearance:textfield; appearance:textfield; }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button{ -webkit-appearance:none; margin:0; }
+  input[type=number]::placeholder{ color: var(--ink-soft); opacity:.75; }
+  input[type=number]:focus{ outline:none; border-color: var(--calm-jade) !important; box-shadow: 0 0 0 3px rgba(95,122,94,0.1) !important; }
+  /* 底部分頁目前所在的那一格：字 11px，原本青綠色對比只有 3.5:1 */
+  .top-tab.active, .top-tab.active .tab-label{ color:#4a6349 !important; }
 </style>
+<script>
+/* ===== 顯示設定（2026-11-25）：字的大小、深色模式 =====
+   放在 <style> 之後、<body> 之前執行，畫面一出來就是正確的大小與顏色，不會閃一下。
+   字級：把所有 px 字級改成 calc(原值 × var(--fs))，切換時不用重新載入。
+   深色：依「亮度反轉、保留色相」換算每一個顏色（樣式表、行內樣式、SVG 顏色屬性），切換時重新載入。 */
+(function(){
+  var FS_KEY = 'sancai_fontsize_v1', TH_KEY = 'sancai_theme_v1';
+  var FS = { std:1, lg:1.15, xl:1.3 };
+  function get(k, d){ try{ return localStorage.getItem(k) || d; }catch(e){ return d; } }
+  var fsSel = get(FS_KEY, 'std'); if(!FS[fsSel]) fsSel = 'std';
+  var thSel = get(TH_KEY, 'light');
+  var dark = thSel === 'dark' || (thSel === 'auto' && !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches));
+  var root = document.documentElement;
+  function applyFs(k){ var f = FS[k] || 1; root.style.setProperty('--fs', f); root.style.setProperty('--fs-cap', (1 + (f - 1) * 0.3).toFixed(3)); root.setAttribute('data-fs', k); }
+  applyFs(fsSel);
+  if(dark){ root.classList.add('sc-dark'); }
+  window.SC_DISPLAY = { fs: fsSel, theme: thSel, dark: dark, FS: FS,
+    setFs: function(k){ if(!FS[k]) return; try{ localStorage.setItem(FS_KEY, k); }catch(e){} this.fs = k; enable(); applyFs(k); },
+    setTheme: function(t){ try{ localStorage.setItem(TH_KEY, t); }catch(e){} location.reload(); } };
+
+  /* ---- 顏色換算 ---- */
+  function hex2rgb(h){ h = h.slice(1); if(h.length === 3 || h.length === 4) h = h.split('').map(function(c){ return c + c; }).join('');
+    return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16), h.length === 8 ? parseInt(h.slice(6,8),16)/255 : 1]; }
+  function parseColor(t){
+    t = t.trim().toLowerCase();
+    if(t === 'white') return [255,255,255,1]; if(t === 'black') return [0,0,0,1];
+    if(t[0] === '#'){ if(!/^#([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(t)) return null; return hex2rgb(t); }
+    var m = t.match(/^rgba?\(([^)]*)\)$/); if(!m) return null;
+    var p = m[1].split(/[\s,\/]+/).filter(Boolean); if(p.length < 3) return null;
+    var a = p.length > 3 ? (p[3].indexOf('%') > 0 ? parseFloat(p[3])/100 : parseFloat(p[3])) : 1;
+    return [parseFloat(p[0]), parseFloat(p[1]), parseFloat(p[2]), isNaN(a) ? 1 : a];
+  }
+  function rgb2hsl(r, g, b){ r/=255; g/=255; b/=255; var mx = Math.max(r,g,b), mn = Math.min(r,g,b), l = (mx+mn)/2, h = 0, s = 0, d = mx - mn;
+    if(d){ s = l > .5 ? d/(2-mx-mn) : d/(mx+mn); h = mx === r ? (g-b)/d + (g<b?6:0) : mx === g ? (b-r)/d + 2 : (r-g)/d + 4; h /= 6; } return [h, s, l]; }
+  function hsl2rgb(h, s, l){ if(!s){ var v = Math.round(l*255); return [v,v,v]; }
+    function f(p, q, t){ if(t<0) t+=1; if(t>1) t-=1; if(t<1/6) return p+(q-p)*6*t; if(t<1/2) return q; if(t<2/3) return p+(q-p)*(2/3-t)*6; return p; }
+    var q = l < .5 ? l*(1+s) : l+s-l*s, p = 2*l-q; return [Math.round(f(p,q,h+1/3)*255), Math.round(f(p,q,h)*255), Math.round(f(p,q,h-1/3)*255)]; }
+  function darkColor(c, kind){
+    if(kind === 'shadow') return 'rgba(0,0,0,' + Math.min(0.85, c[3]*2.4).toFixed(3) + ')';
+    var hsl = rgb2hsl(c[0], c[1], c[2]), L = hsl[2], S = hsl[1], L2, S2 = S;
+    if(kind === 'bg' && c[3] < 1 && c[3] >= 0.3 && L <= 0.3) return 'rgba(0,0,0,' + Math.min(0.85, c[3]*1.3).toFixed(3) + ')';  /* 半透明深色遮罩維持深色 */
+    if(L >= 0.8){ L2 = 0.105 + (L - 0.8) * 0.42; S2 = S * 0.38; }      /* 紙、卡片：深色，原本越亮的稍微淺一點 */
+    else if(L <= 0.25){ L2 = 0.87 - L * 0.4; S2 = S * 0.55; }         /* 墨色文字：轉成米白 */
+    else { L2 = 1 - L; S2 = Math.min(1, S * 0.9); }                    /* 中間色：朱紅、銅、青變亮；淺色底的標籤變深 */
+    var o = hsl2rgb(hsl[0], S2, L2);
+    return c[3] < 1 ? 'rgba(' + o[0] + ',' + o[1] + ',' + o[2] + ',' + (+c[3].toFixed(3)) + ')' : 'rgb(' + o[0] + ',' + o[1] + ',' + o[2] + ')';
+  }
+  var COLOR_RE = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|\b(?:white|black)\b/g;
+  function tx(v, kind){ return v.replace(COLOR_RE, function(m){ var c = parseColor(m); return c ? darkColor(c, kind) : m; }); }
+  function kindOf(p){ return /shadow/.test(p) ? 'shadow' : /^background/.test(p) ? 'bg' : ''; }
+  var COLOR_PROP = /color|background|border|outline|fill|stroke|shadow|caret|column-rule|text-decoration|^--/;
+  var PX_FS = /^\s*-?[\d.]+px\s*$/;
+  function procDecl(st){
+    var props = []; for(var i = 0; i < st.length; i++) props.push(st[i]);
+    for(var j = 0; j < props.length; j++){
+      var p = props[j], v = st.getPropertyValue(p), pr = st.getPropertyPriority(p), nv = v;
+      if(!v) continue;
+      if(p === 'font-size' && PX_FS.test(v)) nv = 'calc(' + v.trim() + ' * var(--fs, 1))';
+      else if(dark && COLOR_PROP.test(p) && /#|rgb|white|black/i.test(v)) nv = tx(v, kindOf(p));
+      if(nv !== v) st.setProperty(p, nv, pr);
+    }
+  }
+  function procRules(rules){ for(var i = 0; i < rules.length; i++){ var r = rules[i]; if(r.cssRules) procRules(r.cssRules); if(r.style) procDecl(r.style); } }
+
+  var extra = document.createElement('style');
+  extra.textContent =
+    /* 命盤格子等擠的地方，字只放大一半，避免爆格 */
+    '.chartgrid,.hp-grid,.dxgrid,.bazi-grid,.liushen-grid{ --fs: var(--fs-cap, 1); }' +
+    'html[data-fs="lg"] .chartgrid .palace .zhi,html[data-fs="xl"] .chartgrid .palace .zhi{ white-space:nowrap; overflow:hidden; letter-spacing:0; }' +
+    'html[data-fs="lg"] .center-info .cname,html[data-fs="xl"] .center-info .cname{ white-space:nowrap; letter-spacing:.02em; }' +
+    'html.sc-dark{ color-scheme: dark; }' +
+    'html.sc-dark img:not(#cardPreviewImg){ filter: brightness(.92); }';
+  document.head.appendChild(extra);
+  if(dark){ var tc = document.querySelector('meta[name="theme-color"]'); if(tc) tc.setAttribute('content', '#1b1915'); }
+
+  /* ---- 行內樣式與 SVG 顏色屬性 ---- */
+  var seen = new WeakMap(), SVG_ATTR = ['fill', 'stroke', 'stop-color', 'flood-color'];
+  function skipSvg(el){ return el.closest && el.closest('mask,filter,clipPath,pattern'); }
+  function procEl(el){
+    if(!el || el.nodeType !== 1) return;
+    var rec = seen.get(el) || {};
+    var st = el.getAttribute('style');
+    if(st && rec.style !== st && !skipSvg(el)){ procDecl(el.style); rec.style = el.getAttribute('style'); }
+    if(dark && el.namespaceURI === 'http://www.w3.org/2000/svg' && !skipSvg(el)){
+      for(var i = 0; i < SVG_ATTR.length; i++){ var a = SVG_ATTR[i], v = el.getAttribute(a);
+        if(v && rec[a] !== v && /#|rgb|white|black/i.test(v)){ var nv = tx(v, ''); rec[a] = nv; if(nv !== v) el.setAttribute(a, nv); } }
+    }
+    seen.set(el, rec);
+  }
+  var SEL = '[style]' + (dark ? ',[fill],[stroke],[stop-color],[flood-color]' : '');
+  function procTree(n){ if(n.nodeType !== 1) return; procEl(n); if(n.querySelectorAll){ var list = n.querySelectorAll(SEL); for(var i = 0; i < list.length; i++) procEl(list[i]); } }
+  /* 預設（淺色、標準字）不做任何處理，第一次調整字級時才啟動，不拖慢一般使用者的開啟速度 */
+  var enabled = false;
+  function enable(){
+    if(enabled) return; enabled = true;
+    for(var k = 0; k < document.styleSheets.length; k++){ try{ procRules(document.styleSheets[k].cssRules); }catch(e){} }
+    procTree(root);
+    new MutationObserver(function(muts){
+      for(var i = 0; i < muts.length; i++){ var m = muts[i];
+        if(m.type === 'childList'){ for(var j = 0; j < m.addedNodes.length; j++) procTree(m.addedNodes[j]); }
+        else procEl(m.target);
+      }
+    }).observe(root, { subtree:true, childList:true, attributes:true, attributeFilter: dark ? ['style'].concat(SVG_ATTR) : ['style'] });
+  }
+  if(dark || fsSel !== 'std') enable();
+})();
+</script>
 
 </head>
 <body>
@@ -2514,6 +2727,16 @@
     <h2>說明與設定</h2>
     <p class="help-sub">紫微斗數・八字・卜卦・風水</p>
 
+    <div class="help-section" id="displaySection">
+      <h3>顯示</h3>
+      <div class="dsp-row"><span class="dsp-k">字的大小</span>
+        <div class="dsp-seg" id="dspFs"><button type="button" data-v="std">標準</button><button type="button" data-v="lg">大</button><button type="button" data-v="xl">特大</button></div></div>
+      <p class="dsp-demo" id="dspDemo">命是天註定，運操之在我。</p>
+      <div class="dsp-row"><span class="dsp-k">外觀</span>
+        <div class="dsp-seg" id="dspTh"><button type="button" data-v="light">淺色</button><button type="button" data-v="dark">深色</button><button type="button" data-v="auto">自動</button></div></div>
+      <p class="dsp-note">「自動」會跟著手機的深色設定。切換外觀會重新載入畫面，資料不會受影響。</p>
+    </div>
+
     <div class="help-section help-name">
       <h3>為什麼叫「三才」</h3>
       <p>《易經・繫辭》：「有天道焉，有人道焉，有地道焉，兼三才而兩之。」三才就是天、人、地，也就是這個 App 的三個部分：</p>
@@ -2540,7 +2763,7 @@
 
     <div class="help-section">
       <h3>命盤（紫微斗數 / 八字）</h3>
-      <p>排完盤先看「人生九宮」：命宮在中間，事業、財運、感情、健康等八個面向圍繞，標出生年（一生）、大限（這十年）、流年（今年）的祿權科忌落在哪裡；點任一格或命盤上任一宮，下方會滑出白話說明。總論、四大面向、完整大限流年、消法等內容收在「深入閱讀」，點了才展開（設定裡可切換成「專業」模式全部展開）。</p>
+      <p>排完盤先看「人生九宮」：命宮在中間，事業、財運、感情、健康等八個面向圍繞，標出生年（一生）、大限（這十年）、流年（今年）的祿權科忌落在哪裡；點任一格或命盤上任一宮，下方會滑出白話說明。總論、四大面向、完整大限流年等內容收在「深入閱讀」，點了才展開（設定裡可切換成「專業」模式全部展開）。</p>
       <p>輸入生辰即可排盤。紫微看十二宮格局與大限流年；八字看四柱十神與大運。兩者用同一組生辰輸入，可以互相切換查看，也可以「＋儲存目前為快捷」把常查的人（自己、家人）存起來，下次一鍵載入。</p>
     </div>
 
@@ -2596,7 +2819,7 @@
 
     <div class="help-section">
       <h3>API 設定</h3>
-      <p>如果想用「🤖 直接請AI分析」功能，需要先貼上你自己的Claude或Gemini API金鑰，只存在這支裝置的瀏覽器裡。設定一次之後就不用再管，這裡只是給你需要修改金鑰時使用的入口。</p>
+      <p>如果想用「🤖 直接請AI分析」功能，需要先貼上你自己的 Claude、Gemini 或 ChatGPT API 金鑰，只存在這支裝置的瀏覽器裡。設定一次之後就不用再管，這裡只是給你需要修改金鑰時使用的入口。</p>
       <button class="mystic" id="apiSettingsOpenBtn" style="width:100%;margin-top:8px;">前往設定 API 金鑰</button>
     </div>
 
@@ -2844,6 +3067,7 @@
           <span id="birthClockHint" class="clock-hint"></span>
         </div>
         <p style="font-size:12.1px;color:var(--paper-dim);margin:6px 0 0;">晚子時（23:00 後）依命理慣例算隔日，農曆日期會自動往後推一天。台灣出生證明上通常有記載出生時間。</p>
+        <p id="solarDstHint" class="dst-hint" style="display:none"></p>
       </div>
     </div>
     <div class="field">
@@ -2892,7 +3116,7 @@
     <div class="summary" id="summaryCells"></div>
     <div class="chartgrid" id="chartGrid"></div>
     <p style="font-size:12.1px;color:var(--paper-dim);margin-top:10px;">
-      點擊任一宮位查看星曜、飛星四化、三方四正與消法對應分析。
+      點任一宮位查看星曜、飛星四化與三方四正。
     </p>
     <div class="legend">
       <span><i class="li-ming"></i>命宮</span>
@@ -2921,7 +3145,7 @@
 
   <section id="domainSec" style="display:none;">
     <h2><span class="num">4</span>四大面向深度解析</h2>
-    <p style="font-size:13.2px;color:var(--brass);margin-top:-6px;">依官祿宮、財帛宮、夫妻宮、疾厄宮的星曜組合與四化自動生成，屬結構性解讀，細節仍需搭配大限流年綜合判斷。</p>
+    <p style="font-size:13.2px;color:var(--brass);margin-top:-6px;">事業、財富、婚姻依官祿宮、財帛宮、夫妻宮的星曜組合與四化自動生成，屬結構性解讀，細節仍需搭配大限流年綜合判斷；健康不從命盤論好壞。</p>
     <div id="domainText"></div>
   </section>
 
@@ -2944,7 +3168,7 @@
   <section id="lnSec" style="display:none;">
     <h2><span class="num">8</span>流年運勢</h2>
     <p style="font-size:13.8px;color:var(--paper-dim);margin-top:-6px;">
-      輸入西元年份，查該年流年干支所引動的「化祿・化權・化科・化忌」飛入哪一宮，並標示流年命宮與流年十二宮，用以比對重大事件（手術、傷病、遷居、離世等）發生的時間點。搭配上方所選大限，即為「大限＋流年疊宮」判讀法。
+      輸入西元年份，查該年流年干支所引動的「化祿・化權・化科・化忌」飛入哪一宮，並標示流年命宮與流年十二宮，也可以用來回顧過去重要的事（搬家、換工作、結婚等）發生在哪一年。搭配上方所選大限，即為「大限＋流年疊宮」判讀法。
     </p>
     <div class="lnrow">
       <div class="field">
@@ -2982,27 +3206,6 @@
   </section>
 
 
-  <section id="xfSec" style="display:none;">
-    <h2><span class="num">9</span>消法比對 — 破相以延壽，刃動以消劫<span class="info-tip">i<span class="info-tip-pop">「消法」是命盤中若有煞星、化忌等徵兆，可透過主動的手術、破相等方式提前釋放這股能量，避免它日後以更劇烈的方式被動應驗。輸入你曾發生過的人生事件，看是否對應到命盤中的煞星或化忌。</span></span></h2>
-    <p style="font-size:13.8px;color:var(--paper-dim);margin-top:-6px;">
-      主動的相應肢體行為（手術、破相、金屬植入等）可提前「消解」命盤煞星／化忌能量，避免其被動應驗。輸入事件與宮位，比對是否命中。
-    </p>
-    <p style="font-size:12.1px;color:var(--brass);line-height:1.7;margin-top:6px;">誠實說明：星曜凶性出自《紫微斗數全書》，但「消法」運作機制是作者個人整合心法，非逐字出自古籍。</p>
-    <div class="grid2">
-      <div class="field">
-        <label>事件描述（例：右膝關節手術）</label>
-        <input type="text" id="xfEvent" placeholder="輸入事件簡述">
-      </div>
-      <div class="field">
-        <label>對應宮位</label>
-        <select id="xfPalace"></select>
-      </div>
-
-    </div>
-    <button class="primary" id="xfBtn">比對消法</button>
-    <div id="xfResult"></div>
-  </section>
-
   <section id="aiCopySec" style="display:none;">
     <h2><span class="num">5</span>複製命盤給 AI 深度解讀</h2>
     <p style="font-size:13.2px;color:var(--brass);margin-top:-6px;">把完整命盤資料整理成文字，複製後可貼給任何 AI 詢問更深入的解讀。</p>
@@ -3017,7 +3220,7 @@
     <details id="bookDetails" class="toolbox">
     <summary><span class="tb-t">古籍星曜查詢</span><span class="tb-s">《紫微斗數全書》《深谷老人紫微星訣》原文</span></summary>
     <p style="font-size:13.8px;color:var(--paper-dim);margin-top:-6px;">
-      彙整自《紫微斗數全書》與《深谷老人紫微星訣》原典，涵蓋十四主星、六吉六煞、祿存天馬、四化總論。可直接搜尋，或從上方「宮位詳析」星曜列表點擊「查原典」直接跳轉對照。
+      彙整自《紫微斗數全書》與《深谷老人紫微星訣》原典，涵蓋十四主星、六吉六煞、祿存天馬、四化總論。可直接搜尋，或從上方「宮位詳析」星曜列表點「查原典」直接跳轉對照。
     </p>
     <div class="field">
       <label>搜尋星曜／關鍵字</label>
@@ -3036,10 +3239,10 @@
 
 
   <details class="adv-ref" id="advRef">
-    <summary>進階參考｜面相・手相・經絡對照</summary>
+    <summary>進階參考｜面相・手相・閑宮</summary>
     <div class="adv-ref-body">
     <p style="font-size:13.8px;color:var(--paper-dim);margin-top:0;">
-      傳統相學與紫微斗數可互為印證，用於補足命盤未盡之處，內容依傳統面相學、手相學及中醫子午流注理論重新整理撰寫，與紫微排盤本身無直接關聯，僅供有興趣時延伸參考。
+      傳統相學與紫微斗數可互為印證，用於補足命盤未盡之處，內容依傳統面相學、手相學重新整理撰寫，與紫微排盤本身無直接關聯，僅供有興趣時延伸參考。
     </p>
     <div class="subsec">
       <h4>面相對照</h4>
@@ -3071,25 +3274,6 @@
       <p style="font-size:13.8px;color:var(--paper-dim);margin-top:10px;">掌紋深淺清濁，相書上也各有不同的參考解讀：紋路清晰者性格多較直率；紋路細密複雜者心思相對細膩；紋路稀疏者性格相對純樸。以上僅為傳統相學參考原則，個體差異仍需綜合判斷。</p>
     </div>
     <div class="subsec" style="margin-top:18px;">
-      <h4>疾厄宮十二經絡與身體部位對照</h4>
-      <p style="font-size:13.8px;color:var(--paper-dim);">中醫子午流注理論以十二地支對應十二經絡運行時辰，紫微斗數十二宮亦以地支為序，兩套系統恰可透過地支相互參照：若某宮煞星密集，可對照下表留意相應經絡與身體部位，作為健康管理的輔助觀察角度，不能取代正規醫療診斷。</p>
-      <table class="combo">
-        <tr><th>宮位</th><th>對應經絡</th><th>參考部位</th></tr>
-        <tr><td>寅</td><td>肺經</td><td>右足</td></tr>
-        <tr><td>卯</td><td>大腸經</td><td>右肋</td></tr>
-        <tr><td>辰</td><td>胃經</td><td>右胸</td></tr>
-        <tr><td>巳</td><td>脾經</td><td>右肩</td></tr>
-        <tr><td>午</td><td>心經</td><td>頭部</td></tr>
-        <tr><td>未</td><td>小腸經</td><td>頭部</td></tr>
-        <tr><td>申</td><td>膀胱經</td><td>左肩</td></tr>
-        <tr><td>酉</td><td>腎經</td><td>左胸</td></tr>
-        <tr><td>戌</td><td>心包經</td><td>左肋</td></tr>
-        <tr><td>亥</td><td>三焦經</td><td>左足</td></tr>
-        <tr><td>子</td><td>膽經</td><td>生殖泌尿</td></tr>
-        <tr><td>丑</td><td>肝經</td><td>膀胱</td></tr>
-      </table>
-    </div>
-    <div class="subsec" style="margin-top:18px;">
       <h4>紫微星系「閑宮」對照（出自《紫微斗數全書》，可直接引用之部分廟旺資訊）</h4>
       <p style="font-size:13.8px;color:var(--paper-dim);">以下8顆星在標註宮位為「閑宮」（力量偏弱），是原書明確記載、可直接引用的片段。完整十四主星十二宮廟旺利陷對照表因版本／流派差異、且未能在筆記中找到完整可信的統一版本，本工具不提供，請自行查閱原典核對，避免誤用不確定的資訊。</p>
       <table class="combo">
@@ -3108,7 +3292,7 @@
   </details>
 
   <footer>
-    此工具依方外人飛星四化排盤法則、倪海廈中醫紫微對應框架與「消法」理論建構，供命理研究參考。<br>
+    此工具依方外人飛星四化排盤法則、倪海廈紫微對應框架建構，供命理研究參考。<br>
     農曆換算資料涵蓋西元1900–2059年；紫微星定位、十二宮四化等核心算法已與作者本人已驗證命盤逐項核對。<br>
     火星／鈴星採常見三合定位法，各派略有出入，實務解盤仍建議與原始命書交叉核對。<br>
     書本內容查詢摘錄自作者上傳之《紫微斗數全書》《深谷老人紫微星訣》，供個人研究對照使用。
@@ -3159,6 +3343,7 @@
           <span id="baziClockHint" class="clock-hint"></span>
         </div>
         <p style="font-size:12.1px;color:var(--paper-dim);margin:6px 0 0;">八字的月柱以「節氣交接的那一刻」為界，出生在交節當天前後時，幾點幾分會決定月柱。出生在夏令時間期間（臺灣 1945–1979 年間部分年份）請先減 1 小時。</p>
+        <p id="baziDstHint" class="dst-hint" style="display:none"></p>
       </div>
       <div class="field">
         <label>性別</label>
@@ -3269,11 +3454,10 @@
       <div class="cast-steps"><span class="on">① 想問什麼</span><span>② 擲銅錢</span><span>③ 看結果</span></div>
       <div class="v2-sec-t" style="margin-top:0">你想問什麼？<small>一事一問，寫具體一點</small></div>
       <textarea id="questionInput" placeholder="例：要不要報名這個課程？"></textarea>
-      <div class="topic-auto hidden" id="topicAuto"></div>
-      <div class="v2-sec-t">看哪一類<small>依問題自動選好，可以改</small></div>
-      <div class="topic-grid" id="topicGrid"></div>
+      <div class="topic-auto" id="topicAuto"></div>
       <div class="topic-gender hidden" id="topicGender"><span>你是</span><button type="button" data-g="M">男生（問女方）</button><button type="button" data-g="F">女生（問男方）</button></div>
       <div class="topic-ys" id="topicYs"></div>
+      <div class="topic-pick hidden" id="topicPick"><div class="topic-grid" id="topicGrid"></div></div>
       <select id="topicSelect" class="vh-select" aria-hidden="true" tabindex="-1">
           <option value="財">財運・投資・買賣（看妻財爻）</option>
           <option value="官">工作・考試・升遷・官司（看官鬼爻）</option>
@@ -3285,15 +3469,15 @@
           <option value="世">自己的事・要不要做（看世爻）</option>
           <option value="父">家人長輩（看父母爻）</option>
         </select>
-      <details class="cast-who" id="castNoteWrap"><summary>想補充的近況（選填）</summary>
-        <textarea id="castNoteInput" placeholder="例如：最近工作量很大、家裡有人住院……寫下來，AI 解讀會更貼近你的處境" style="min-height:56px;margin-top:6px;"></textarea>
-      </details>
-      <details class="cast-who"><summary>幫別人問？</summary>
+      <p class="cast-tip">在心中默念這個問題，再開始擲卦。</p>
+      <button class="mystic" id="beginBtn">開始擲卦</button>
+      <details class="cast-who" id="castMoreWrap"><summary>更多（選填）：補充近況、幫別人問</summary>
+        <label class="cast-lab" for="castNoteInput">想補充的近況</label>
+        <textarea id="castNoteInput" placeholder="例如：最近工作量很大、家裡有人住院……寫下來，AI 解讀會更貼近你的處境" style="min-height:56px;"></textarea>
+        <label class="cast-lab" for="castRoleInput">幫誰問</label>
         <input type="text" id="castRoleInput" placeholder="例：我、老婆、女兒">
         <div id="castRoleQuick" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
       </details>
-      <p class="cast-tip">在心中默念這個問題，誠心專注，再開始擲卦。</p>
-      <button class="mystic" id="beginBtn">開始擲卦</button>
     </div>
   </div>
 
@@ -3332,6 +3516,7 @@
         <rect x="70" y="200" width="60" height="14" rx="4" fill="#c9a45c" opacity="0.5"/>
       </svg>
       <p style="font-family:'Noto Serif TC';color:var(--calm-jade,#5f7a5e);font-size:15px;margin-top:8px;letter-spacing:0.15em;text-align:center;">靜心　誠意　再問</p>
+      <p class="ritual-skip">輕觸可跳過</p>
     </div>
   </div>
 
@@ -3347,9 +3532,9 @@
         <div class="coin" id="coin3"></div>
       </div>
       <div class="progress-dots" id="progressDots"></div>
-      <div class="cast-status" id="castStatus">輕觸銅錢或按下方按鈕，由下而上共擲六次</div>
+      <div class="cast-status" id="castStatus">輕觸銅錢或按下方按鈕，共擲六次</div>
       <button class="mystic" id="tossBtn">擲下銅錢</button>
-      <button type="button" class="ghostlink" id="autoTossBtn" style="display:block;margin:14px auto 0;font-size:12.5px;">一次擲完剩下的爻</button>
+      <button type="button" class="pc-btn cast-auto" id="autoTossBtn">一次擲完剩下的</button>
     </div>
   </div>
 
@@ -3358,6 +3543,23 @@
     <div class="cast-steps"><span class="done">① 想問什麼</span><span class="done">② 擲銅錢</span><span class="on">③ 看結果</span></div>
     <p class="cast-time" id="castTimeDisplay"></p>
     <div id="castVerdict" class="verdict-card"></div>
+
+    <div class="reading-section" id="aiSection">
+      <h3>AI 深度解卦</h3>
+      <div id="castAiBox" class="cast-ai-box hidden"></div>
+      <button class="mystic" id="copyBtn" style="width:100%;margin-bottom:10px;">❐ 複製卦象內容，貼給 AI</button>
+      <p id="copyStatus" style="text-align:center;font-size:12.7px;color:var(--gold-dim);min-height:16px;margin:0 0 10px;"></p>
+      <textarea id="copyOutput" class="hidden" readonly style="min-height:160px;font-size:13.2px;line-height:1.7;"></textarea>
+    </div>
+
+    <div class="v2-sec-t" id="castDeepHead">深入閱讀<small>點標題展開</small></div>
+    <div class="reading-section" id="castWhySec">
+      <h3>為什麼這樣說</h3>
+      <div id="castWhyBlock"></div>
+    </div>
+
+    <div class="reading-section" id="castHexSec">
+      <h3>卦象與原文</h3>
     <div class="hex-pair"><div class="hp-col">
     <div class="arrow-divider hp-l1">本 卦</div>
     <div class="hexagram-display" id="hexDisplay"></div>
@@ -3379,43 +3581,32 @@
 
 
 
-    <div class="reading-section">
+    <div class="reading-section ly-sub">
       <h3>卦德本義</h3>
       <p id="readingStructure"></p>
       <div id="readingCurated"></div>
     </div>
-
-
-    <div class="synth-box">
-      <p id="synthText"></p>
     </div>
-    <div class="v2-sec-t" id="castDeepHead">深入閱讀<small>點標題展開</small></div>
+
     <div class="reading-section" id="yongshenSec">
       <h3>用神分析<span class="info-tip">i<span class="info-tip-pop">「用神」是六爻占卜裡代表「你問的這件事」的那一爻。問財運看財爻、問工作看官爻、問長輩看父母爻……先找到用神，再看它強不強、有沒有被沖剋，才能判斷這件事吉凶如何。</span></span></h3>
       <div id="yongshenBlock"></div>
-    </div>
-
-    <details class="cast-pro" id="castProDetails">
-      <summary>專業排盤：裝卦・六親世應・六神</summary>
-    <div class="reading-section">
-      <h3>裝卦・六親世應</h3>
-      <table class="spirit-table" id="najiaTable"></table>
-    </div>
-    <div class="reading-section">
-      <h3>六神所示<span class="info-tip">i<span class="info-tip-pop">「六神」（青龍、朱雀、勾陳、螣蛇、白虎、玄武）是附加在每一爻上的輔助訊息，代表這件事的「性質」或「氛圍」（比如青龍主和諧喜慶、白虎主驚險波折），本身不主吉凶，要搭配用神一起看。</span></span></h3>
-      <table class="spirit-table" id="spiritTable"></table>
-    </div>
-    </details>
-
-    <div class="reading-section" id="aiSection">
-      <h3>AI 深度解卦</h3>
-      <button class="mystic" id="copyBtn" style="width:100%;margin-bottom:10px;">❐ 產生可複製的卦象內容</button>
-      <p id="copyStatus" style="text-align:center;font-size:12.7px;color:var(--gold-dim);min-height:16px;margin:0 0 10px;"></p>
-      <textarea id="copyOutput" class="hidden" readonly style="min-height:160px;font-size:13.2px;line-height:1.7;"></textarea>
+      <div class="reading-section ly-sub">
+        <h3>裝卦・六親世應</h3>
+        <table class="spirit-table" id="najiaTable"></table>
+      </div>
+      <div class="reading-section ly-sub">
+        <h3>六神所示</h3>
+        <p class="ly-note">六神（青龍、朱雀、勾陳、螣蛇、白虎、玄武）附在每一爻上，說的是事情的性質或氛圍，本身不主吉凶，要搭配用神一起看。</p>
+        <table class="spirit-table" id="spiritTable"></table>
+      </div>
+      <div class="synth-box">
+        <p id="synthText"></p>
+      </div>
     </div>
 
     <div class="action-row">
-      <button class="mystic" id="againBtn">再問一卦</button>
+      <button class="mystic" id="againBtn">問另一件事</button>
     </div>
   </div>
   </div>
@@ -3460,12 +3651,12 @@
     <ol class="steps">
       <li><b style="color:var(--gold-bright)">起例訣：</b>甲乙起青龍，丙丁起朱雀，戊日起勾陳，己日起螣蛇，庚辛起白虎，壬癸起玄武。以占卦當日的日干，依口訣對應到卦的初爻起，依序往上排二、三、四、五、六爻：青龍→朱雀→勾陳→螣蛇→白虎→玄武。</li>
       <li><b style="color:var(--gold-bright)">六神所主口訣：</b>青龍百事盡和諧，朱雀文書公事來，勾陳刑世爭田土，螣蛇怪夢十分乖，白虎主多驚與危，若言玄武失其財。</li>
-      <li><b style="color:var(--gold-bright)">判讀原則：</b>六神本身不主吉凶，是「事物類別」的輔助信息；真正吉凶仍要看該爻是世爻／用神、是否動爻、以及生剋關係（喜忌）。世用臨六神被剋時，該六神代表的凶象才會明顯應驗。</li>
+      <li><b style="color:var(--gold-bright)">判讀原則：</b>六神本身不主吉凶，是「事物類別」的輔助訊息；真正吉凶仍要看該爻是世爻／用神、是否動爻、以及生剋關係（喜忌）。世用臨六神被剋時，該六神代表的凶象才會明顯應驗。</li>
     </ol>
   </section>
 <section>
     <h2><span class="num">4</span>六神臨六親詳解</h2>
-    <p class="lead">六神配上「六親」（官鬼、父母、兄弟、妻財、子孫）會組合出不同的具體信息，是六爻占卦中最實用的判讀依據。可直接搜尋。</p>
+    <p class="lead">六神配上「六親」（官鬼、父母、兄弟、妻財、子孫）會組合出不同的具體訊息，是六爻占卦中最實用的判讀依據。可直接搜尋。</p>
     <div class="field">
       <label>搜尋六神或六親（例：青龍、白虎、官鬼、財爻）</label>
       <input type="text" id="comboSearch" placeholder="輸入關鍵字篩選">
@@ -3621,7 +3812,7 @@
   <section>
     <h2><span class="num">4</span>如何看水</h2>
     <p style="font-size:14.9px;line-height:1.9;">
-      堪輿學看水，傳統上首重清澈甘美、水中有生機（魚蝦悠遊）為佳，水流宜曲折有情、忌直沖直去；水聲宜平和，過於湍急有聲者傳統上視為不吉。觀水的基本原則是站在穴位上望去，水的來去脈絡不宜太過直接顯露。水能聚於明堂前，傳統上視為財氣匯聚之象；然而水質若受污染混濁，則吉氣也隨之打折扣，提醒堪輿之地仍需配合實際環境條件综合判斷。
+      堪輿學看水，傳統上首重清澈甘美、水中有生機（魚蝦悠遊）為佳，水流宜曲折有情、忌直沖直去；水聲宜平和，過於湍急有聲者傳統上視為不吉。觀水的基本原則是站在穴位上望去，水的來去脈絡不宜太過直接顯露。水能聚於明堂前，傳統上視為財氣匯聚之象；然而水質若受污染混濁，則吉氣也隨之打折扣，提醒堪輿之地仍需配合實際環境條件綜合判斷。
     </p>
   </section>
 
@@ -3763,7 +3954,7 @@
       <div class="v2-sec-t" style="margin-top:4px">家人與快捷<small>只存在這支手機</small></div>
       <div id="hubPeople" class="hub-people"></div>
       <div class="v2-sec-t">書庫<small>古籍、小辭典、六神、風水理論</small></div>
-      <div id="glossWrap" class="hidden"></div><div id="srcWrap" class="hidden"></div>
+      <div id="glossWrap" class="hidden"></div><div id="cgWrap" class="hidden"></div><div id="srcWrap" class="hidden"></div>
       <div id="hubLib" class="hub-lib"></div>
       <div class="hub-links">
         <button type="button" class="hub-link" id="hubCelebBtn"><b>名人命盤庫</b><small>160 張可查證命盤，找跟你相像的人</small></button>
@@ -4251,7 +4442,7 @@ function calcChartCore(lunar, yearGan, yearZhi, hourIdx, gender){
   // 陰陽男女 / 大限方向
   const isYangYear = YANG_GAN.includes(yearGan);
   const isYangMale = (gender==='M' && isYangYear) || (gender==='F' && !isYangYear);
-  // 顺行 for 陽男陰女 (isYangMale true 代表 順行判斷簡化: 陽男或陰女順行)
+  // 順行 for 陽男陰女 (isYangMale true 代表 順行判斷簡化: 陽男或陰女順行)
   const daxianForward = isYangMale;
 
   // 建立十二宮資料
@@ -4468,28 +4659,29 @@ function detectSelfTransformations(c){
 }
 
 /* ============ 星曜對應解釋字典 ============ */
+/* 2026-12-09：App 自己寫的說明不把星曜、宮位對應到器官、疾病、傷病或開刀（健康好壞都不說）；古籍原文另見 BOOK_DICT.quote，不動 */
 const STAR_INFO = {
-  "紫微":"帝座，主尊貴、統御、面子與格局。倪氏對應：頭部、神經中樞主導性。",
-  "天機":"善謀、機變、思慮動盪。對應：肝、神經系統之敏感與波動。",
-  "太陽":"主貴、主動、主眼目與名望；化忌時主眼疾、頭部、心血管、與父親／男性長輩緣分。",
-  "武曲":"財星、剛毅果決，主金錢與骨骼肺部；化忌時主財務糾結、胸肺、筋骨損傷。",
-  "天同":"福星，主情緒安逸、消極享受；化忌時主脾胃虛弱、情緒鬱結。",
+  "紫微":"帝座，主尊貴、統御、面子與格局。",
+  "天機":"善謀、機變、思慮動盪。",
+  "太陽":"主貴、主動、主名望與付出；化忌時傳統上提醒與父親／男性長輩的緣分較需經營。",
+  "武曲":"財星、剛毅果決，主金錢與執行力；化忌時主財務糾結。",
+  "天同":"福星，主情緒安逸、消極享受；化忌時情緒容易悶在心裡。",
   "廉貞":"次桃花、囚星，傳統上與意外、官非、情慾有關；化忌時多提醒留意意外與官司糾紛。",
   "天府":"財庫之星，主穩重、包容、理財能力。",
-  "太陰":"主陰柔、田宅、母親／女性緣、財帛暗藏；化忌時主婦科、情緒內耗、房產糾紛。",
-  "貪狼":"多欲多能、桃花、才藝、投機；化忌或逢煞時主慾望失控、肝膽、皮膚問題。",
-  "巨門":"口舌是非之星，主言語、消化系統、暗昧糾紛；化忌時主口舌官非、腸胃疾患。",
-  "天相":"印星，主輔佐、衣食、外貌端正；受煞刑剋時主皮膚、內分泌問題。",
-  "天梁":"蔭星，主庇蔭、清高、醫藥；亦主老人星，對應長壽與慢性調養。",
-  "七殺":"肅殺果決之星，主變動、開創、意外風險；對應呼吸系統、外傷風險。",
-  "破軍":"耗星，主破舊立新、變動劇烈；對應腎、泌尿系統與人生重大轉折。"
+  "太陰":"主陰柔、田宅、母親／女性緣、財帛暗藏；化忌時主情緒內耗、房產糾紛。",
+  "貪狼":"多欲多能、桃花、才藝、投機；化忌或逢煞時主慾望失控。",
+  "巨門":"口舌是非之星，主言語、暗昧糾紛；化忌時主口舌官非。",
+  "天相":"印星，主輔佐、衣食、外貌端正。",
+  "天梁":"蔭星，主庇蔭、清高、醫藥；亦稱老人星，老成持重。",
+  "七殺":"肅殺果決之星，主變動、開創、意外風險。",
+  "破軍":"耗星，主破舊立新、變動劇烈與人生重大轉折。"
 };
 const AUX_INFO = {
-  "擎羊":"刑傷之星，主刀劍、金屬利器、外科手術、關節骨骼損傷、爭鬥。消法：以主動的外科手術／穿刺／金屬植入提前釋放此星能量。",
-  "陀羅":"磨延之星，主拖延糾纏、慢性損耗、暗傷、跌打。消法：主動的物理治療、慢性病灶的提前處置可緩解其磨耗性質。",
-  "火星":"突發之星，主急性、燙傷、發炎、衝動意外。",
-  "鈴星":"陰隱之星，主暗傷、神經性疼痛、積怨。",
-  "地空":"主精神層面的空茫、破財、想法落空；倪氏／佛理觀點可以「真空妙有」化解其虛耗性，不必然為凶。",
+  "擎羊":"刑星，主刀劍、金屬、競爭與爭鬥。",
+  "陀羅":"磨延之星，主拖延糾纏、事情反覆。",
+  "火星":"突發之星，主急躁、衝動、突發的變化。",
+  "鈴星":"陰隱之星，主沉潛、積怨，壓力容易悶在心裡。",
+  "地空":"主精神層面的空茫、破財、想法落空；倪氏／佛理觀點可以「真空妙有」化解其虛耗性，不一定是壞事。",
   "地劫":"主物質層面的耗損、劫財、意外破耗。",
   "祿存":"財祿之星，主衣食無缺、謹慎保守。",
   "天馬":"驛動之星，主奔波遷移、變化速度。",
@@ -4500,44 +4692,31 @@ const AUX_INFO = {
   "左輔":"主助力、輔佐、人脈資源。",
   "右弼":"主助力、暗中扶持、人緣。"
 };
-const PALACE_BODY = {
-  "命宮":"整體體質與先天格局的總樞紐。",
-  "疾厄宮":"直接對應健康、疾病傾向與身體體質的核心宮位。",
-  "身宮":"後天行運的落實之處，常與命宮或其餘五宮疊合，代表人生重心所在。",
-  "官祿宮":"事業、社會角色；若與身宮同宮，此宮之煞刑往往也體現在身體結構（如脊椎、骨架）。",
-  "田宅宮":"不動產與居家環境；倪氏體系中亦與眼、家宅氣場相關聯（本盤即為一例：太陽化忌於田宅宮對應眼疾）。",
-  "父母宮":"與父母緣分、上司長輩關係；亦可觀察頭面部位。",
-  "兄弟宮":"手足緣分，亦可延伸觀察肩臂。",
-  "夫妻宮":"配偶緣分與婚姻品質，亦與腎、生殖系統有隱性對應。",
-  "子女宮":"子女緣分、創造力，亦與下腹部相關。",
-  "財帛宮":"財務狀況與金錢能量。",
-  "遷移宮":"外出運、人際際遇、對宮即命宮之延伸。",
-  "交友宮":"人際關係、部屬緣分。",
-  "福德宮":"精神享受、興趣嗜好、與先天福分厚薄；亦是觀察一個人「內在能量格局」最深層的宮位。"
-};
+/* 健康：不從命盤論好壞、不對應器官或疾病；疾厄宮只當作日常作息與照顧自己的方式（與問卦「健康」、合盤 HP_JIE_NOTE 一致） */
+const ZW_HEALTH_NOTE = '健康這一面，三才不從命盤論好壞，也不把星曜對應到身體部位或疾病。疾厄宮在這裡只當作日常作息與照顧自己的方式來看；身體的狀況，請以醫師的檢查為準。';
 
 /* ============ 書本內容查詢（摘自紫微斗數全書／深谷老人紫微星訣） ============ */
 const BOOK_DICT = {
   "紫微":{source:"紫微斗數全書・形性賦／星垣論", quote:"紫微帝座，生為厚重之容……紫微尊居帝座，專降福祿，而必有輔弼之助，然後方為有臣之君。", summary:"紫微屬土，為北斗帝座，主尊貴、統御、格局氣度。單守而不得左輔右弼，則為「孤君」，一生少助；得輔弼、日月、昌曲、魁鉞則格局極高。忌逢空劫羊陀，主運勢倒陷。"},
   "天機":{source:"紫微斗數全書・形性賦／太陰篇後續", quote:"天機南斗善星，故化氣曰善，佐帝令以行事，解諸凶之逆節。", summary:"屬木，南斗善星，主謀略、應變、宗教哲思。廟旺主善巧靈通，陷地則多思多憂、奔波不定。與巨門、太陰同宮性質更趨波動。"},
-  "太陽":{source:"紫微斗數全書・問太陽所主若何", quote:"太陽星屬火，日之精也。乃造化之表儀，在數主人有貴氣……男作父星，女為夫主。", summary:"主貴氣、名望、眼目與心血管；男命對應父親，女命對應丈夫。居午為「日麗中天」大富貴；落陷加化忌則主眼疾、頭部與心血管問題，並主與男性長輩緣分較弱、操勞不休。"},
-  "武曲":{source:"紫微斗數全書・問武曲星所主為何", quote:"武曲北斗第六星，屬金，乃財帛宮主……性剛果決，有喜有怒，可福可災。", summary:"財星，主剛毅果決、財帛與骨骼肺部；與天府同宮主壽。逢貪狼、破軍不吉，易財來財去；廟旺加化祿化權，出將入相；陷地逢殺，主孤剋破財。"},
-  "天同":{source:"紫微斗數全書・問天同星所主若何", quote:"天同星屬水，乃南方第四星也，為福德宮之主宰……不怕七殺相侵，不怕諸殺同纏。", summary:"福星，主情緒安逸、性情溫和謙遜；十二宮中多論為福，逢殺仍能化解大半。過度安逸則流於消極享受，逢化忌主脾胃虛弱、情緒鬱結。"},
-  "廉貞":{source:"紫微斗數全書・問廉貞所主若何", quote:"廉貞屬火，北斗第五星也。在斗司品秩，在數司權令……觸之不可解其禍，逢之不可測其祥。", summary:"次桃花、囚星，傳統上與意外、官非、情慾與權柄有關；不臨廟旺易生訟事糾紛。遇帝座（紫微）可執掌威權，遇祿存主富貴；化忌則主血光意外、官司刑訟。"},
+  "太陽":{source:"紫微斗數全書・問太陽所主若何", quote:"太陽星屬火，日之精也。乃造化之表儀，在數主人有貴氣……男作父星，女為夫主。", summary:"主貴氣、名望與付出；男命對應父親，女命對應丈夫。居午為「日麗中天」大富貴；落陷加化忌則與男性長輩緣分較弱、操勞不休。"},
+  "武曲":{source:"紫微斗數全書・問武曲星所主為何", quote:"武曲北斗第六星，屬金，乃財帛宮主……性剛果決，有喜有怒，可福可災。", summary:"財星，主剛毅果決、財帛與執行力。逢貪狼、破軍不吉，易財來財去；廟旺加化祿化權，出將入相；陷地逢殺，較易孤立、破財。"},
+  "天同":{source:"紫微斗數全書・問天同星所主若何", quote:"天同星屬水，乃南方第四星也，為福德宮之主宰……不怕七殺相侵，不怕諸殺同纏。", summary:"福星，主情緒安逸、性情溫和謙遜；十二宮中多論為福，逢殺仍能化解大半。過度安逸則流於消極享受，逢化忌則情緒容易悶在心裡。"},
+  "廉貞":{source:"紫微斗數全書・問廉貞所主若何", quote:"廉貞屬火，北斗第五星也。在斗司品秩，在數司權令……觸之不可解其禍，逢之不可測其祥。", summary:"次桃花、囚星，傳統上與意外、官非、情慾與權柄有關；不臨廟旺易生訟事糾紛。遇帝座（紫微）可執掌威權，遇祿存主富貴；化忌時傳統上提醒留意意外與官司糾紛。"},
   "天府":{source:"紫微斗數全書・問天府所主若何", quote:"天府屬土，南斗主令第一星也。為財帛之主宰，在斗司福權之宿，會吉皆為富貴之基。", summary:"財庫之星，主穩重、包容、理財能力；能制擎羊陀羅之凶、化火鈴為福。逢空亡則孤立，餘皆多主吉，是紫微斗數中少數幾乎不論陷弱的星曜。"},
-  "太陰":{source:"紫微斗數全書・問太陰星所主若何", quote:"太陰乃水之精，為田宅主，化富，與日為配……男為妻宿，又作母星。", summary:"主陰柔、田宅、財帛暗藏；男命對應妻子，對應母親。廟旺（酉戌亥子丑）主富貴聰穎；落陷加煞主婦科、情緒內耗、房產糾紛，與化忌同宮尤忌。"},
-  "貪狼":{source:"紫微斗數全書・問貪狼所主若何", quote:"貪狼北斗解厄之神，第一星也。屬水，化氣為桃花……乃主禍福之神，遇吉則主富貴，遇凶則主虛浮。", summary:"多欲多能之星，主桃花、才藝、投機與應變；入廟可為祥可為禍，會火鈴反主富貴（火貪格）。逢羊陀主皮膚痔疾，逢化忌則慾望失控、糾纏不清。"},
-  "巨門":{source:"紫微斗數全書・問巨門所主若何", quote:"巨門屬水金，北斗第二星也，為陰精之星，化氣為暗……在身命一生招口舌之非。", summary:"是非之曜，主口舌、暗昧、消化系統；十二宮中若無廟旺照臨則到處為災、奔波勞碌。與太陽同宮吉凶參半，逢七殺主傷；化忌尤主口舌官非、腸胃疾患。"},
-  "天相":{source:"紫微斗數全書・問天相星所主若何", quote:"天相屬水，南斗第五星也。為司爵之宿，為福善，化氣曰印……不隨惡而變志，不因殺而改移。", summary:"印星，主輔佐、衣食、外貌端正、正直誠信；十二宮中多主祥福，是少數不隨煞星輕易變質的星曜。與昌曲左右會合，位至公卿；受羊陀火鈴刑剋則主皮膚、內分泌問題。"},
-  "天梁":{source:"紫微斗數全書・問天梁星所主若何", quote:"天梁屬土，南斗第二星也。司壽化氣為蔭為福壽，乃父母之主……臨事果決，蔭於身福及子孫。", summary:"蔭星，主庇蔭、清高、壽考、醫藥；性情磊落、厚重溫謙。逢太陽於福德三合，主聲名顯達；逢貪狼、巨門同度則亂禮敗俗，宜僧道清修。"},
+  "太陰":{source:"紫微斗數全書・問太陰星所主若何", quote:"太陰乃水之精，為田宅主，化富，與日為配……男為妻宿，又作母星。", summary:"主陰柔、田宅、財帛暗藏；男命對應妻子，對應母親。廟旺（酉戌亥子丑）主富貴聰穎；落陷加煞主情緒內耗、房產糾紛，與化忌同宮尤忌。"},
+  "貪狼":{source:"紫微斗數全書・問貪狼所主若何", quote:"貪狼北斗解厄之神，第一星也。屬水，化氣為桃花……乃主禍福之神，遇吉則主富貴，遇凶則主虛浮。", summary:"多欲多能之星，主桃花、才藝、投機與應變；入廟可為祥可為禍，會火鈴反主富貴（火貪格）。逢化忌則慾望失控、糾纏不清。"},
+  "巨門":{source:"紫微斗數全書・問巨門所主若何", quote:"巨門屬水金，北斗第二星也，為陰精之星，化氣為暗……在身命一生招口舌之非。", summary:"是非之曜，主口舌、暗昧；十二宮中若無廟旺照臨則到處為災、奔波勞碌。與太陽同宮吉凶參半；化忌尤主口舌官非。"},
+  "天相":{source:"紫微斗數全書・問天相星所主若何", quote:"天相屬水，南斗第五星也。為司爵之宿，為福善，化氣曰印……不隨惡而變志，不因殺而改移。", summary:"印星，主輔佐、衣食、外貌端正、正直誠信；十二宮中多主祥福，是少數不隨煞星輕易變質的星曜。與昌曲左右會合，位至公卿。"},
+  "天梁":{source:"紫微斗數全書・問天梁星所主若何", quote:"天梁屬土，南斗第二星也。司壽化氣為蔭為福壽，乃父母之主……臨事果決，蔭於身福及子孫。", summary:"蔭星，主庇蔭、清高、醫藥；性情磊落、厚重溫謙。逢太陽於福德三合，主聲名顯達；逢貪狼、巨門同度則亂禮敗俗，宜僧道清修。"},
   "七殺":{source:"紫微斗數全書・問七殺星所主若何", quote:"七殺南斗第六星也，屬火金。乃斗中之上將，實成敗之孤辰……在命宮若限不扶夭折，在官祿得地，化禍為祥。", summary:"肅殺果決之星，主變動、開創與意外風險；遇紫微則化權降福，遇火鈴則長其殺威。身命二宮逢之定歷艱辛，需搭配吉星化解，方能轉為開創格局。"},
-  "破軍":{source:"紫微斗數全書・問破軍所主若何", quote:"破軍屬水，北斗第七星也……在天為殺氣，在數為耗星，故化氣曰耗。主人暴凶狡詐，其性奸猾。", summary:"耗星，主破舊立新、變動劇烈、人生重大轉折；六甲六癸生人合格主富貴。逢天梁可制其惡、逢天祿可解其狂；陷地加殺則主殘疾、不守祖業。"},
-  "擎羊":{source:"紫微斗數全書・問擎羊星所主若何", quote:"擎羊北斗之助星。守身命性粗行暴，孤單，視親為疏，翻恩為怨。入廟性剛果決，機謀好勇，主權貴。", summary:"刑星，主刀劍、金屬、外傷手術、爭鬥、骨骼關節損傷。入廟（辰戌丑未）反主權貴果決；居卯酉陷地則刑剋極甚。消法觀點：以主動的外科手術、金屬植入等「刃」性行為可提前釋放此星能量。"},
-  "陀羅":{source:"紫微斗數全書・問陀羅星所主若何", quote:"陀羅北斗之助星。守身命心行不正，暗淚長流，性剛威猛，作事進退。橫成橫破，飄蕩不定。", summary:"磨延之星，主拖延糾纏、慢性損耗、暗傷。辰戌丑未生人為福，居疾厄主暗疾纏綿。消法觀點：主動的物理治療、慢性病灶提前處置，可緩解其磨耗性質。"},
-  "火星":{source:"紫微斗數全書・問火星所主若何", quote:"火星大殺將，南斗號殺神……性氣亦沉毒，剛強出眾人，若得貪狼會，旺地貴無倫。", summary:"突發之星，主急性意外、燙傷、發炎、衝動；與貪狼同宮反成「火貪格」主富貴權威。三方無殺破，中年後始興；陷地加羊陀，主刑剋災病。"},
-  "鈴星":{source:"紫微斗數全書・問鈴星所主若何", quote:"鈴星乃南斗助星也……值人身命者，性格亦沉吟，形貌多異類，威勢有聲名，若與貪狼會，指日立邊庭。", summary:"陰隱之星，主暗傷、神經性疼痛、積怨；與貪狼同宮同樣可成貴格。陷地加羊陀，其刑不清，主孤單棄祖、殘傷帶疾。"},
-  "地空":{source:"紫微斗數全書・問天空地劫所主若何（原文以「天空」與地劫並論）", quote:"二星守身命，遇吉則吉，遇凶則凶……大抵二星俱不宜見，定主破財，二限逢之必凶。", summary:"主精神層面的空茫、想法落空、意念難以落實。傳統多視為不宜之星；惟方外人消法框架特別提醒：地空與地劫為性質不同的二星，不宜混談——地空可透過「真空妙有」之佛理視角化解其虛耗性，未必然為凶，反而可轉為看破放下的契機。"},
-  "地劫":{source:"紫微斗數全書・問天空地劫所主若何（原文與天空並論，此處取其論劫財耗損之性質）", quote:"二星守身命，遇吉則吉，遇凶則凶……大抵二星俱不宜見，定主破財，二限逢之必凶。", summary:"主物質層面的耗損、劫財、意外破耗，性質較地空更偏向具體的財物損失與意外破敗。方外人消法框架強調地劫與地空須分別看待，不可視為同一星曜的兩種寫法。"},
+  "破軍":{source:"紫微斗數全書・問破軍所主若何", quote:"破軍屬水，北斗第七星也……在天為殺氣，在數為耗星，故化氣曰耗。主人暴凶狡詐，其性奸猾。", summary:"耗星，主破舊立新、變動劇烈、人生重大轉折；六甲六癸生人合格主富貴。逢天梁可制其惡、逢天祿可解其狂；陷地加殺則變動更大、不易守成。"},
+  "擎羊":{source:"紫微斗數全書・問擎羊星所主若何", quote:"擎羊北斗之助星。守身命性粗行暴，孤單，視親為疏，翻恩為怨。入廟性剛果決，機謀好勇，主權貴。", summary:"刑星，主刀劍、金屬、競爭與爭鬥。入廟（辰戌丑未）反主權貴果決；居卯酉陷地則衝突的傾向較重，做事宜放慢。"},
+  "陀羅":{source:"紫微斗數全書・問陀羅星所主若何", quote:"陀羅北斗之助星。守身命心行不正，暗淚長流，性剛威猛，作事進退。橫成橫破，飄蕩不定。", summary:"磨延之星，主拖延糾纏、事情反覆。辰戌丑未生人為福。"},
+  "火星":{source:"紫微斗數全書・問火星所主若何", quote:"火星大殺將，南斗號殺神……性氣亦沉毒，剛強出眾人，若得貪狼會，旺地貴無倫。", summary:"突發之星，主急躁、衝動、突發的變化；與貪狼同宮反成「火貪格」主富貴權威。三方無殺破，中年後始興；陷地加羊陀，衝動的傾向較重，宜放慢。"},
+  "鈴星":{source:"紫微斗數全書・問鈴星所主若何", quote:"鈴星乃南斗助星也……值人身命者，性格亦沉吟，形貌多異類，威勢有聲名，若與貪狼會，指日立邊庭。", summary:"陰隱之星，主沉潛、積怨；與貪狼同宮同樣可成貴格。陷地加羊陀，壓力較易悶在心裡，宜多留意身心調適。"},
+  "地空":{source:"紫微斗數全書・問天空地劫所主若何（原文以「天空」與地劫並論）", quote:"二星守身命，遇吉則吉，遇凶則凶……大抵二星俱不宜見，定主破財，二限逢之必凶。", summary:"主精神層面的空茫、想法落空、意念難以落實。傳統多視為不宜之星；但地空與地劫是性質不同的二星，不宜混談——地空可透過「真空妙有」之佛理視角化解其虛耗性，不一定是壞事，反而可轉為看破放下的契機。"},
+  "地劫":{source:"紫微斗數全書・問天空地劫所主若何（原文與天空並論，此處取其論劫財耗損之性質）", quote:"二星守身命，遇吉則吉，遇凶則凶……大抵二星俱不宜見，定主破財，二限逢之必凶。", summary:"主物質層面的耗損、劫財、意外破耗，性質較地空更偏向具體的財物損失與意外破敗。地劫與地空須分別看待，不可視為同一星曜的兩種寫法。"},
   "祿存":{source:"紫微斗數全書・問祿存星所主若何", quote:"祿存北斗第三星，真人之宿，主人貴爵，掌人壽基。帝相扶之施權，日月得之增輝。", summary:"財祿之星，主衣食無缺、謹慎保守；十二宮中以身命、田宅、財帛為要，主富。獨守而無吉化，則僅為「看財奴」，需搭配其餘吉星方能真正發揮權柄。"},
   "天馬":{source:"紫微斗數全書・問天馬星所主若何", quote:"諸宮各有制化，如身命臨之謂之驛馬。喜祿存、紫府、昌曲，守照為吉。", summary:"驛動之星，主奔波、遷移、變化速度。與祿存同宮為「祿馬交馳」，主發財於遠方；遇陀羅為「折足馬」、遇化忌為「病馬」，皆主不順。"},
   "天魁天鉞":{source:"紫微斗數全書・問天魁天鉞星所主若何", quote:"魁鉞斗中司科之星，入命坐貴向貴，或得左右吉聚無不富貴……若遇大難，必得貴人成就扶助。", summary:"天魁為陽貴人（主公開助力），天鉞為陰貴人（主暗中扶持）。二星迭守身命，主少年得貴人提攜；遇大難亦能逢凶化吉。"},
@@ -4548,7 +4727,7 @@ const BOOK_DICT = {
   "化祿":{source:"紫微斗數全書・問化祿星所主若何", quote:"祿為福德之神。守身命官祿之位，科權相逢必作大臣之職。小限逢之主進財入仕之喜。", summary:"四化之一，主福澤財祿的顯化；與科權同會，格局更高。逢羊陀火忌沖照亦不為大害，是四化中性質最溫和的一顆。"},
   "化權":{source:"紫微斗數全書・問化權星所主若何", quote:"權星掌判生殺之神。守身命科祿相逢出將入相……大限十年，必然遂志。", summary:"主權柄、掌控力、決斷力的顯化；與化科化祿相逢，主文章冠世、位高權重。逢羊陀耗煞劫空，則易招是非官非。"},
   "化科":{source:"紫微斗數全書・問化科星所主若何", quote:"科星上界應試，主掌文墨之星。守身命權祿相逢宰臣之貴。", summary:"主名譽、文墨、貴人提攜的顯化；即使逢惡曜同宮，仍多主為文章秀士、群英師範，性質偏向精神與名聲層面。"},
-  "化忌":{source:"紫微斗數全書・問化忌星所主若何", quote:"忌為多管之神。守身命一生不順，小限逢之一年不足，大限十年悔吝……文人不耐久，武人縱有官災口舌不妨。", summary:"四化中性質最需留意者，主糾結、阻滯、多管閒事引來的困擾；落於何宮即該領域最需主動調理之處。方外人消法框架主張：以對應性質的主動作為（如手術、破相）可提前釋放化忌能量，避免其被動應驗。"}
+  "化忌":{source:"紫微斗數全書・問化忌星所主若何", quote:"忌為多管之神。守身命一生不順，小限逢之一年不足，大限十年悔吝……文人不耐久，武人縱有官災口舌不妨。", summary:"四化中性質最需留意者，主糾結、阻滯、多管閒事引來的困擾；落於何宮即該領域最需主動調理之處。"}
 };
 
 const BOOK_CATEGORY_KEYS = {
@@ -4636,11 +4815,52 @@ document.querySelectorAll('#genderRow label').forEach(lb=>{
 
 /* ============ 個人快捷（存於本機 localStorage，不寫入原始碼） ============ */
 const PRESET_KEY = 'ziwei_my_presets_v1';
+/* 讀取本機資料（2026-12-09）：格式不對（舊版、匯入的備份、寫到一半）時當成空的，
+   不讓整個 App 停擺（實測：家人快捷被寫成物件時，啟動就報錯，後面的程式全部沒載入）。 */
+function lsArr(key, ok){
+  try{
+    const v = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(v) ? v.filter(x=> x && typeof x === 'object' && !Array.isArray(x) && (!ok || ok(x))) : [];
+  }catch(e){ return []; }
+}
+function lsObj(key){
+  try{ const v = JSON.parse(localStorage.getItem(key)); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }catch(e){ return {}; }
+}
+/* 寫入本機資料：存不下時提醒一次（舊版是默默失敗，資料就這樣不見） */
+var lsFullWarned = false;
+function lsFullWarn(){
+  if(lsFullWarned) return; lsFullWarned = true;
+  setTimeout(()=>{ try{ appNotice('這支手機給三才的儲存空間滿了，剛才的資料沒有存到。\n請先到「說明・設定」匯出備份，再到「我的」清掉一些舊的紀錄或 AI 解讀。'); }catch(e){} }, 0);
+}
+function lsSet(key, str){
+  try{ localStorage.setItem(key, str); return true; }catch(e){ lsFullWarn(); return false; }
+}
+/* 清單（紀錄、AI 結果）存不下時，從最舊的開始少存，至少保留 keepMin 筆，並告訴使用者 */
+var lsTrimWarned = false;
+function lsSaveList(key, list, keepMin){
+  const min = keepMin || 1;
+  let n = list.length;
+  for(;;){
+    try{
+      localStorage.setItem(key, JSON.stringify(n === list.length ? list : list.slice(0, n)));
+      if(n < list.length && !lsTrimWarned){
+        lsTrimWarned = true;
+        const cut = list.length - n;
+        setTimeout(()=>{ try{ appNotice('手機給三才的儲存空間快滿了，已自動移除最舊的 ' + cut + ' 筆紀錄，新的這筆有存到。\n建議到「說明・設定」匯出備份。'); }catch(e){} }, 0);
+      }
+      return n;
+    }catch(e){
+      if(n <= min){ lsFullWarn(); return -1; }
+      n = Math.max(min, Math.floor(n * 0.8));
+    }
+  }
+}
+function PRESET_OK(p){ return typeof p.date === 'string' && /^\d{3,4}-\d{1,2}-\d{1,2}/.test(p.date); }
 function loadPresets(){
-  try{ return JSON.parse(localStorage.getItem(PRESET_KEY)) || []; }catch(e){ return []; }
+  return lsArr(PRESET_KEY, PRESET_OK);
 }
 function savePresets(list){
-  try{ localStorage.setItem(PRESET_KEY, JSON.stringify(list)); }catch(e){}
+  lsSet(PRESET_KEY, JSON.stringify(list));
 }
 function renderCastRoleQuick(){
   const wrap = document.getElementById('castRoleQuick');
@@ -4716,9 +4936,9 @@ renderPresetButtons();
 
 /* ============ 我的本月看板：打開App直接看到「我」這個月的流年、流月 ============ */
 function myKey(){ return 'sancai_me_v1'; }
-function loadMe(){ try{ return JSON.parse(localStorage.getItem(myKey())); }catch(e){ return null; } }
-function saveMe(p){ try{ if(p) localStorage.setItem(myKey(), JSON.stringify(p)); else localStorage.removeItem(myKey()); }catch(e){} }
-const MM_PALACE_HINT = {"命宮":"自身狀態","兄弟宮":"手足同輩","夫妻宮":"感情伴侶","子女宮":"子女晚輩","財帛宮":"金錢收支","疾厄宮":"身體作息","遷移宮":"外出與對外互動","交友宮":"朋友人際","官祿宮":"工作事業","田宅宮":"家庭居所","福德宮":"心情與精神","父母宮":"長輩與文書"};
+function loadMe(){ try{ const v = JSON.parse(localStorage.getItem(myKey())); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : null; }catch(e){ return null; } }
+function saveMe(p){ if(p) lsSet(myKey(), JSON.stringify(p)); else { try{ localStorage.removeItem(myKey()); }catch(e){} } }
+const MM_PALACE_HINT = {"命宮":"自身狀態","兄弟宮":"手足同輩","夫妻宮":"感情伴侶","子女宮":"子女晚輩","財帛宮":"金錢收支","疾厄宮":"日常作息","遷移宮":"外出與對外互動","交友宮":"朋友人際","官祿宮":"工作事業","田宅宮":"家庭居所","福德宮":"心情與精神","父母宮":"長輩與文書"};
 /* 化忌入該宮時，可以具體做的事（務實、不恐嚇） */
 const MM_ACT_JI = {"命宮":"作息放慢，重要決定多想一晚再定","兄弟宮":"與手足同輩少有金錢往來，有話好好說","夫妻宮":"多傾聽少爭辯，重要約定先講清楚","子女宮":"多陪伴子女晚輩，留意其安全與情緒","財帛宮":"大額支出與投資先緩一緩，簽約多看一次條款","疾厄宮":"規律作息，身體有不適就及早檢查","遷移宮":"外出交通多留意，出遠門預留時間","交友宮":"借貸、作保先婉拒，合作條件寫清楚","官祿宮":"把工作細節與文件做紮實，避免衝動換跑道","田宅宮":"居家安全與修繕先處理，買賣房產再評估","福德宮":"給自己留空檔休息，少熬夜、少鑽牛角尖","父母宮":"多關心長輩，文件合約仔細核對"};
 /* 化祿入該宮時，適合把握的事 */
@@ -5051,7 +5271,7 @@ function renderHepanPreview(){
   if(!r) return;
   box.innerHTML = `<div class="mm-topic-box" style="margin:0 0 8px;">
     <div class="mm-sub" style="font-size:13.5px;">四化互飛重點</div>
-    ${r.rows.map(x=>`<div class="mm-row" style="font-size:13px;"><span class="k">${x.from}→${x.to}</span>化${x.tag}（${x.star}）入<b>${x.pal?x.pal.name:'—'}</b>${x.pal?`<small style="color:var(--ink-soft);">・${x.tag==='祿'?'在對方「'+MM_PALACE_HINT[x.pal.name]+'」上多給予':'對對方「'+MM_PALACE_HINT[x.pal.name]+'」較牽掛或有壓力'}</small>`:''}</div>`).join('')}
+    ${r.rows.map(x=>`<div class="mm-row" style="font-size:13px;"><span class="k">${escapeHtml(x.from)}→${escapeHtml(x.to)}</span>化${x.tag}（${x.star}）入<b>${x.pal?x.pal.name:'—'}</b>${x.pal?`<small style="color:var(--ink-soft);">・${x.tag==='祿'?'在對方「'+MM_PALACE_HINT[x.pal.name]+'」上多給予':'對對方「'+MM_PALACE_HINT[x.pal.name]+'」較牽掛或有壓力'}</small>`:''}</div>`).join('')}
   </div>`;
 }
 setTimeout(renderHepan, 0);
@@ -5067,7 +5287,7 @@ function setGender(g){
 /* ============ 紫微歷史命盤 ============ */
 const ZIWEI_HISTORY_KEY = 'ziwei_history_v1';
 function loadZiweiHistory(){
-  try{ return JSON.parse(localStorage.getItem(ZIWEI_HISTORY_KEY)) || []; }catch(e){ return []; }
+  return lsArr(ZIWEI_HISTORY_KEY);
 }
 function saveZiweiHistory(c, y, m, d){
   const list = loadZiweiHistory();
@@ -5086,7 +5306,7 @@ function saveZiweiHistory(c, y, m, d){
   if(!dup){
     list.unshift(record);
     if(list.length>200) list.length=200;
-    try{ localStorage.setItem(ZIWEI_HISTORY_KEY, JSON.stringify(list)); }catch(e){}
+    lsSaveList(ZIWEI_HISTORY_KEY, list, 20);
   }
 }
 function deleteZiweiHistory(idx){
@@ -5197,7 +5417,7 @@ document.getElementById('calcBtn').addEventListener('click', ()=>{
 const STAR_PERSONA = {
   "紫微":{t:"天生的領導者", k:["有主見","重面子","格局大"], g:"能統籌全局、帶領團隊，越有舞台越能發揮。", w:"耳根子軟又好面子，身邊需要敢說真話的人。"},
   "天機":{t:"腦筋最快的軍師", k:["聰明","善謀劃","心思多"], g:"反應快、點子多，適合需要分析與策劃的工作。", w:"想太多容易焦慮、反覆不定，給自己訂下做決定的期限。"},
-  "太陽":{t:"發光發熱的付出者", k:["熱情","大方","重名聲"], g:"樂於助人、有公眾魅力，越付出越有名望。", w:"容易忙到透支，記得照顧眼睛與心血管，別只顧別人。"},
+  "太陽":{t:"發光發熱的付出者", k:["熱情","大方","重名聲"], g:"樂於助人、有公眾魅力，越付出越有名望。", w:"容易忙到透支，記得也照顧自己，別只顧別人。"},
   "武曲":{t:"務實的財務實踐家", k:["果斷","重效率","對錢敏銳"], g:"執行力強、有理財頭腦，適合財務、技術與管理。", w:"個性剛直、說話直接，感情與人際上多一點柔軟。"},
   "天同":{t:"隨遇而安的福星", k:["溫和","人緣好","懂享受"], g:"脾氣好、能化解衝突，人生越往後越有福。", w:"容易安於現狀、缺乏衝勁，重要目標要推自己一把。"},
   "廉貞":{t:"外冷內熱的多面手", k:["有魅力","企圖心","原則強"], g:"能文能武、交際手腕好，適合公關、法政、技術領域。", w:"情緒與慾望起伏大，守住分寸與界線最重要。"},
@@ -5496,14 +5716,12 @@ function showZiweiResult(o){
   renderOverview(CURRENT);
   renderDomainAnalysis(CURRENT);
   renderDaxianGrid(CURRENT);
-  populateXfPalaceSelect(CURRENT);
   document.getElementById('resultSec').style.display='block';
   document.getElementById('overviewSec').style.display='block';
   document.getElementById('domainSec').style.display='block';
   document.getElementById('aiCopySec').style.display='block';
   document.getElementById('dxSec').style.display='block';
   document.getElementById('lnSec').style.display='block';
-  document.getElementById('xfSec').style.display='block';
   document.getElementById('detailSec').style.display='none';
   document.getElementById('dxDetail').innerHTML='';
   document.getElementById('lnResult').innerHTML='';
@@ -5922,21 +6140,6 @@ function showDetail(c,p){
     return `<li><b style="color:${s.type==='main'?'var(--ink)':(s.type==='good'?'var(--green)':'var(--red-bright)')}">${s.name}</b>${huaStr}　—　${info}${bookLink}</li>`;
   }).join('') : '<li style="color:var(--paper-dim)">本宮無主星、六吉六煞入座（空宮），論斷須參考對宮借星。</li>';
 
-  // 消法自動檢測：本宮若有煞星或生年化忌
-  const badStars = p.stars.filter(s=>s.type==='bad' || (s.hua&&s.hua.includes('忌')));
-  let xfAuto = '';
-  if(badStars.length){
-    xfAuto = `<div class="xiaofa-box hit">
-      <div class="verdict yes">⚠ 本宮具消法對應條件</div>
-      <p>本宮見 ${badStars.map(s=>s.name+(s.hua?'（生年化忌）':'')).join('、')}，依方外人消法框架，此類煞星／化忌之能量若未經主動之相應肢體行為提前釋放，較易在對應大限流年中以被動方式應驗（意外、病痛、破財等）。可留意此宮所對應之人生領域（${p.name}），是否曾有相應的主動介入行為（手術、破相、金屬植入、劇烈變動等）。</p>
-    </div>`;
-  } else {
-    xfAuto = `<div class="xiaofa-box">
-      <div class="verdict no">本宮未見明顯煞星或生年化忌組合</div>
-      <p>此宮性質相對平順，消法對應意義較弱。</p>
-    </div>`;
-  }
-
   det.innerHTML = `
     <div class="detail-head">
       <span class="dp-name">${p.name}</span>
@@ -5952,16 +6155,9 @@ function showDetail(c,p){
     <div class="subsec">
       <h4>三方四正（方外人 飛星論宮法）</h4>
       <p class="sanfang">三方：<b>${triNames}</b>　｜　對宮：<b>${duiName}</b></p>
-      <p style="font-size:13.8px;color:var(--paper-dim);">論此宮吉凶，須綜合三方四正之星曜與四化交會，非僅憑本宮單一組合判斷。</p>
+      <p style="font-size:13.8px;color:var(--paper-dim);">論此宮以本宮為主，再看兩旁相夾、對宮與三合；三方四正要綜合參看，但不宜蓋過本宮。</p>
     </div>
-    <div class="subsec">
-      <h4>倪海廈醫理對應</h4>
-      <p>${PALACE_BODY[p.name]||''}</p>
-    </div>
-    <div class="subsec">
-      <h4>消法對應自動檢測</h4>
-      ${xfAuto}
-    </div>
+    ${p.name==='疾厄宮' ? `<div class="subsec"><p style="font-size:13.8px;color:var(--paper-dim);">${ZW_HEALTH_NOTE}</p></div>` : ''}
   `;
   det.scrollIntoView({behavior:'smooth', block:'nearest'});
 }
@@ -6042,6 +6238,7 @@ function renderOverview(c){
         ${detected.map(p=>`<li><b style="color:var(--gold-bright)">${p.name}</b>　—　${p.note}</li>`).join('')}
       </ul>
       <p style="font-size:12.1px;color:var(--paper-dim);">部分格局傳統上要求星曜「入廟」或「旺」方能完全成立，本工具目前僅比對星曜位置組合，廟旺陷之精確判斷請自行對照原典核實，不宜單憑此處判讀就下定論。</p>
+      <p style="font-size:12.1px;color:var(--paper-dim);">格局只是名稱：同一個格局，有人過得很好、也有人平平，成不成格都不代表一生。比格局更實在的是兩件事：<b>得位</b>（星曜和才能放在適合的位置，像擅長數字的人去做財務）與<b>同氣</b>（同類相聚，資源和人脈往同一個方向集中）。</p>
     </div>
     </details>` : `<p style="font-size:13.2px;color:var(--paper-dim);margin-top:10px;">本次排盤未偵測到工具目前收錄的特殊格局組合。</p>`}
   `;
@@ -6060,6 +6257,8 @@ function domainParagraph(p, domainName, extraNote){
   const {mains, goods, bads, huaStars} = palaceStarSummary(p);
   const mainNames = mains.map(s=>s.name);
   let text = `<p><b style="color:var(--gold-bright)">${domainName}（${p.name}・${p.zhi}宮）</b></p>`;
+  // 健康：不逐星解讀、不提化忌或煞星（以前會把疾厄宮的星接上器官與傷病的說明）
+  if(p.name==='疾厄宮') return text + `<p>${ZW_HEALTH_NOTE}</p>`;
   if(!mains.length){
     text += `<p>本宮無主星坐守（空宮），性質較不鮮明，須參考對宮借星及三方四正星曜綜合判斷，個性與際遇上容易受環境影響、隨波逐流。</p>`;
   } else {
@@ -6087,7 +6286,7 @@ function renderDomainAnalysis(c){
     <div class="subsec">${domainParagraph(guanlu, '事業', '事業吉凶須同時參考命宮格局與當前大限官祿宮四化疊合情形。')}</div>
     <div class="subsec" style="margin-top:16px;">${domainParagraph(caibo, '財富', '財運強弱除本宮外，亦需觀察命宮、田宅宮是否會照財星。')}</div>
     <div class="subsec" style="margin-top:16px;">${domainParagraph(fuqi, '婚姻', '婚姻宮位傳統上主觀性強，實際婚配狀況仍須配合雙方八字合參，此處僅為單方命盤角度。')}</div>
-    <div class="subsec" style="margin-top:16px;">${domainParagraph(jie_e, '健康', PALACE_BODY['疾厄宮']||'')}</div>
+    <div class="subsec" style="margin-top:16px;">${domainParagraph(jie_e, '健康')}</div>
   `;
   document.getElementById('domainText').innerHTML = html;
 }
@@ -6214,7 +6413,7 @@ function selectDaxian(c, off){
     }
   });
   if(p.stars.some(s=>s.type==='bad')){
-    overlapNotes.push(`本大限命宮本身即帶有 ${p.stars.filter(s=>s.type==='bad').map(s=>s.name).join('、')}，此限內若有相應主動行為（手術、破相等）可作消法對應觀察對象。`);
+    overlapNotes.push(`本大限命宮本身帶有 ${p.stars.filter(s=>s.type==='bad').map(s=>s.name).join('、')}，這十年在這個領域比較需要用心經營。`);
   }
 
   // 此大限命宮所在的本命宮位，是否本身帶有自化
@@ -6546,7 +6745,7 @@ document.getElementById('lnBtn').addEventListener('click', ()=>{
       const natalHua = target.stars.find(s=>s.name===star && s.hua);
       if(natalHua) overlapTxt = `　<span style="color:var(--red-bright);font-size:12.1px;">（與生年化${natalHua.hua.join('・')}疊合）</span>`;
       const hasBad = target.stars.some(s=>s.type==='bad');
-      if(hasBad && isMalefic) overlapTxt += `　<span style="color:var(--red-bright);font-size:12.1px;">（與煞星同宮，消法觀察重點）</span>`;
+      if(hasBad && isMalefic) overlapTxt += `　<span style="color:var(--red-bright);font-size:12.1px;">（與煞星同宮，可多留意）</span>`;
     }
     html += `<div class="flypair">
       <span class="from">${lnH.label}　${star}　${tags[i]}</span>
@@ -6564,7 +6763,7 @@ document.getElementById('lnBtn').addEventListener('click', ()=>{
   }
 
   html += `<p style="font-size:13.2px;color:var(--paper-dim);margin-top:10px;">
-    重點觀察：流年化忌／流年煞星是否與本命煞星、生年化忌疊合於同一宮（尤其是命宮、疾厄宮、身宮所在），此為消法理論中「應期」最容易顯現的時間點。
+    重點觀察：流年化忌／流年煞星是否與本命煞星、生年化忌疊合於同一宮（尤其是命宮、身宮所在）。傳統上這是提醒要多放慢、多照顧自己的時間點，不代表一定會發生什麼事。
   </p>`;
 
   document.getElementById('lnResult').innerHTML = html;
@@ -6665,60 +6864,6 @@ ${buildLiunianPromptBlock(c, yearInput, gIdx, zIdx, huaList)}
 5. 全文盡量使用白話文，避免堆砌命理專有名詞；若必須用到專業術語，請順手用一句白話簡單解釋是什麼意思，讓完全沒學過命理的人也能看懂你在說什麼。`;
 }
 
-/* ============ 消法比對 ============ */
-function populateXfPalaceSelect(c){
-  const sel = document.getElementById('xfPalace');
-  sel.innerHTML = c.palaces.map(p=>`<option value="${p.off}">${p.name}（${ZHI[p.idx]}）${p.isMing?' ・命宮':''}${p.isShen?' ・身宮':''}</option>`).join('');
-}
-document.getElementById('xfBtn').addEventListener('click', ()=>{
-  if(!CURRENT){ appNotice('請先排盤'); return; }
-  const off = parseInt(document.getElementById('xfPalace').value);
-  const event = document.getElementById('xfEvent').value.trim() || '（未填寫事件描述）';
-  const p = CURRENT.palaces.find(x=>x.off===off);
-  const badStars = p.stars.filter(s=>s.type==='bad' || (s.hua&&s.hua.includes('忌')));
-
-  let html='', xfPromptBlock='', xfSummary='';
-  if(badStars.length){
-    const names = badStars.map(s=>s.name+(s.hua?'（生年化忌）':'')).join('、');
-    const detailTexts = badStars.map(s=>{
-      const key = s.hua? (STAR_INFO[s.name]||'') : (AUX_INFO[s.name]||'');
-      return `<li><b>${s.name}</b>：${key}</li>`;
-    }).join('');
-    html = `<div class="xiaofa-box hit">
-      <div class="verdict yes">✓ 比對成立：${p.name}（${ZHI[p.idx]}）具備消法對應條件</div>
-      <p>事件：「${event}」對應宮位「${p.name}」，此宮見：</p>
-      <ul>${detailTexts}</ul>
-      <p>依方外人「消法」理論與倪海廈醫理對應，若此事件性質（手術、破相、金屬介入、劇烈變動等）與上述星曜之凶性本質相符（如金屬對應擎羊、光/火對應太陽化忌等），可視為「破相以延壽，刃動以消劫」的主動消解，有助於化解此宮位煞氣原本可能以被動方式（意外、疾病）呈現的能量。</p>
-    </div>`;
-    xfSummary = `「${event}」→ ${p.name}（${ZHI[p.idx]}）：${names}`;
-    xfPromptBlock = `【消法比對】\n事件：${event}\n對應宮位：${p.name}（${ZHI[p.idx]}）\n比對結果：成立，此宮見 ${names}\n說明：依方外人「消法」理論，此事件性質若與上述星曜凶性本質相符，可視為主動消解該宮位煞氣的行為。`;
-  } else {
-    html = `<div class="xiaofa-box">
-      <div class="verdict no">此宮未偵測到明顯煞星或生年化忌</div>
-      <p>事件：「${event}」對應宮位「${p.name}」。本宮目前組合中未見擎羊、陀羅、火星、鈴星、地空、地劫或生年化忌，消法對應意義較弱，此事件可能屬其他星曜性質（如吉星化忌、或單純大限流年引動），建議搭配「流年四化」功能查該事件發生年份的流年四化飛佈，交叉比對。</p>
-    </div>`;
-    xfSummary = `「${event}」→ ${p.name}（${ZHI[p.idx]}）：未見明顯煞星或化忌`;
-    xfPromptBlock = `【消法比對】\n事件：${event}\n對應宮位：${p.name}（${ZHI[p.idx]}）\n比對結果：未成立，此宮未見明顯煞星或生年化忌，消法對應意義較弱。`;
-  }
-  html += `
-    <button class="mystic secondary" id="xfCrossBtn" style="width:100%;margin-top:12px;">➕ 加入跨系統整合分析（可與卦象、八字合併給AI）</button>
-    <p id="xfCrossStatus" style="text-align:center;font-size:11.5px;color:var(--brass);min-height:16px;margin:4px 0 0;"></p>
-  `;
-  document.getElementById('xfResult').innerHTML = html;
-  document.getElementById('xfResult').scrollIntoView({behavior:'smooth', block:'nearest'});
-
-  document.getElementById('xfCrossBtn').addEventListener('click', ()=>{
-    const statusEl = document.getElementById('xfCrossStatus');
-    const role = document.getElementById('ziweiRoleInput').value.trim();
-    saveHistoryRecord({
-      type:'消法比對', role, timeText: new Date().toLocaleString('zh-Hant-TW',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),
-      summary: xfSummary,
-      full: { promptBlock: xfPromptBlock }
-    });
-    statusEl.textContent = '✓ 已加入「我的」頁籤的 AI 綜合解讀清單，可去那邊勾選合併';
-  });
-});
-
 /* ===================== 八卦與六十四卦 ===================== */
 const TRIGRAM_TRAITS = {
   "乾":"健","兌":"悅","離":"麗","震":"動","巽":"入","坎":"陷","艮":"止","坤":"順"
@@ -6813,7 +6958,7 @@ const HEX_NAMES = {
 const HEX_MEANING = {
   "天地否":"外健內柔，表裡不如一。處否之時，君子均不居榮位，以退為進，有禮可解否。若小人當道，宜韜光養晦。",
   "地天泰":"外順內健，上下交通、陰陽既濟之象。治泰之道在於「包荒」——器量寬大能容。真理是圓的，從哪個角度看形狀都一樣。",
-  "天水訟":"外健內險，因內心存僥倖又剛強不服人，致生爭訟之源。健而不險不生訟，險而不健不能訟。脫險之道：以刚中至誠面對，必能脫險。",
+  "天水訟":"外健內險，因內心存僥倖又剛強不服人，致生爭訟之源。健而不險不生訟，險而不健不能訟。脫險之道：以剛中至誠面對，較能脫險。",
   "山水蒙":"外止內險，人如童蒙需常存赤子之心，多問多學。去蒙之道在於誠心一致地求教，並保持原則貫徹始終。",
   "水天需":"外險內健，代表等待時機。剛健之人知險而不妄動，靜待機緣成熟，是至善之道。",
   "地水師":"外順內險，地下有水為聚集之象，有出師用兵之意。師以正為本，論功行賞，貴在始終如一。",
@@ -6830,7 +6975,7 @@ const HEX_MEANING = {
   "火地晉":"外明內順，論諸侯晉見之道。今人只知求進，卻不知須先明理而後求盛，若僅求富貴而輕才智，反招凶險。",
   "地火明夷":"傷也，昏暗之卦，暗君在上、明者受傷。君子用晦而明，不過度明察，方能容人容物。",
   "風火家人":"論治家之道。風自火出，凡事必由內而外：所言須有事實根據，所行須有法度恆常。",
-  "澤地萃":"如石中隱玉，貴人提攜。中年始得成就，祿命厚重終將顯現，宜進德修業耐心待時。",
+  "澤地萃":"如石中隱玉，貴人提攜。中年始得成就，祿命厚重會逐漸顯現，宜進德修業耐心待時。",
   "地風升":"久旱逢雨，光耀祖宗之象。任重道遠之才，逢阻不廢規矩，終能改朝換代、興家立業。",
   "澤水困":"勢單力薄之時，求救無門。君子雖處困境仍不失其志，逢水（貴人）終能得助脫困。",
   "水風井":"井道不變而養人不窮。安身守道勿妄動，恪守本分終有所得，但變動之年需謹慎。",
@@ -7002,10 +7147,10 @@ const LIUSHEN_ORDER_START = { // 起例訣：甲乙起青龍 丙丁起朱雀 戊
 const LIUSHEN_NAMES = ["青龍","朱雀","勾陳","螣蛇","白虎","玄武"];
 const LIUSHEN_MEAN = {
   "青龍":"喜慶和諧、貴人扶助之象。",
-  "朱雀":"文書口舌、信息往來之象。",
+  "朱雀":"文書口舌、訊息往來之象。",
   "勾陳":"遲滯牽連、田土契約之象。",
   "螣蛇":"虛驚怪異、心緒不寧之象。",
-  "白虎":"變動剛烈、需留意健康與衝突之象。",
+  "白虎":"變動剛烈、需留意安全與衝突之象。",
   "玄武":"隱晦不明、暗中謀劃之象。"
 };
 
@@ -7194,30 +7339,39 @@ document.getElementById('beginBtn').addEventListener('click', ()=>{
   questionText = document.getElementById('questionInput').value.trim();
   topicText = document.getElementById('topicSelect').value;
   { const __care = sancaiLocalCare(questionText, (document.getElementById('castNoteInput')||{}).value); if(__care){ sancaiCare(__care); return; } }
-  const atb = document.getElementById('autoTossBtn'); if(atb) atb.style.visibility = '';
+  const atb = document.getElementById('autoTossBtn'); if(atb) atb.classList.remove('hidden');
+  { const tb = document.getElementById('tossBtn'); tb.disabled = false; tb.textContent = '擲下銅錢'; tb.onclick = null; }
+  document.getElementById('castStatus').textContent = '輕觸銅錢或按下方按鈕，共擲六次';
   document.getElementById('questionEcho').textContent = questionText ? '「' + questionText + '」' : '靜觀其變，隨緣映照';
   step1.classList.add('hidden');
+  // 靜心過場（2026-12-05 縮短為約 1 秒，輕觸可跳過；系統設定減少動態時直接略過）
   const ritual = document.getElementById('ritualTransition');
+  let went = false;
+  const go = ()=>{
+    if(went) return; went = true; ritual.onclick = null;
+    ritual.classList.remove('ritual-visible'); ritual.classList.add('hidden');
+    step2.classList.remove('hidden');
+    lines = [];
+    currentLineIdx = 0;
+    renderProgress();
+    updateCastTitle();
+    step2.scrollIntoView({behavior:'smooth'});
+    requestAnimationFrame(()=>{
+      requestAnimationFrame(()=> step2.classList.add('step2-visible'));
+    });
+  };
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches){ go(); return; }
   ritual.classList.remove('hidden');
+  ritual.onclick = go;
   ritual.scrollIntoView({behavior:'smooth'});
   requestAnimationFrame(()=>{
     requestAnimationFrame(()=> ritual.classList.add('ritual-visible'));
   });
   setTimeout(()=>{
+    if(went) return;
     ritual.classList.remove('ritual-visible'); // 開始淡出
-    setTimeout(()=>{
-      ritual.classList.add('hidden');
-      step2.classList.remove('hidden');
-      lines = [];
-      currentLineIdx = 0;
-      renderProgress();
-      updateCastTitle();
-      step2.scrollIntoView({behavior:'smooth'});
-      requestAnimationFrame(()=>{
-        requestAnimationFrame(()=> step2.classList.add('step2-visible'));
-      });
-    }, 900); // 等淡出動畫跑完
-  }, 1800); // 淡入完成後停留時間
+    setTimeout(go, 300);
+  }, 900);
 });
 
 function renderProgress(){
@@ -7232,7 +7386,8 @@ function renderProgress(){
 }
 const LINE_ORDINAL = ["初","二","三","四","五","上"];
 function updateCastTitle(){
-  document.getElementById('castTitle').textContent = `第${LINE_ORDINAL[currentLineIdx]}爻・專注於銅錢`;
+  const i = Math.min(currentLineIdx, 5);
+  document.getElementById('castTitle').textContent = `第 ${i+1} 次・共 6 次` + (isPro() ? `（${LINE_ORDINAL[i]}爻）` : '');
 }
 
 document.getElementById('tossBtn').addEventListener('click', ()=>{
@@ -7256,7 +7411,9 @@ document.getElementById('tossBtn').addEventListener('click', ()=>{
     const yang = (sum === 7 || sum === 9);
     const moving = (sum === 6 || sum === 9);
     lines.push({value: sum, yang, moving});
-    document.getElementById('castStatus').textContent = `第${LINE_ORDINAL[currentLineIdx]}爻：${sum===6?'老陰（變）':sum===7?'少陽':sum===8?'少陰':'老陽（變）'}`;
+    document.getElementById('castStatus').textContent = isPro()
+      ? `第${LINE_ORDINAL[currentLineIdx]}爻：${sum===6?'老陰（變）':sum===7?'少陽':sum===8?'少陰':'老陽（變）'}`
+      : `第 ${currentLineIdx+1} 次：${yang?'陽':'陰'}${moving?'，這一爻會變':''}`;
     currentLineIdx++;
     renderProgress();
     btn.disabled = false;
@@ -7264,9 +7421,10 @@ document.getElementById('tossBtn').addEventListener('click', ()=>{
     if(currentLineIdx < 6){
       setTimeout(()=>{ updateCastTitle(); }, 500);
     } else {
-      btn.textContent = '顯示卦象';
-      btn.onclick = showResult;
-      const at = document.getElementById('autoTossBtn'); if(at) at.style.visibility = 'hidden';
+      // 六次擲完：直接出結果，不用再按「顯示卦象」（2026-12-05）
+      btn.disabled = true; btn.textContent = '六次擲完，排卦中……';
+      const at = document.getElementById('autoTossBtn'); if(at) at.classList.add('hidden');
+      setTimeout(()=>{ if(!step2.classList.contains('hidden')) showResult(); btn.disabled = false; btn.textContent = '擲下銅錢'; }, 900);
     }
   }, 950);
 });
@@ -7274,7 +7432,7 @@ document.getElementById('tossBtn').addEventListener('click', ()=>{
 document.getElementById('autoTossBtn').addEventListener('click', ()=>{
   const btn = document.getElementById('tossBtn');
   const auto = document.getElementById('autoTossBtn');
-  auto.style.visibility = 'hidden';
+  auto.classList.add('hidden');
   (function next(){
     if(currentLineIdx >= 6) return;
     if(!btn.disabled) btn.click();
@@ -7377,7 +7535,7 @@ function showResult(){
   let rows = '';
   for(let i=0;i<6;i++){
     const spirit = LIUSHEN_NAMES[(startIdx + i) % 6];
-    rows += `<tr><td class="sl">${LINE_ORDINAL[i]}爻</td><td class="sn">${spirit}</td><td>${LIUSHEN_MEAN[spirit]}${movingArr[i]?'　<span style="color:var(--gold-bright)">（變爻，此爻信息尤需留意）</span>':''}</td></tr>`;
+    rows += `<tr><td class="sl">${LINE_ORDINAL[i]}爻</td><td class="sn">${spirit}</td><td>${LIUSHEN_MEAN[spirit]}${movingArr[i]?'　<span style="color:var(--gold-bright)">（變爻，此爻訊息尤需留意）</span>':''}</td></tr>`;
   }
   spiritTable.innerHTML = rows;
 
@@ -7385,7 +7543,7 @@ function showResult(){
   const movingCount = movingArr.filter(m=>m).length;
   let synth = `今日日干「${GAN[dayGanIdx]}」，六神以${LIUSHEN_NAMES[startIdx]}起於初爻。`;
   if(movingCount === 0){
-    synth += `本卦六爻皆靜，事態穩定，答案已清晰映照於「${orig.name}」的卦德之中，無需再看變化，靜心體會當下即是。`;
+    synth += `本卦六爻皆靜，沒有變卦：短期內事情不太會有大變化，以「${orig.name}」這一卦本身的意思為主。`;
   } else if(movingCount === 1){
     const idx = movingArr.findIndex(m=>m);
     synth += `第${LINE_ORDINAL[idx]}爻為變爻，是這一卦的關鍵所在，事情的轉折將由此而起，卦象將由「${orig.name}」轉向「${document.getElementById('hexName2').textContent}」。`;
@@ -7499,14 +7657,20 @@ document.getElementById('liurenBtn').addEventListener('click', ()=>{
 /* ===================== 歷史紀錄 ===================== */
 const HISTORY_KEY = 'divination_history_v1';
 let selectedHistoryIdx = new Set();
+/* 「消法比對」2026-12-09 整個拿掉：以前存的消法紀錄（含使用者寫的事件，例如開刀）不再顯示、不能合併給 AI，啟動時從手機刪掉 */
+const XF_GONE_TYPE = '消法比對';
 function loadHistory(){
-  try{ return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; }catch(e){ return []; }
+  return lsArr(HISTORY_KEY, r=> r.type !== XF_GONE_TYPE);
 }
+(function(){ try{
+  const raw = JSON.parse(localStorage.getItem(HISTORY_KEY));
+  if(Array.isArray(raw) && raw.some(r=> r && r.type===XF_GONE_TYPE)) lsSet(HISTORY_KEY, JSON.stringify(raw.filter(r=> !(r && r.type===XF_GONE_TYPE))));
+}catch(e){} })();
 function saveHistoryRecord(record){
   const list = loadHistory();
   list.unshift(record); // 最新在前
   if(list.length > 300) list.length = 300; // 上限保護
-  try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); }catch(e){}
+  lsSaveList(HISTORY_KEY, list, 20);
 }
 function deleteHistoryRecord(idx){
   const list = loadHistory();
@@ -7564,13 +7728,8 @@ function renderHistory(){
         <div class="hist-q">四柱：${escapeHtml(r.summary)}</div>
         <div class="hist-detail">來自八字排盤，可與卦象、紫微一起整合分析</div>
       `;
-    } else if(r.type === '消法比對'){
-      body = `
-        <div class="hist-q">${escapeHtml(r.summary)}</div>
-        <div class="hist-detail">來自紫微消法比對，可與卦象、八字一起整合分析</div>
-      `;
     }
-    const canCombine = (r.type === '銅錢問卦' || r.type === '紫微流年' || r.type === '紫微大限' || r.type === '紫微命盤' || r.type === '紫微流月' || r.type === '八字' || r.type === '消法比對') && r.full;
+    const canCombine = (r.type === '銅錢問卦' || r.type === '紫微流年' || r.type === '紫微大限' || r.type === '紫微命盤' || r.type === '紫微流月' || r.type === '八字') && r.full;
     const roleBadge = r.role ? `<span class="hist-role">${escapeHtml(r.role)}</span>` : '';
     return `
       <div class="hist-item">
@@ -7730,11 +7889,11 @@ ${buildCastDataBlock(d)}
 6. 全文盡量使用白話文，避免堆砌命理專有名詞；若必須用到專業術語（例如「用神」「六神」「應期」等），請順手用一句白話簡單解釋是什麼意思，讓完全沒學過易經的人也能看懂你在說什麼。`;
 }
 function buildCombinedPrompt(records){
-  const isMixed = new Set(records.map(r=> r.type.startsWith('紫微')?'紫微' : r.type==='八字'?'八字' : r.type==='消法比對'?'消法':'六爻')).size > 1;
+  const isMixed = new Set(records.map(r=> r.type.startsWith('紫微')?'紫微' : r.type==='八字'?'八字':'六爻')).size > 1;
   const blocks = records.map((r,i)=>{
     const roleTag = r.role ? `・對象：${r.role}` : '';
     const label = `第${i+1}項・${r.type}${roleTag}`;
-    if(r.type === '紫微流年' || r.type === '紫微大限' || r.type === '紫微命盤' || r.type === '紫微流月' || r.type === '八字' || r.type === '消法比對'){
+    if(r.type === '紫微流年' || r.type === '紫微大限' || r.type === '紫微命盤' || r.type === '紫微流月' || r.type === '八字'){
       return `【${label}】\n${r.full.promptBlock}`;
     }
     return buildCastDataBlock(r.full, label);
@@ -7803,7 +7962,7 @@ const LIUSHEN_BASICS = [
   {name:"朱雀", attrs:"火・南方・中吉", desc:"傳統上與文書訊息、言語表達密切相關，亦主口舌是非。臨官爻時提醒留意言語招惹的糾紛；臨財爻時多與帳務、匯款等文書性質財務有關。性格特質上表現得直率健談、反應敏捷。"},
   {name:"勾陳", attrs:"土・中央・小凶", desc:"傳統上與土地、契約、牽絆延宕之事相關，性質較為遲滯。臨官爻時多與長期糾纏的事務有關；臨財爻時多指向不動產類的財務。性格特質上偏向務實但略顯固執，旺相時則顯得穩重可靠。"},
   {name:"螣蛇", attrs:"土（無正位）・小吉", desc:"傳統上與虛驚、多變、纏繞不清之事相關。臨官爻時提醒留意糾紛纏身；臨財爻時則多與需要手腕與技巧才能取得的財富有關。性格特質上手腕靈活、善於應對複雜局面。"},
-  {name:"白虎", attrs:"金・西方・中凶", desc:"傳統上與意外、傷病、變動劇烈之事相關，來勢通常較為迅猛。臨官爻或臨父爻時提醒留意健康與意外風險；臨財爻時則多與突發或非預期性質的財務有關。性格特質上內斂而有主見，遇事沉得住氣。"},
+  {name:"白虎", attrs:"金・西方・中凶", desc:"傳統上與意外、變動劇烈之事相關，來勢通常較為迅猛。臨官爻或臨父爻時提醒凡事放慢、留意安全；臨財爻時則多與突發或非預期性質的財務有關。性格特質上內斂而有主見，遇事沉得住氣。"},
   {name:"玄武", attrs:"水・北方・凶神", desc:"傳統上與隱晦不明、難以攤在陽光下的事務相關。臨父爻時提醒文書憑證宜多加查證；臨財爻時多與來路不明或帶有曖昧性質的財務有關。性格特質上表現較為圓滑，言語上也需留意分寸。"}
 ];
 document.getElementById('liushenBasics').innerHTML = LIUSHEN_BASICS.map(s=>`
@@ -7830,15 +7989,15 @@ const COMBO_DATA = [
   ["勾陳","財爻","傳統上與不動產、土地類財富相關；婚姻方面則提醒宜留意對方過往情感牽扯。"],
   ["勾陳","子孫爻","傳統上指向靠技術手藝維生的職業型態。"],
   ["螣蛇","官爻","傳統上占官司提醒事態可能較為棘手；占夢多與奇異夢境相關；占宅提醒留意宅中怪異之事。"],
-  ["螣蛇","父爻","傳統上提醒受文書契約約束較深；測長輩健康時提醒留意精神狀態方面的議題。"],
+  ["螣蛇","父爻","傳統上提醒受文書契約約束較深。"],
   ["螣蛇","兄爻","傳統上占官司提醒事態複雜；測合夥生意提醒留意對方手段是否正當。"],
   ["螣蛇","財爻","傳統上指向需要手腕與機智方能取得之財；婚姻關係上則多指向緣分深厚、不易分離之配偶。"],
   ["螣蛇","子孫爻","傳統上與子女緣分相關；持世時提醒此人心思機敏，言語表達上宜留意分寸。"],
-  ["白虎","官爻","發動剋世時，傳統上提醒留意健康意外、法律糾紛等較為嚴重的風險。"],
-  ["白虎","父爻","傳統上提醒留意跌打損傷；測長輩健康時提醒多加關注；測家宅則提醒留意喪事相關訊息。"],
-  ["白虎","兄爻","傳統上提醒同輩間可能有健康或糾紛方面的困擾。"],
-  ["白虎","財爻","傳統上占平安提醒財富與健康需並重關注；婚姻方面則提醒對方體態或健康狀況；持世發動則可能有意外之財。"],
-  ["白虎","子孫爻","傳統上提醒晚輩健康方面需留意；亦指向晚輩性格較為活潑不受拘束。"],
+  ["白虎","官爻","發動剋世時，傳統上提醒留意意外、法律糾紛等較為嚴重的風險。"],
+  ["白虎","父爻","傳統上提醒凡事放慢、留意安全；測長輩時提醒多加關心。"],
+  ["白虎","兄爻","傳統上提醒同輩間可能有糾紛方面的困擾。"],
+  ["白虎","財爻","傳統上占平安提醒財富與安全需並重；持世發動則可能有意外之財。"],
+  ["白虎","子孫爻","傳統上指向晚輩性格較為活潑、不受拘束。"],
   ["玄武","官爻","傳統上與盜竊、失竊風險相關；提醒留意因親近之人牽連而招致的困擾。"],
   ["玄武","父爻","傳統上提醒留意文書憑證的真實性；測長輩則提醒對方或有難以言說的隱情。"],
   ["玄武","兄弟爻","傳統上提醒留意欺瞞矇騙之事；測賭博多主不利。"],
@@ -8130,7 +8289,12 @@ document.getElementById('allSearch').addEventListener('input', e=> renderAll(e.t
   try{ launched = localStorage.getItem('sancai_launched_v1') === '1'; localStorage.setItem('sancai_launched_v1','1'); }catch(e){}
   if(launched){
     dismissed = true;
-    splash.classList.add('hidden-done');
+    // 等整頁載完才收起（2026-12-09）：字型樣式表不再擋畫面後，網路慢時開場畫面會先出現；
+    // 太早收起會看到只長出一半的首頁（後面的程式還在下載）
+    const hideSplash = ()=> splash.classList.add('hidden-done');
+    splash.addEventListener('click', hideSplash);   // 畫面上的「輕觸跳過」照樣有效
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hideSplash, {once:true});
+    else hideSplash();
     setTimeout(showDisclaimerIfNeeded, 0); // 等整份程式載入完（DISCLAIMER_KEY 等常數已初始化）再判斷
     return;
   }
@@ -8248,14 +8412,30 @@ const BACKUP_KEYS = {
   proMode: 'sancai_pro_v1',
   huaMode: 'sancai_hua_mode'
 };
-document.getElementById('exportDataBtn').addEventListener('click', ()=>{
+const API_KEY_FIELDS = ['claudeKey','geminiKey','chatgptKey'];
+document.getElementById('exportDataBtn').addEventListener('click', async ()=>{
   const statusEl = document.getElementById('exportImportStatus');
+  /* 2026-12-09：有設定 AI 金鑰時先問要不要放進備份檔。備份檔傳給家人或放雲端時，金鑰會跟著出去，被拿去用會花到使用者的錢。
+     「不含金鑰」放在取消鍵：按返回鍵關掉視窗時，預設就是比較安全的不含。 */
+  let withKeys = true;
+  const api = loadApiSettings();
+  if(API_KEY_FIELDS.some(k=> api[k])){
+    const okB = document.getElementById('appConfirmOkBtn'), noB = document.getElementById('appConfirmCancelBtn');
+    const o1 = okB.textContent, o2 = noB.textContent, c1 = okB.className, c2 = noB.className;
+    okB.textContent = '包含金鑰'; noB.textContent = '不含金鑰（建議）';
+    okB.className = c2; noB.className = c1;   // 醒目的實心按鈕給比較安全的「不含金鑰」
+    withKeys = await appConfirm('備份檔要不要包含 AI 金鑰？\n\n只是自己換手機用，可以包含。\n如果會傳給家人、放到雲端或寄出去，請選「不含金鑰」：金鑰外流，別人可以拿去用，費用算在你的帳號。');
+    okB.textContent = o1; noB.textContent = o2; okB.className = c1; noB.className = c2;
+  }
   const backup = { exportedAt: new Date().toISOString(), app: '三才', version: 1, appVersion: (typeof APP_VERSION!=='undefined'?APP_VERSION:''), data: {} };
   Object.entries(BACKUP_KEYS).forEach(([label, key])=>{
     const raw = localStorage.getItem(key);
     if(raw === null) return;
-    try{ backup.data[key] = JSON.parse(raw); }
-    catch(e){ backup.data[key] = raw; } // 非JSON格式（如純文字設定值）原樣保留
+    let val;
+    try{ val = JSON.parse(raw); }
+    catch(e){ val = raw; } // 非JSON格式（如純文字設定值）原樣保留
+    if(key === API_SETTINGS_KEY && !withKeys && val && typeof val === 'object'){ val = Object.assign({}, val); API_KEY_FIELDS.forEach(k=> delete val[k]); }
+    backup.data[key] = val;
   });
   const blob = new Blob([JSON.stringify(backup, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
@@ -8267,7 +8447,7 @@ document.getElementById('exportDataBtn').addEventListener('click', ()=>{
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  statusEl.textContent = '✓ 已匯出備份檔，請妥善保存';
+  statusEl.textContent = withKeys ? '✓ 已匯出備份檔，請妥善保存' : '✓ 已匯出備份檔（不含 AI 金鑰），請妥善保存';
   try{ localStorage.setItem('sancai_last_backup_v1', String(Date.now())); }catch(e){}
   try{ backupInfoRender(); backupTipRender(); }catch(e){}
 });
@@ -8295,13 +8475,27 @@ document.getElementById('importDataFile').addEventListener('change', (e)=>{
     appConfirm('匯入備份會覆蓋目前裝置上的所有快捷、歷史紀錄、AI分析結果與API設定，確定要繼續嗎？此動作無法復原。').then(ok=>{
       if(!ok) return;
       try{
+        /* 2026-12-09：只收三才自己的資料鍵，清單／物件格式不對的略過（舊版照單全收，壞掉的備份會讓 App 一打開就停擺）；
+           備份檔沒有金鑰時，保留這支手機原本的金鑰。 */
+        const allowed = Object.values(BACKUP_KEYS);
+        const LISTS = ['ziwei_my_presets_v1','ziwei_history_v1','divination_history_v1','sancai_ai_results_v1'];
+        const OBJS = ['sancai_api_settings_v1','sancai_me_v1'];
+        let skipped = 0, failed = 0;
         Object.entries(backup.data).forEach(([key, value])=>{
-          try{
-            const toStore = typeof value === 'string' ? value : JSON.stringify(value);
-            localStorage.setItem(key, toStore);
-          }catch(e){}
+          if(!allowed.includes(key)){ skipped++; return; }
+          let v = value;
+          if(LISTS.includes(key)){
+            if(!Array.isArray(v)){ skipped++; return; }
+            v = v.filter(x=> x && typeof x === 'object' && !Array.isArray(x) && (key !== 'ziwei_my_presets_v1' || PRESET_OK(x)));
+          } else if(OBJS.includes(key)){
+            if(!v || typeof v !== 'object' || Array.isArray(v)){ skipped++; return; }
+            if(key === API_SETTINGS_KEY){ const cur = loadApiSettings(); v = Object.assign({}, v); API_KEY_FIELDS.forEach(k=>{ if(!v[k] && cur[k]) v[k] = cur[k]; }); }
+          } else if(v !== null && typeof v === 'object'){ skipped++; return; }
+          const toStore = typeof v === 'string' ? v : JSON.stringify(v);
+          try{ localStorage.setItem(key, toStore); }catch(e){ failed++; }
         });
-        statusEl.textContent = '✓ 匯入完成，重新整理頁面後生效';
+        if(failed){ statusEl.textContent = '✗ 手機空間不足，有 ' + failed + ' 項沒有匯入成功'; return; }
+        statusEl.textContent = '✓ 匯入完成' + (skipped ? '（略過 ' + skipped + ' 項格式不對的資料）' : '') + '，重新整理頁面後生效';
         setTimeout(()=> location.reload(), 1200);
       }catch(err){
         statusEl.textContent = '✗ 備份檔案格式錯誤，無法匯入';
@@ -8315,10 +8509,10 @@ document.getElementById('importDataFile').addEventListener('change', (e)=>{
 /* ===================== API 設定（金鑰只存 localStorage） ===================== */
 const API_SETTINGS_KEY = 'sancai_api_settings_v1';
 function loadApiSettings(){
-  try{ return JSON.parse(localStorage.getItem(API_SETTINGS_KEY)) || {}; }catch(e){ return {}; }
+  return lsObj(API_SETTINGS_KEY);
 }
 function saveApiSettings(s){
-  try{ localStorage.setItem(API_SETTINGS_KEY, JSON.stringify(s)); }catch(e){}
+  lsSet(API_SETTINGS_KEY, JSON.stringify(s));
 }
 (function(){
   const modal = document.getElementById('apiSettingsModal');
@@ -8375,8 +8569,26 @@ function aiApiError(p, status, errText){
   e.aiStatus = status; return e;
 }
 
+/* 2026-12-09：AI 連線加上逾時與白話錯誤。舊版網路卡住會一直等；斷線只顯示「Failed to fetch」；
+   Gemini 被它的安全機制擋下（沒有回傳內容）時會跳出程式錯誤。 */
+let AI_TIMEOUT_MS = 120000;   // let：測試時可以改短
+async function aiFetch(p, url, opts){
+  const name = AI_PROV_NAME[p] || 'AI';
+  const ctl = (typeof AbortController === 'function') ? new AbortController() : null;
+  const timer = ctl ? setTimeout(()=> ctl.abort(), AI_TIMEOUT_MS) : 0;
+  try{
+    return await fetch(url, ctl ? Object.assign({}, opts, {signal: ctl.signal}) : opts);
+  }catch(e){
+    if(e && e.name === 'AbortError') throw new Error(`${name} 超過 2 分鐘沒有回應，可能是網路不穩或對方服務忙碌。請稍後再試，或改用「複製提詞」貼到 AI 網頁版。`);
+    throw new Error(`連不上 ${name}：請確認手機有連上網路後再試一次。`);
+  }finally{ if(timer) clearTimeout(timer); }
+}
+function aiNoText(p){
+  return new Error(`${AI_PROV_NAME[p] || 'AI'} 這次沒有回傳內容（可能被它的安全機制擋下）。可以換個問法再試，或改用其他 AI。`);
+}
+
 async function callClaudeAPI(promptText, apiKey){
-  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+  const resp = await aiFetch('claude', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
@@ -8386,7 +8598,7 @@ async function callClaudeAPI(promptText, apiKey){
     },
     body: JSON.stringify({
       model: aiModel('claude'),
-      max_tokens: 2000,
+      max_tokens: 3000,   // 原 2000：要求 700～900 字的合盤解讀，中文常超過 2000 token 被截斷
       messages: [{ role: 'user', content: promptText }]
     })
   });
@@ -8395,11 +8607,13 @@ async function callClaudeAPI(promptText, apiKey){
     throw aiApiError('claude', resp.status, errText);
   }
   const data = await resp.json();
-  return data.content.map(b=> b.text || '').join('\n');
+  const text = (Array.isArray(data && data.content) ? data.content : []).map(b=> (b && b.text) || '').join('\n').trim();
+  if(!text) throw aiNoText('claude');
+  return text + (data.stop_reason === 'max_tokens' ? '\n\n（回覆到達長度上限，後面被截斷。）' : '');
 }
 
 async function callGeminiAPI(promptText, apiKey){
-  const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(aiModel('gemini'))}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+  const resp = await aiFetch('gemini', `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(aiModel('gemini'))}:generateContent?key=${encodeURIComponent(apiKey)}`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({
@@ -8411,11 +8625,15 @@ async function callGeminiAPI(promptText, apiKey){
     throw aiApiError('gemini', resp.status, errText);
   }
   const data = await resp.json();
-  return data.candidates[0].content.parts.map(p=> p.text || '').join('\n');
+  const c = data && Array.isArray(data.candidates) ? data.candidates[0] : null;
+  const parts = c && c.content && Array.isArray(c.content.parts) ? c.content.parts : [];
+  const text = parts.map(p=> (p && p.text) || '').join('\n').trim();
+  if(!text) throw aiNoText('gemini');
+  return text + (c && c.finishReason === 'MAX_TOKENS' ? '\n\n（回覆到達長度上限，後面被截斷。）' : '');
 }
 
 async function callChatGPTAPI(promptText, apiKey){
-  const resp = await fetch('https://api.openai.com/v1/chat/completions', {
+  const resp = await aiFetch('chatgpt', 'https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
@@ -8431,7 +8649,9 @@ async function callChatGPTAPI(promptText, apiKey){
     throw aiApiError('chatgpt', resp.status, errText);
   }
   const data = await resp.json();
-  return data.choices.map(c=> c.message.content || '').join('\n');
+  const text = (data && Array.isArray(data.choices) ? data.choices : []).map(c=> (c && c.message && c.message.content) || '').join('\n').trim();
+  if(!text) throw aiNoText('chatgpt');
+  return text;
 }
 
 async function callAI(promptText, provider){
@@ -8452,12 +8672,13 @@ async function callAI(promptText, provider){
 /* ===================== AI 分析結果（獨立儲存區） ===================== */
 const AI_RESULTS_KEY = 'sancai_ai_results_v1';
 function loadAiResults(){
-  try{ return JSON.parse(localStorage.getItem(AI_RESULTS_KEY)) || []; }catch(e){ return []; }
+  return lsArr(AI_RESULTS_KEY);
 }
 function saveAiResult(entry){
   const list = loadAiResults();
   list.unshift({ ...entry, timeText: new Date().toLocaleString('zh-Hant-TW',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}) });
-  try{ localStorage.setItem(AI_RESULTS_KEY, JSON.stringify(list)); }catch(e){}
+  if(list.length > 200) list.length = 200;   // 舊版沒有上限，AI 結果一筆常有數千字，會把手機給三才的空間用完
+  lsSaveList(AI_RESULTS_KEY, list, 5);
 }
 function renderAiResults(){
   const list = loadAiResults();
@@ -9098,9 +9319,10 @@ function getSiXiangAnalysis(pillars, strength){
   else if(['正印','偏印'].includes(daySpouseSs)) hunText += '配偶多半扮演照顧、支持的角色，或婚姻關係中有較多長輩色彩的互動，整體而言較為穩定。';
   else hunText += '配偶宮與日主同氣，代表夫妻相處上較像朋友、平輩關係，重視彼此獨立空間，但也提醒同性質的比劫宮位傳統上較易有聚少離多或競爭意味的挑戰。';
 
+  // 舊版畫面（已隱藏）；健康不從命盤論好壞
   const jiankangText = isStrong
-    ? '日主偏旺者，傳統上較需留意肝火、血氣過旺相關的問題（如高血壓、情緒易怒），建議透過食傷（運動、創作等宣洩管道）來平衡。'
-    : '日主偏弱者，傳統上較需留意氣血不足、免疫力相關的問題，建議透過印星（充足睡眠、學習靜心）與比劫（適度社交支持）來調養。';
+    ? '日主偏旺者，傳統上建議透過食傷（運動、創作等宣洩管道）來平衡。身體的狀況請以醫師檢查為準。'
+    : '日主偏弱者，傳統上建議透過印星（充足睡眠、學習靜心）與比劫（適度社交支持）來調養。身體的狀況請以醫師檢查為準。';
 
   return { caiText, guanText, hunText, jiankangText };
 }
@@ -9237,7 +9459,7 @@ const SHI_SHEN_DESC = {
   "傷官":"傷官代表日主所生、陰陽相異的力量，象徵才華的鋒芒展現與批判精神，個性聰明但不服權威，適合創新性質工作，然也提醒人際上宜留意言辭鋒芒。",
   "正財":"正財代表日主所剋、陰陽相異的力量，象徵穩定踏實的財富與感情，多指靠努力與時間累積而來的財富，個性務實負責。",
   "偏財":"偏財代表日主所剋、陰陽相同的力量，象徵流動性強的財富，如投資、業務、意外之財，個性慷慨大方、人緣佳，但也提醒理財宜量入為出。",
-  "七殺":"七殺代表剋日主、陰陽相同的力量，象徵壓力、挑戰與魄力，個性上具備抗壓性與決斷力，若能適當駕馭，往往成就非凡，然也提醒宜留意健康與人際衝突。",
+  "七殺":"七殺代表剋日主、陰陽相同的力量，象徵壓力、挑戰與魄力，個性上具備抗壓性與決斷力，若能適當駕馭，往往成就非凡，然也提醒宜留意壓力與人際衝突。",
   "正官":"正官代表剋日主、陰陽相異的力量，象徵責任、體制與名譽，個性上重視規範與自律，適合體制內穩健發展，是傳統上重視的貴氣之星。",
   "偏印":"偏印代表生日主、陰陽相同的力量，象徵獨特的思考方式與直覺，個性上善於逆向思考，對玄學、命理、心理學等領域有較高悟性，然也提醒不宜過度鑽牛角尖。",
   "正印":"正印代表生日主、陰陽相異的力量，象徵庇護、學識與貴人，個性上深思熟慮、重視精神層面，是傳統上代表長輩蔭庇與學業運的星曜。"
@@ -9337,7 +9559,7 @@ const BAZI_HOUR_MAP = [
   {baziHour:23, zhiIdx:0,  dayShift:1}
 ];
 function ziweiHourValToBaziHour(val){
-  const [zhiIdxStr, dayShiftStr] = val.split('-');
+  const [zhiIdxStr, dayShiftStr] = String(val==null ? '0-0' : val).split('-');
   const zhiIdx = parseInt(zhiIdxStr), dayShift = parseInt(dayShiftStr);
   const found = BAZI_HOUR_MAP.find(h=>h.zhiIdx===zhiIdx && h.dayShift===dayShift);
   return found ? found.baziHour : 0;
@@ -9507,7 +9729,6 @@ const V2_IC = {
   '書':'<path d="M5 4.5h10.5L19 8v11.5H5z"/><path d="M8 11h8M8 14.5h6"/>',
   '時':'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
   '月':'<path d="M15.5 4.5a8 8 0 1 0 4 12.5 6.5 6.5 0 0 1-4-12.5z"/>',
-  '刀':'<path d="M5 19l9.5-9.5M14.5 9.5l3-3 2 2-3 3z"/><path d="M4 20l2-1-1-1z"/>',
   'AI':'<rect x="4.5" y="6" width="15" height="12" rx="3"/><path d="M9 11.5h.01M15 11.5h.01"/><path d="M9.5 15c1.4.9 3.6.9 5 0"/><path d="M12 3.5V6"/>'
 };
 function v2Ic(n, cls){ return `<svg class="${cls||'ic'}" viewBox="0 0 24 24" aria-hidden="true">${V2_IC[n]||''}</svg>`; }
@@ -9554,7 +9775,6 @@ const V2_CHAPTERS = [
   ['domainSec','事業・財運・感情・健康','四個關鍵宮位逐一解讀','事業'],
   ['dxSec','十年大限（完整）','每個十年的宮干四化飛佈與疊合','時'],
   ['lnSec','流年・流月','查任一年、任一個月的四化落宮','月'],
-  ['xfSec','消法比對','手術、破相等事件與命盤對照','刀'],
   ['aiCopySec','複製命盤給 AI','整理成文字，貼給任何 AI 深入解讀','AI']
 ];
 function v2InitChapters(){
@@ -9671,7 +9891,8 @@ function renderNine(c){
     const [area, name] = t; const p = pal(name);
     const ls = (L.map[p.off] || []).slice().sort((a,b)=> order[a.src]-order[b.src]);
     const hasJi = ls.some(x=>x.tag==='忌'), hasGood = ls.some(x=>x.tag!=='忌');
-    const tone = hasJi && hasGood ? ' t-mix' : hasJi ? ' t-warn' : hasGood ? ' t-good' : '';
+    // 健康格不依化忌、化祿變色（健康好壞都不說）
+    const tone = name==='疾厄宮' ? '' : hasJi && hasGood ? ' t-mix' : hasJi ? ' t-warn' : hasGood ? ' t-good' : '';
     const {f, cls} = flag(p);
     const mains = v2Mains(p).join(' ') || '空宮';
     return `<button type="button" class="nc${tone}${cls}" data-pal="${name}">${f}${v2Ic(area)}<b>${area}</b><small>${name.replace('宮','')}・${p.zhi}　${mains}</small><div class="bd">${ls.map(x=>v2Badge(x.src,x.tag)).join('')}</div></button>`;
@@ -9710,13 +9931,15 @@ function openPalaceSheet(c, p){
   if(L.dx && p.off===L.dx.off) flag.push(`這是你 ${L.dx.daxianStart}–${L.dx.daxianEnd} 歲的大限命宮：這十年的重心就在「${v2Hint(p.name)}」。`);
   if(L.ln && p.idx===L.ln.zIdx) flag.push(`${L.ln.yr} 年的流年命宮落在這裡：今年特別會感受到「${v2Hint(p.name)}」的事。`);
   const layerHtml = ls.length ? `<ul class="sh-list">${ls.map(x=>`<li>${v2Badge(x.src,x.tag)}<span><b>${x.star}化${x.tag}</b>：${LAYER_MEAN[x.src][x.tag]}${x.src==='大限'&&L.dx?`（${L.dx.daxianStart}–${L.dx.daxianEnd} 歲）`:''}${x.src==='流年'&&L.ln?`（${L.ln.yr} 年）`:''}。</span></li>`).join('')}</ul>`
-    : '<p class="sh-p" style="color:var(--ink-soft)">生年、目前大限與流年的四化都沒有落在這一宮，屬於相對平穩的面向。</p>';
+    : `<p class="sh-p" style="color:var(--ink-soft)">生年、目前大限與流年的四化都沒有落在這一宮${p.name==='疾厄宮' ? '。' : '，屬於相對平穩的面向。'}</p>`;
+  const healthNote = p.name==='疾厄宮' ? `<p class="sh-p" style="color:var(--ink-soft)">${ZW_HEALTH_NOTE}</p>` : '';
   const head = `<div class="sh-hd"><div class="sh-ic">${v2Ic(area,'')}</div><div><div class="sh-k">${p.gan}${p.zhi}・${v2Hint(p.name)}${p.isShen?'・身宮':''}</div><div class="sh-t">${p.name}</div></div></div>
     <div class="sh-stars">${starsHtml}</div>
     ${(good.length||bad.length)?`<div style="font-size:12px;color:var(--ink-soft);line-height:1.8">${good.length?`吉星：${good.join('、')}　`:''}${bad.length?`<span style="color:var(--seal)">煞星：${bad.join('、')}</span>`:''}</div>`:''}`;
   const html = `${flag.map(t=>`<p class="sh-p" style="background:rgba(79,112,104,.08);border-radius:8px;padding:8px 10px;">${t}</p>`).join('')}
-    <div class="v2-sec-t" style="margin:14px 0 4px;font-size:14.5px">四化落在這裡</div>${layerHtml}
+    <div class="v2-sec-t" style="margin:14px 0 4px;font-size:14.5px">四化落在這裡</div>${layerHtml}${healthNote}
     <div class="v2-sec-t" style="margin:14px 0 4px;font-size:14.5px">星曜白話</div>${plain}
+    ${typeof bjSection==='function' ? bjSection(c, p) : ''}
     <div class="sh-actions"><button type="button" class="pc-btn primary" id="shAiBtn">問 AI 深入解讀</button><button type="button" class="pc-btn" id="shBookBtn">查古籍原文</button></div>
     <details class="sh-more"${isPro()?' open':''}><summary>完整宮位詳析（三方四正、飛化、自化）</summary><div data-slot></div></details>`;
   const detailSec = document.getElementById('detailSec');
@@ -9994,7 +10217,7 @@ function renderHub(){
   const gm = el.querySelector('[data-gome]'); if(gm) gm.addEventListener('click', ()=> v2LoadPerson(me));
   v2BindClearMe(el);
   el.querySelectorAll('[data-go]').forEach(b=> b.addEventListener('click', ()=> v2LoadPerson(list[parseInt(b.dataset.go)])));
-  el.querySelectorAll('[data-me]').forEach(b=> b.addEventListener('click', ()=>{ const p = list[parseInt(b.dataset.me)]; saveMe({label:p.label, date:p.date, hour:p.hour, gender:p.gender}); renderHub(); appNotice(`已把「${p.label}」設為「我」，「今日」首頁會顯示他的本月運勢。`); }));
+  el.querySelectorAll('[data-me]').forEach(b=> b.addEventListener('click', ()=>{ const p = list[parseInt(b.dataset.me)]; saveMe({label:p.label, date:p.date, hour:p.hour, gender:p.gender}); renderHub(); appNotice(`已把「${escapeHtml(p.label)}」設為「我」，「今日」首頁會顯示這個人的本月運勢。`); }));
   el.querySelectorAll('[data-del]').forEach(b=> b.addEventListener('click', ()=>{
     const idx = parseInt(b.dataset.del);
     appConfirm('確定要刪除「'+list[idx].label+'」嗎？').then(ok=>{
@@ -10160,8 +10383,9 @@ function v2MakeChap2(id, title, sub, ic){
   h.setAttribute('role','button');
   h.addEventListener('click', e=>{ if(e.target.closest('.info-tip')) return; el.classList.toggle('open'); if(el.classList.contains('open')) setTimeout(()=> v2ScrollTo(h), 30); });
 }
-v2MakeChap2('yongshenSec', '用神分析', '代表這件事的那一爻：旺衰、動爻、日辰', '書');
-v2MakeChap2('aiSection', 'AI 深度解卦', '整理成文字，貼給任何 AI 深入解讀', 'AI');
+/* castWhySec、yongshenSec 的章節標題在檔案後段（問卦白話答案）建立，因為要用到之後才加入的圖示 */
+v2MakeChap2('castHexSec', '卦象與原文', '本卦、之卦與卦德本義', '書');
+v2MakeChap2('aiSection', 'AI 深入解讀', '讓 AI 依這一卦，針對你的問題多說一些', 'AI');
 const __v2ShowResult = showResult;
 showResult = function(){
   const r = __v2ShowResult.apply(this, arguments);
@@ -10322,7 +10546,7 @@ const GLOSS = [
   {c:'八字', k:'歲運並臨', d:'流年的干支跟大運的干支一模一樣。那一年的吉凶會被放大。'},
   {c:'八字', k:'天剋地沖', d:'兩柱的天干相剋、地支相沖。變動大。'},
   {c:'八字', k:'空亡', d:'每十天一旬，有兩個地支輪空。八字裡哪一柱落空亡，那一柱的力量打折，也主虛、不落實。'},
-  {c:'八字', k:'羊刃', d:'日主最旺的那個地支，極剛。用得好有魄力，用不好主衝動、刀傷、手術。'},
+  {c:'八字', k:'羊刃', d:'日主最旺的那個地支，極剛。用得好有魄力，用不好容易衝動、與人起衝突。'},
   {c:'八字', k:'驛馬', d:'主走動、出差、搬家、出國。'},
   {c:'八字', k:'桃花', d:'又叫咸池。主人緣、異性緣。', a:['咸池']},
   {c:'八字', k:'華蓋', d:'主孤高、聰明，跟宗教、藝術、玄學有緣。'},
@@ -10346,7 +10570,11 @@ const GLOSS = [
   {c:'紫微', k:'空宮', d:'宮裡沒有主星。這時借對面那一宮的主星來看。'},
   {c:'紫微', k:'對宮', d:'正對面的那一宮。對宮的星會照過來，影響很直接。'},
   {c:'紫微', k:'五行局', d:'水二局、木三局、金四局、土五局、火六局。決定幾歲開始走第一個大限。'},
-  {c:'紫微', k:'消法', d:'命盤裡有煞星或化忌時，用實際的行動（例如手術、破相、金屬植入）把那個徵兆「應掉」。這是作者整合倪海廈醫理的個人心法，不是古籍原文。'}
+  {c:'紫微', k:'兩夾', d:'一宮左右兩旁的鄰宮。成對的星（例如左輔右弼、擎羊陀羅）一左一右夾著這一宮，叫「夾」。傳統看宮位講究本宮、對宮、三合、兩鄰各有輕重：本宮最重要，兩旁相夾的影響常被忽略，有時比對宮還直接。', a:['夾宮']},
+  {c:'紫微', k:'自化', d:'用某一宮自己的天干排四化，剛好化到這一宮自己的星上，叫自化（自化祿、自化權、自化科、自化忌）。'},
+  {c:'紫微', k:'順行大限', d:'陽年生的男命、陰年生的女命，大限從命宮往父母宮、福德宮的方向走；陰男陽女反過來，往兄弟宮、夫妻宮的方向走，叫逆行大限。', a:['逆行大限']},
+  {c:'紫微', k:'四馬地', d:'寅、申、巳、亥四個宮位，傳統上主變動、走動。'},
+  {c:'紫微', k:'四墓庫', d:'辰、戌、丑、未四個屬土的宮位，有收藏、累積的意思。其中辰叫天羅、戌叫地網。', a:['天羅地網']}
 ];
 
 
@@ -10421,10 +10649,10 @@ document.addEventListener('click', e=>{
 
 /* ---------- 資料來源 ---------- */
 const SRC_ROWS = [
-  ['紫微排盤', '傳統安星法；農曆換算涵蓋 1900–2059 年。', '核心算法已用作者驗證過的命盤逐項核對。火星、鈴星用常見的三合定位法，各派略有出入。'],
+  ['秤骨歌', '民間通行本，託名唐代袁天罡；年、月、日、時骨重表與男命歌訣，以 5 份整理資料互相核對（癸亥年有 6 錢、7 錢兩說，採 7 錢）。', '白話說明是 App 自己寫的，刻意不做宿命論斷；不放進 AI 提詞，也不和紫微、八字一起論斷。'],
+  ['紫微排盤', '傳統安星法；農曆換算涵蓋 1900–2098 年（2026-11 校正 1956、1996、2033 三年）。', '核心算法已用作者驗證過的命盤逐項核對。火星、鈴星用常見的三合定位法，各派略有出入。'],
   ['紫微四化', '出生年的四化是各派共通的。流年四化預設用方外人的做法（流年命宮的宮干），可以在「說明・設定」改成用年干（三合派）。', '倪海廈只用出生年的四化，不用飛化。畫面上會標明每一條是哪一種。'],
   ['主星解讀', '《紫微斗數全書》《深谷老人紫微星訣》原文。', '白話的「人設」稱號是 App 的整理，不是古籍原文。'],
-  ['消法', '作者整合倪海廈醫理的個人心法。', '不是逐字出自古籍。'],
   ['合盤', '出生年四化互飛是飛星派常見做法；主星對位、關係宮出自《天紀》筆記。', '關係宮宮干的祿忌是現代飛星派做法，各家不一，只在專業模式顯示。沒有找到方外人本人的合盤做法。'],
   ['相似名人', '160 張可查證的命盤：《紫微斗數全書》古人命例，加上有出生時間紀錄的近代名人。', '命盤相近不代表人生相同。'],
   ['八字排盤', '十二節交節時刻用天文曆算法預先算好（1899–2060 年，精確到分鐘）。', '與 lunar-python 比對 3,528 組生辰，四柱全部一致。'],
@@ -10464,11 +10692,13 @@ const V2_LIB = {
   mingua:{t:'六十四卦命卦查詢', s:'先天、後天、流年命卦', n:'minguaWrap', ic:'時'},
   fs64:{t:'陽宅方位六十四卦', s:'八種家人 × 八個方位，完整六十四卦解讀', n:'fengshuiRefWrap', ic:'家宅'},
   theory:{t:'風水篇理論', s:'尋龍、看水、明堂、案山、水口、羅經', n:'fengshuiTheoryWrap', ic:'出外'},
-  face:{t:'面相・手相・經絡', s:'與命盤互相印證的傳統相學對照', n:'advRef', ic:'自身', open:'advRef'},
+  face:{t:'面相・手相・閑宮', s:'傳統相學對照與紫微閑宮表', n:'advRef', ic:'自身', open:'advRef'},
+  cg:{t:'秤骨歌（民俗）', s:'年、月、日、時各有骨重，合計幾兩幾錢，配一首歌訣', n:'cgWrap', ic:'月'},
   src:{t:'資料來源', s:'每個功能依據哪本書、哪一派，哪些是 App 自己的整理', n:'srcWrap', ic:'源'}
 };
 function openLib(id){
   const L = V2_LIB[id]; if(!L) return;
+  if(id==='cg' && typeof cgInitCalc==='function'){ try{ cgInitCalc(); const w = document.getElementById('cgWrap'); if(w && w._fill) w._fill(); }catch(e){} }
   const node = document.getElementById(L.n); if(!node) return;
   const wasHidden = node.classList.contains('hidden');
   node.classList.remove('hidden');
@@ -10706,14 +10936,14 @@ function bzShensha(bz){
   const ty = BZ_TIANYI[P.day.gan] + BZ_TIANYI[P.year.gan];
   add('天乙貴人', BZ_PK.filter(k=> ty.includes(P[k].zhi)), '逢凶化吉之最強貴人，主有人提攜。');
   add('文昌', BZ_PK.filter(k=> P[k].zhi===BZ_WENCHANG[P.day.gan]), '主聰明，利讀書考試。');
-  const D = {桃花:['人緣好、異性緣強（又名咸池）。','倪師：用來判斷疾病是否與縱慾有關、或破財是否因感情而起；任氏則認為「咸池驛馬半推詳」，不可據此論人品。'],
+  const D = {桃花:['人緣好、異性緣強（又名咸池）。','倪師：用來看破財是否因感情而起；任氏則認為「咸池驛馬半推詳」，不可據此論人品。'],
              驛馬:['主變動、奔波、出國、搬家。',''], 華蓋:['主孤傲、聰明，與宗教、玄學、藝術有緣。','']};
   Object.keys(BZ_SAN_T).forEach(nm=>{
     const ks = [];
     ['year','day'].forEach(base=>{ const t = BZ_SAN_T[nm][BZ_SAN[P[base].zhi]]; BZ_PK.forEach(k=>{ if(k!==base && P[k].zhi===t) ks.push(k); }); });
     add(nm, ks, D[nm][0], D[nm][1]);
   });
-  if(BZ_YANGREN[P.day.gan]) add('羊刃', BZ_PK.filter(k=> P[k].zhi===BZ_YANGREN[P.day.gan]), '極端剛強之星：為喜則威權顯赫；為忌時，傳統上與刀械、手術、破財一類的象有關。', '倪師很重視羊刃，常把它和金屬器械、開刀一類的事連在一起看。');
+  if(BZ_YANGREN[P.day.gan]) add('羊刃', BZ_PK.filter(k=> P[k].zhi===BZ_YANGREN[P.day.gan]), '極端剛強之星：為喜則威權顯赫；為忌時，傳統上與衝突、破財一類的象有關。', '倪師很重視羊刃，常把它和金屬器械一類的事連在一起看。');
   if(['庚辰','庚戌','壬辰','戊戌'].includes(P.day.gan+P.day.zhi)) add('魁罡', ['day'], '日柱魁罡，主性格剛烈、果斷、有領導力。', '傳統說法：魁罡最怕刑沖，日主身強較能發揮。');
   const kong = bz.xunKongDay || [];
   add('空亡', BZ_PK.filter(k=> k!=='day' && kong.includes(P[k].zhi)), `日柱旬空在「${kong.join('')}」，落在空亡的那一柱力量減半，主虛而不實。`);
@@ -11832,13 +12062,13 @@ buildAiPrompt = function(d){
 buildCombinedPrompt = function(records){
   const note = ((document.getElementById('combineNoteInput')||{}).value||'').trim();
   const userTexts = [note];
-  records.forEach(r=>{ userTexts.push(r.question, r.full && r.full.note); if(r.type==='消法比對' && r.full) userTexts.push(r.full.promptBlock); });
+  records.forEach(r=>{ userTexts.push(r.question, r.full && r.full.note); });
   if(sancaiL1(...userTexts)) return SANCAI_BLOCK;
   if(sancaiDV(...userTexts)) setTimeout(()=> sancaiDvCare(false), 60);
   const blocks = records.map((r,i)=>{
     const roleTag = r.role ? `・對象：${r.role}` : '';
     const label = `第${i+1}項・${r.type}${roleTag}`;
-    if(r.type === '紫微流年' || r.type === '紫微大限' || r.type === '紫微命盤' || r.type === '紫微流月' || r.type === '八字' || r.type === '消法比對'){
+    if(r.type === '紫微流年' || r.type === '紫微大限' || r.type === '紫微命盤' || r.type === '紫微流月' || r.type === '八字'){
       return `【${label}】\n${r.full.promptBlock}`;
     }
     return buildCastDataBlock(r.full, label);
@@ -12685,7 +12915,7 @@ document.addEventListener('click', e=>{
   renderCastVerdict = function(v, origName, chgName){ __rcvLog(v, origName, chgName); try{ if(lyCastOpen){ lyCastOpen = false; lyLogAdd(questionText); } }catch(e){} }; }
 
 /* ===== 長期維運（2026-11-25）：版本號、錯誤紀錄、資料保存、備份提醒 ===== */
-const APP_VERSION = '2026.11.25';
+const APP_VERSION = '2026.12.09.2';
 const FEEDBACK_URL = 'https://github.com/iDrifting/ZenSanCai-app_v1.0/issues';
 const ERRLOG_KEY = 'sancai_errlog_v1';
 function errLogAdd(msg, where){
@@ -12755,15 +12985,666 @@ function backupLater(){ try{ localStorage.setItem(BK_SNOOZE, String(Date.now()))
 try{ backupInfoRender(); backupTipRender(); }catch(e){}
 document.getElementById('helpOpenBtn').addEventListener('click', ()=>{ try{ backupInfoRender(); }catch(e){} });
 
+/* 顯示設定介面（字的大小、外觀） */
+(function(){
+  const D = window.SC_DISPLAY; if(!D) return;
+  const mark = ()=>{ document.querySelectorAll('#dspFs button').forEach(b=> b.classList.toggle('on', b.dataset.v===D.fs));
+                     document.querySelectorAll('#dspTh button').forEach(b=> b.classList.toggle('on', b.dataset.v===D.theme)); };
+  mark();
+  document.getElementById('dspFs').addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return; D.setFs(b.dataset.v); mark(); });
+  document.getElementById('dspTh').addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b || b.dataset.v===D.theme) return; D.theme = b.dataset.v; mark(); setTimeout(()=> D.setTheme(b.dataset.v), 150); });
+  if(D.theme==='auto' && window.matchMedia){ try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=> location.reload()); }catch(e){} }
+})();
+
+
+/* ===== 秤骨歌（民俗，2026-12-04）=====
+   骨重表：以錢為單位。年表依六十甲子（甲子起），月為農曆正月起，日為初一起，時為子時起。
+   來源：網路通行本，以 5 份獨立整理的資料互相核對；癸亥年有 6 錢、7 錢兩種版本，採多數的 7 錢。
+   歌訣：男命通行本，各版本字句略有出入；白話說明為三才自行撰寫，不做宿命論斷。
+   刻意不放進 AI 提詞，也不和紫微、八字一起論斷。 */
+const CG_YEAR = [12,9,6,7,12,5,9,8,7,8,15,9,16,8,8,19,12,6,8,7,5,15,6,16,15,7,9,12,10,7,15,6,5,14,14,9,7,7,9,12,8,7,13,5,14,5,9,17,5,7,12,8,8,6,19,6,8,16,10,7], CG_MONTH = [6,7,18,9,5,16,9,15,18,8,9,5], CG_DAY = [5,10,8,15,16,15,8,16,8,16,9,17,8,17,10,8,9,18,5,15,10,9,8,9,15,18,7,8,16,6], CG_HOUR = [16,6,7,10,9,16,10,8,8,9,6,6];
+const CG_VERSE = {21:["短命非業謂大空", "平生災難事重重", "凶禍頻臨陷逆境", "終世困苦事不成"],22:["身寒骨冷苦伶仃", "此命推來行乞人", "勞勞碌碌無度日", "終年打拱過平生"],23:["此命推來骨肉輕", "求謀做事事難成", "妻兒兄弟實難靠", "外出他鄉做散人"],24:["此命推來福祿無", "門庭困苦總難榮", "六親骨肉皆無靠", "流浪他鄉作老翁"],25:["此命推來祖業微", "門庭營度似稀奇", "六親骨肉如冰炭", "一世勤勞自把持"],26:["平生衣祿苦中求", "獨自營謀事不休", "離祖出門宜早計", "晚來衣祿自無憂"],27:["一生作事少商量", "難靠祖宗作主張", "獨馬單槍空做去", "早年晚歲總無長"],28:["一生行事似飄蓬", "祖宗產業在夢中", "若不過房改名姓", "也當移徙二三通"],29:["初年運限未曾亨", "縱有功名在後成", "須過四旬才可立", "移居改姓始為良"],30:["勞勞碌碌苦中求", "東奔西走何日休", "若使終身勤與儉", "老來稍可免憂愁"],31:["忙忙碌碌苦中求", "何日雲開見日頭", "難得祖基家可立", "中年衣食漸無憂"],32:["初年運蹇事難謀", "漸有財源如水流", "到得中年衣食旺", "那時名利一齊收"],33:["早年作事事難成", "百計徒勞枉費心", "半世自如流水去", "後來運到得黃金"],34:["此命福氣果如何", "僧道門中衣祿多", "離祖出家方為妙", "朝晚拜佛念彌陀"],35:["生平福量不周全", "祖業根基覺少傳", "營事生涯宜守舊", "時來衣食勝從前"],36:["不須勞碌過平生", "獨自成家福不輕", "早有福星常照命", "任君行去百般成"],37:["此命般般事不成", "弟兄少力自孤成", "雖然祖業須微有", "來得明時去不明"],38:["一身骨肉最清高", "早入黌門姓氏標", "待到年將三十六", "藍衫脫去換紅袍"],39:["此命終身運不通", "勞勞作事盡皆空", "苦心竭力成家計", "到得那時在夢中"],40:["平生衣祿是綿長", "件件心中自主張", "前面風霜多受過", "後來必定享安康"],41:["此命推來事不同", "為人能幹異凡庸", "中年還有逍遙福", "不比前時運未通"],42:["得寬懷處且寬懷", "何用雙眉皺不開", "若使中年命運濟", "那時名利一齊來"],43:["為人心性最聰明", "作事軒昂近貴人", "衣祿一生天數定", "不須勞碌過平生"],44:["萬事由天莫苦求", "須知福祿命裡收", "少壯名利難如意", "晚景欣然更不憂"],45:["名利推來竟若何", "前番辛苦後奔波", "命中難養男與女", "骨肉扶持也不多"],46:["東西南北盡皆通", "出姓移居更覺隆", "衣祿無虧天數定", "中年晚景一般同"],47:["此命推為旺末年", "妻榮子貴自怡然", "平生原有滔滔福", "財源滾滾似水流"],48:["初年運道未曾亨", "若是蹉跎再不興", "兄弟六親皆無靠", "一身事業晚年成"],49:["此命推來福不輕", "自成自立顯門庭", "從來富貴人欽敬", "使婢差奴過一生"],50:["為利為名終日勞", "中年福祿也多遭", "老來自有財星照", "不比前番目下高"],51:["一世榮華事事通", "不須勞碌自亨通", "弟兄叔侄皆如意", "家業成時福祿宏"],52:["一世榮華事事能", "不須勞思自然寧", "宗族欣然心皆好", "家業豐亨自稱心"],53:["此格推來氣象真", "興家發達在其中", "一生福祿安排定", "卻是人間一富翁"],54:["此命推來厚且清", "詩書滿腹看功成", "豐衣足食自然穩", "正是人間有福人"],55:["走馬揚鞭爭利名", "少年作事費籌論", "一朝福祿源源至", "富貴榮華顯六親"],56:["此格推來禮義通", "一身福祿用無窮", "甜酸苦辣皆嘗過", "滾滾財源穩且豐"],57:["福祿豐盈萬事全", "一身榮耀樂天年", "名揚威震人爭羨", "此世逍遙宛似仙"],58:["平生福祿自然來", "名利兼全福壽偕", "雁塔題名為貴客", "紫袍金帶走金階"],59:["細推此格妙且清", "必定才高禮義通", "甲第之中應有分", "揚鞭走馬顯威榮"],60:["一朝金榜快題名", "顯祖榮宗立大功", "衣祿定然原裕足", "田園財帛更豐盈"],61:["不作朝中金榜客", "定為世上大財翁", "聰明天賦經書熟", "名顯高科自是榮"],62:["此命生來福不窮", "讀書必定顯親宗", "紫衣金帶為卿相", "富貴榮華皆可同"],63:["命主為官福祿長", "得來富貴定非常", "名題金塔傳金榜", "定中高科天下揚"],64:["此格威權不可當", "紫袍金帶坐高堂", "榮華富貴誰能及", "萬古留名姓氏揚"],65:["細推此命福非輕", "富貴榮華孰與爭", "定國安邦人極品", "威聲顯赫震寰瀛"],66:["此格人間一福人", "堆金積玉滿堂春", "從來富貴由天定", "正笏垂紳謁聖君"],67:["此命生來福自宏", "田園家業最高隆", "平生衣祿盈豐足", "一世榮華萬事通"],68:["富貴由天莫苦求", "萬金家計不須謀", "如今不比前番事", "祖業根基千古留"],69:["君是人間衣祿星", "一生富貴眾人欽", "縱然福祿由天定", "安享榮華過一生"],70:["此命推來福祿宏", "不須愁慮苦勞心", "一生天定衣與祿", "富貴榮華主一生"],71:["此命生成大不同", "公侯卿相在其中", "一生自有逍遙福", "富貴榮華極品隆"]};
+const CG_PLAIN = {21:"歌訣寫得最重，說的是起步條件少、阻礙多。換個角度看：凡事穩字當頭，不冒險、不貪快，一步一步把根基打好。",22:"歌訣說早年辛苦、居無定所。現代的意思是靠自己打拚、四處闖蕩，有一技之長和可靠的人脈，就是最大的本錢。",23:"歌訣說做事不易成、家人助力少，宜往外地發展。不必執著原生環境，走出去、自己建立的人脈和小家庭更可靠。",24:"歌訣說祖上庇蔭少、要離鄉打拚。重點在獨立：早點培養自己的專長與積蓄，晚年的安穩靠自己累積。",25:"歌訣說家業單薄、親人關係冷淡，一生勤勞自己撐起。意思是自立型的人，越早學會理財與經營，越能穩定。",26:"早年衣食要辛苦去求，宜早點出外闖蕩；歌訣最後一句說晚年衣祿無憂，屬於先苦後安的型。",27:"做事常一個人拿主意，不太靠家裡。好處是獨立果斷；提醒是多找人商量，單打獨鬥容易事倍功半。",28:"一生變動較多，像蓬草隨風，可能多次搬遷或換跑道。把變動當成歷練，在新環境落地生根就好。",29:"早年運勢平平，功名在後頭，大約四十歲以後才站穩。屬於大器晚成，前半段重在累積。",30:"勞碌奔波的型。歌訣自己給了答案：一生勤勞又節儉，老來就能免去憂愁。",31:"前段忙碌辛苦，像在等雲開見日；不靠祖業也能自己成家，中年以後衣食漸漸無憂。",32:"早年做事不順，之後財源漸漸進來，到中年衣食旺盛，名和利一起到。典型的漸入佳境。",33:"早年努力常常白費，前半生像流水；後來運到，收穫才出現。重點是撐過前段、不輕易放棄。",34:"歌訣說適合清修、宗教或精神性的工作。現代可以理解為：在助人、修行、身心安頓相關的領域較能安身立命。",35:"福分不算周全，家業傳承少，經營上宜守成、不躁進；時機到了，生活會比從前好。",36:"不必過度勞碌，自己成家立業，常有貴人或好運相助，想做的事多能做成。",37:"做事容易半途而廢，兄弟助力少；錢財來得明白、去得不明白。提醒是做好記帳與守財。",38:"清高有才，早年讀書出眾，歌訣說三十六歲左右換上紅袍，指中年在職位或名聲上有明顯晉升。",39:"辛苦經營卻常覺得一場空。提醒是目標要具體、別分散力氣，把努力集中在看得見成果的地方。",40:"衣食長久，凡事有自己的主見；前半生經歷較多風霜，後來必定安康。",41:"能力出眾、與眾不同；中年以後有逍遙的福氣，比早年順利得多。",42:"凡事看開些、別總皺眉；中年運勢一通，名和利會一起來。",43:"聰明、做事大方，容易接近貴人；衣食一生有著落，不必過度勞碌。",44:"凡事不必強求；年輕時名利未必如意，晚景欣然、沒有憂愁。",45:"前半辛苦奔波、名利不易；歌訣也提到子女緣與親人扶持較薄。重點在經營自己的生活與支持圈。",46:"到哪裡都行得通，離鄉或改變環境後更興旺；衣食無缺，中年與晚年一樣安穩。",47:"越到後半生越旺，家庭和樂、子女有成，財源像流水一樣不斷。",48:"早年運勢不順、容易蹉跎，親人助力少；事業要到晚年才成。屬於晚成型，耐心是關鍵。",49:"福分不輕，能自立門戶、光耀家門，受人敬重，生活安適。",50:"為名為利終日勞碌，中年福祿也有起伏；老來財運轉好，比眼前更高一層。",51:"一生榮華、事事順遂，兄弟親人和睦，家業成時福祿豐厚。",52:"一生順利、做事得心應手，不必太勞心；家族和樂，家業豐足稱心。",53:"氣度格局好，有興家立業之象；一生福祿安排得宜，是富足之人。",54:"人品厚道清正，學識豐富，靠才學成功；衣食豐足、生活安穩，是有福之人。",55:"年輕時積極爭取名利、事事費心規劃；一朝福祿到來，富貴也能照顧到親人。",56:"講禮義、人緣好，一生福祿用不完；酸甜苦辣都嘗過，財源穩定豐足。",57:"福祿豐盈、萬事周全，一生榮耀、受人稱羨，生活逍遙自在。",58:"福祿自然而來，名利兼得又長壽；歌訣以科舉題名、穿紫袍比喻地位顯達。",59:"格局清朗，才高又講禮義，在考試、資格或專業上有所成就，事業有聲有色。",60:"有一舉成名、光耀門楣之象，衣祿充足，田產財帛更加豐盈。",61:"就算不走官途，也是世上的大財主；天資聰明、學問紮實，名聲顯揚。",62:"福分不斷，讀書能光耀家族；歌訣以紫衣金帶、位居卿相形容地位之高。",63:"適合公職或管理，福祿長久，富貴非比尋常，名聲遠揚。",64:"有威望與權力之象，地位崇高，名聲能長久流傳。",65:"福分厚重、富貴少有人能比，歌訣以安邦定國、威名遠播形容格局之大。",66:"人間有福之人，家中堆金積玉、滿堂和樂，歌訣以朝見君王形容身分尊貴。",67:"福分寬厚，田園家業興隆，一生衣祿豐足、萬事亨通。",68:"富貴自來、不必苦求，家計豐厚，祖業根基能長久保持。",69:"像人間的衣祿之星，一生富貴、受人欽敬，安享榮華。",70:"福祿宏大，不必憂慮勞心，一生衣祿有著落，富貴榮華。",71:"歌訣中最重的一格，以公侯卿相形容地位，一生逍遙、富貴到頂。"};
+const CG_NUM = '零一二三四五六七八九';
+function cgWeightText(q){ const l = Math.floor(q/10), c = q%10; return (l ? CG_NUM[l] + '兩' : '') + (c ? CG_NUM[c] + '錢' : ''); }
+/* lunar: {year, month, day, isLeap}；hourIdx 0=子…11=亥 */
+function chengguOf(lunar, hourIdx){
+  const yg = yearGanZhi(lunar.year), yi = ((yg.ganIdx*6 - yg.zhiIdx*5) % 60 + 60) % 60;
+  const p = { y: CG_YEAR[yi], m: CG_MONTH[lunar.month-1], d: CG_DAY[lunar.day-1], h: CG_HOUR[hourIdx] };
+  const total = p.y + p.m + p.d + p.h;
+  return { parts:p, total, yearGZ: GAN[yg.ganIdx] + ZHI[yg.zhiIdx], lunar, hourIdx, verse: CG_VERSE[total], plain: CG_PLAIN[total] };
+}
+function chengguOfSolar(dateISO, hourVal){
+  const [y,m,d] = String(dateISO).split('-').map(Number);
+  const [hi, sh] = String(hourVal||'0-0').split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m-1, d)); if(sh) dt.setUTCDate(dt.getUTCDate()+1);
+  const lu = solar2lunar(dt.getUTCFullYear(), dt.getUTCMonth()+1, dt.getUTCDate());
+  return chengguOf(lu, hi||0);
+}
+function cgResultHtml(r){
+  if(!r || !r.verse) return '<p class="cg-note">這個日期無法計算。</p>';
+  const MN = ['正','二','三','四','五','六','七','八','九','十','十一','十二'];
+  const lm = (r.lunar.isLeap?'閏':'') + MN[r.lunar.month-1] + '月', ld = V2_DAY[r.lunar.day-1];
+  const leap = r.lunar.isLeap ? `<p class="cg-note">你生在閏${MN[r.lunar.month-1]}月，這裡照${MN[r.lunar.month-1]}月計算；也有人照下一個月算，結果會不同。</p>` : '';
+  return `<div class="cg-res">
+    <div class="cg-w">${cgWeightText(r.total)}</div>
+    <div class="cg-parts"><span>年 ${r.yearGZ}<b>${cgWeightText(r.parts.y)}</b></span><span>月 ${lm}<b>${cgWeightText(r.parts.m)}</b></span><span>日 ${ld}<b>${cgWeightText(r.parts.d)}</b></span><span>時 ${ZHI[r.hourIdx]}時<b>${cgWeightText(r.parts.h)}</b></span></div>
+    <div class="cg-verse">${r.verse.map(l=>`<p>${l}</p>`).join('')}</div>
+    <p class="cg-plain">${r.plain}</p>
+    ${leap}
+    <p class="cg-note">秤骨歌是民間流傳的算法，託名唐代袁天罡，結果只有 51 種，同年、同月、同日、同時辰出生的人答案都一樣，也和紫微、八字沒有對應關係，看看就好。輕重不代表人生好壞。歌訣採男命通行本，各版本字句略有出入。</p>
+    <button type="button" class="pc-btn cg-share" data-cg-share="${r.lunar.year}|${r.lunar.month}|${r.lunar.day}|${r.lunar.isLeap?1:0}|${r.hourIdx}">分享秤骨圖卡</button>
+  </div>`;
+}
+function cgOpenSheet(r){
+  openSheet({ head:`<div class="sh-hd"><div class="sh-ic">${v2Ic('月','')}</div><div><div class="sh-k">民俗參考</div><div class="sh-t">秤骨歌</div></div></div>`, html: cgResultHtml(r) });
+}
+/* 書庫裡的計算器 */
+function cgInitCalc(){
+  const w = document.getElementById('cgWrap'); if(!w || w.dataset.ready) return; w.dataset.ready = '1';
+  const hs = document.getElementById('hourSel');
+  w.innerHTML = `<p class="cg-intro">把出生的年、農曆月、農曆日、時辰各換成「骨重」，加起來是幾兩幾錢，再對一首歌訣。民間流傳，看看就好。</p>
+    <div class="field"><label>從家人帶入</label><select id="cgPerson"><option value="">自己輸入</option></select></div>
+    <div class="field"><label>國曆生日</label><input type="date" id="cgDate" min="1901-02-19" max="2098-12-31"></div>
+    <div class="field"><label>出生時辰</label><select id="cgHour">${hs ? hs.innerHTML : ''}</select></div>
+    <button type="button" class="mystic" id="cgCalcBtn" style="width:100%;margin-top:6px;">秤一秤</button>
+    <div id="cgOut" style="margin-top:14px;"></div>`;
+  const sel = w.querySelector('#cgPerson');
+  const fill = ()=>{ const list = loadPresets();
+    sel.innerHTML = '<option value="">自己輸入</option>' + list.filter(p=>p && p.date).map((p,i)=>`<option value="${i}">${escapeHtml(p.label||('家人'+(i+1)))}</option>`).join('');
+    sel._list = list.filter(p=>p && p.date); };
+  fill(); w._fill = fill;
+  sel.addEventListener('change', ()=>{ const p = (sel._list||[])[+sel.value]; if(sel.value!=='' && p){ w.querySelector('#cgDate').value = p.date; w.querySelector('#cgHour').value = p.hour || '0-0'; } });
+  w.querySelector('#cgCalcBtn').addEventListener('click', ()=>{
+    const dv = w.querySelector('#cgDate').value, hv = w.querySelector('#cgHour').value, out = w.querySelector('#cgOut');
+    if(!dv || !hv){ out.innerHTML = '<p class="cg-note">請選好生日和時辰。</p>'; return; }
+    try{ out.innerHTML = cgResultHtml(chengguOfSolar(dv, hv)); }catch(e){ out.innerHTML = '<p class="cg-note">這個日期無法計算。</p>'; }
+  });
+}
+/* 紫微命盤結果下方一行入口 */
+{ const __rpCg = renderPersona;
+  renderPersona = function(c, o){
+    const ret = __rpCg.apply(this, arguments);
+    try{
+      const act = document.getElementById('pcShareBtn') && document.getElementById('pcShareBtn').closest('.pc-actions');
+      if(act && c && c.lunar && c.lunar.year && !act.parentNode.querySelector('.pc-cg')){
+        const r = chengguOf(c.lunar, c.hourIdx);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'pc-cg';
+        b.innerHTML = `秤骨 <b>${cgWeightText(r.total)}</b><span>民俗參考 ›</span>`;
+        b.addEventListener('click', ()=> cgOpenSheet(r));
+        act.insertAdjacentElement('afterend', b);
+      }
+    }catch(e){}
+    return ret;
+  };
+}
+/* 分享圖卡 */
+function cgDrawCard(r){
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d'), SERIF = "'Noto Serif TC', serif", SANS = "'Noto Sans TC', sans-serif";
+  const PAPER = '#f3ecdd', INK = '#22201b', SOFT = '#6b665b', RED = '#b5352a', BRASS = '#8a7248';
+  x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(138,114,72,.45)'; x.lineWidth = 2; x.strokeRect(48, 48, W-96, H-96);
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = BRASS; x.font = `500 30px ${SANS}`; x.fillText('民 俗 參 考 ・ 秤 骨 歌', W/2, 150);
+  x.fillStyle = INK; x.font = `900 120px ${SERIF}`; x.fillText(cgWeightText(r.total), W/2, 320);
+  const MN = ['正','二','三','四','五','六','七','八','九','十','十一','十二'];
+  x.fillStyle = SOFT; x.font = `400 28px ${SANS}`;
+  x.fillText(`年 ${r.yearGZ} ${cgWeightText(r.parts.y)}　月 ${(r.lunar.isLeap?'閏':'')+MN[r.lunar.month-1]}月 ${cgWeightText(r.parts.m)}　日 ${V2_DAY[r.lunar.day-1]} ${cgWeightText(r.parts.d)}　時 ${ZHI[r.hourIdx]} ${cgWeightText(r.parts.h)}`, W/2, 390);
+  x.strokeStyle = 'rgba(138,114,72,.35)'; x.beginPath(); x.moveTo(240, 440); x.lineTo(W-240, 440); x.stroke();
+  x.fillStyle = INK; x.font = `700 54px ${SERIF}`;
+  r.verse.forEach((l, i)=> x.fillText(l, W/2, 540 + i*92));
+  x.fillStyle = SOFT; x.font = `400 32px ${SANS}`; x.textAlign = 'left';
+  const maxW = W - 240; let line = '', y = 960;
+  for(const ch of r.plain){ if(x.measureText(line + ch).width > maxW){ x.fillText(line, 120, y); line = ch; y += 50; } else line += ch; }
+  if(line) x.fillText(line, 120, y);
+  x.textAlign = 'center'; x.fillStyle = BRASS; x.font = `400 24px ${SANS}`;
+  x.fillText('民間流傳、託名袁天罡，看看就好・用「三才」App 算的', W/2, H-96);
+  return cv;
+}
+async function cgShare(r){
+  try{ if(document.fonts && document.fonts.load){ await Promise.race([Promise.all([document.fonts.load('900 120px "Noto Serif TC"'), document.fonts.load('400 32px "Noto Sans TC"')]), new Promise(res=>setTimeout(res,1500))]); } }catch(e){}
+  const cv = cgDrawCard(r), text = `我的骨重是${cgWeightText(r.total)}（民俗秤骨歌）。用「三才」App 算的。`;
+  let blob = null; try{ blob = await new Promise(res=> cv.toBlob(res, 'image/png')); }catch(e){}
+  if(blob && navigator.canShare){
+    const file = new File([blob], 'sancai-chenggu.png', {type:'image/png'});
+    if(navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file], title:'秤骨歌', text}); return; }catch(e){ if(e && e.name==='AbortError') return; } }
+  }
+  const url = cv.toDataURL('image/png');
+  document.getElementById('cardPreviewImg').src = url; document.getElementById('cardPreviewDl').href = url;
+  document.getElementById('cardPreviewModal').classList.add('show');
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest && e.target.closest('[data-cg-share]'); if(!b) return;
+  const [y,m,d,lp,h] = b.dataset.cgShare.split('|').map(Number);
+  cgShare(chengguOf({year:y, month:m, day:d, isLeap:!!lp}, h));
+});
+
+/* ---------- 臺灣鐘錶時間比標準時間（UTC+8）快 1 小時的期間：資料取自 IANA 時區資料庫 Asia/Taipei ---------- */
+const TW_FAST_CLOCK = [
+  ['1937-10-01','1945-09-21','jp'],
+  ['1946-05-15','1946-10-01'], ['1947-04-15','1947-11-01'],
+  ['1948-05-01','1948-10-01'], ['1949-05-01','1949-10-01'], ['1950-05-01','1950-10-01'], ['1951-05-01','1951-10-01'],
+  ['1952-03-01','1952-11-01'], ['1953-04-01','1953-11-01'], ['1954-04-01','1954-11-01'],
+  ['1955-04-01','1955-10-01'], ['1956-04-01','1956-10-01'], ['1957-04-01','1957-10-01'], ['1958-04-01','1958-10-01'], ['1959-04-01','1959-10-01'],
+  ['1960-06-01','1960-10-01'], ['1961-06-01','1961-10-01'],
+  ['1974-04-01','1974-10-01'], ['1975-04-01','1975-10-01'], ['1979-07-01','1979-10-01']
+];
+function twFastClockOf(iso){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return null;
+  const r = TW_FAST_CLOCK.find(([a, b])=> iso >= a && iso < b);
+  return r ? {from:r[0], to:r[1], jp:r[2]==='jp'} : null;
+}
+function dstHintText(iso){
+  const r = twFastClockOf(iso);
+  const [y, m] = (iso || '').split('-').map(Number);
+  if(r && r.jp) return `這一天臺灣使用日本時間，鐘錶比現在的臺灣時間快 1 小時。當時紀錄的出生時間請先<b>減 1 小時</b>再選時辰（例如紀錄 10:30，排盤用 9:30）。`;
+  if(r){
+    const [, fm, fd] = r.from.split('-').map(Number), [, tm, td] = r.to.split('-').map(Number);
+    const endD = new Date(Date.UTC(y, tm-1, td-1));
+    return `這一天臺灣正在實施<b>日光節約時間（夏令時間）</b>（${y} 年 ${fm}/${fd}–${endD.getUTCMonth()+1}/${endD.getUTCDate()}），鐘錶比標準時間快 1 小時。出生證明上的時間請先<b>減 1 小時</b>再選時辰（例如記載 10:30，排盤用 9:30）。在起訖日當天出生的，請以實際紀錄為準。`;
+  }
+  if(y >= 1986 && y <= 1991 && m >= 4 && m <= 9) return `如果是在<b>中國大陸</b>出生：1986–1991 年每年約 4 月中到 9 月中，大陸實施夏令時間，當時的時間要先減 1 小時（起訖日每年不同，請向長輩或出生證明確認）。在臺灣出生則不用調整。`;
+  return '';
+}
+function dstHintUpdate(prefix){
+  const el = document.getElementById(prefix + 'DstHint'), d = document.getElementById(prefix + 'Date');
+  if(!el || !d) return;
+  const t = dstHintText(d.value);
+  el.innerHTML = t; el.style.display = t ? '' : 'none';
+}
+['solar','bazi'].forEach(pf=>{
+  ['Year','Month','Day'].forEach(k=>{ const x = document.getElementById(pf + k); if(x) x.addEventListener('input', ()=> dstHintUpdate(pf)); });
+});
+{ const __o = setDateFieldsFromISO; setDateFieldsFromISO = function(prefix, iso){ __o(prefix, iso); dstHintUpdate(prefix); }; }
+
+/* ---------- 宮位面板：本・夾・對・合（本宮為主，兩旁相夾常被忽略） ---------- */
+const BJ_GOOD = [['左輔','右弼','左右'],['文昌','文曲','昌曲'],['天魁','天鉞','魁鉞'],['太陽','太陰','日月'],['紫微','天府','紫府']];
+const BJ_BAD = [['擎羊','陀羅','羊陀'],['火星','鈴星','火鈴'],['地空','地劫','空劫']];
+function bjHas(p, n){ return !!p && p.stars.some(s=>s.name===n); }
+function bjHua(p, tags){ return p ? p.stars.filter(s=>(s.hua||[]).some(h=>tags.includes(h))).map(s=>s.name+'化'+(s.hua||[]).filter(h=>tags.includes(h)).join('化')) : []; }
+function bjDesc(p){
+  if(!p) return '';
+  const m = (typeof v2Mains==='function' ? v2Mains(p) : p.stars.filter(s=>s.type==='main').map(s=>s.name));
+  return `${p.name}・${p.zhi}（${m.length ? m.join('、') : '空宮'}）`;
+}
+function bjJia(c, p){
+  const A = c.palaces.find(x=>x.idx===(p.idx+11)%12), B = c.palaces.find(x=>x.idx===(p.idx+1)%12);
+  const pair = ([a, b])=> (bjHas(A,a) && bjHas(B,b)) || (bjHas(A,b) && bjHas(B,a));
+  const good = BJ_GOOD.filter(pair).map(x=>x[2]), bad = BJ_BAD.filter(pair).map(x=>x[2]);
+  const gA = bjHua(A, ['祿','權','科']), gB = bjHua(B, ['祿','權','科']);
+  if(gA.length && gB.length) good.push(`${gA[0]}、${gB[0]}`);
+  const ji = bjHua(A, ['忌']).concat(bjHua(B, ['忌']));
+  return {A, B, good, bad, ji};
+}
+function bjSection(c, p){
+  if(!c || !p || !c.palaces) return '';
+  const J = bjJia(c, p);
+  const opp = c.palaces.find(x=>x.idx===(p.idx+6)%12);
+  const tri = [4, 8].map(k=> c.palaces.find(x=>x.idx===(p.idx+k)%12));
+  const self = p.stars.filter(s=>s.type==='good').map(s=>s.name), selfBad = p.stars.filter(s=>s.type==='bad').map(s=>s.name);
+  const jia = [];
+  if(J.good.length) jia.push(`<em class="g">兩旁有${J.good.join('、')}相夾：傳統上這一面比較容易得到旁人支援、幫襯。</em>`);
+  if(J.bad.length) jia.push(`<em class="w">兩旁有${J.bad.join('、')}相夾：壓力容易從旁邊來、兩頭拉扯，多半是不知不覺的消耗，不像正面衝突那麼明顯；這一面做事宜多留餘裕。${bjHas(p,'祿存')&&J.bad.includes('羊陀')?'（有祿存的宮一定被羊陀夾：有資源，也要花心力守。）':''}</em>`);
+  if(J.ji.length) jia.push(`<em class="w">旁邊有${J.ji.join('、')}（生年）：鄰宮卡住的事，容易牽動到這一面。</em>`);
+  if(!jia.length) jia.push('<em>兩旁沒有成對的吉星或煞星相夾。</em>');
+  const selfTxt = `${bjDesc(p)}${self.length ? '；吉星 ' + self.join('、') : ''}${selfBad.length ? '；煞星 ' + selfBad.join('、') : ''}`;
+  return `<div class="v2-sec-t" style="margin:14px 0 4px;font-size:14.5px">本・夾・對・合<small>看一宮的輕重順序</small></div>
+    <ol class="bj-list">
+      <li><b>本宮</b><span>${selfTxt}<em>最重要，先看這裡。</em></span></li>
+      <li><b>兩旁</b><span>${bjDesc(J.A)}、${bjDesc(J.B)}${jia.join('')}</span></li>
+      <li><b>對宮</b><span>${bjDesc(opp)}<em>正對面照過來，影響直接、也比較看得見。</em></span></li>
+      <li><b>三合</b><span>${tri.map(bjDesc).join('、')}<em>遠一點的呼應，綜合參看，不宜蓋過本宮。</em></span></li>
+    </ol>`;
+}
+
+/* =====================================================================
+   問卦白話答案（2026-12-05）
+   使用者反映問卦「太繞、答案不直覺」。這裡只改畫面上的說法與流程：
+   ・第一步：類別只顯示一行，要換再打開；「開始擲卦」緊接在下面。
+   ・結果：第一句直接用使用者自己的字回答（要不要／會不會／什麼時候），再說「因為」、「你可以怎麼做」、時間與卦象一句話。
+   ・細節分層：為什麼這樣說 → 卦象與原文 → 專業排盤。
+   ・有設定 API 金鑰就直接在 App 裡請 AI 解讀；沒有就一鍵複製。
+   castVerdict 的分數與五級判讀不變；送給 AI 的提詞（buildAiPrompt）也不變。
+   ===================================================================== */
+v2MakeChap2('castWhySec', '為什麼這樣說', '這個結論是怎麼來的', '辭');
+v2MakeChap2('yongshenSec', '專業排盤', '用神、裝卦、六親世應、六神', '源');
+
+/* ---------- 第一步：類別一行 ---------- */
+function lyOpenTopicSheet(){
+  const grid = document.getElementById('topicGrid'); if(!grid || typeof openSheet!=='function') return;
+  openSheet({head:`<div class="sh-hd"><div class="sh-ic">${v2Ic('書','')}</div><div><div class="sh-k">問卦</div><div class="sh-t">這一卦看哪一類</div></div></div>`,
+    html:'<p class="sh-p">選最接近你想問的那一類。問自己要不要做某件事，選「自己的事」。</p><div data-slot></div>', node:grid});
+}
+document.getElementById('topicGrid').addEventListener('click', e=>{
+  if(!(e.target.closest && e.target.closest('[data-k]'))) return;
+  const sb = document.getElementById('sheetBody');
+  if(sb && sb.contains(document.getElementById('topicGrid'))) setTimeout(()=>{ try{ closeSheet(); }catch(_){} }, 150);
+});
+lyTopicAutoRender = function(){
+  const box = document.getElementById('topicAuto'); if(!box) return;
+  const s = lySuggestTopic((document.getElementById('questionInput')||{}).value);
+  const cur = castTopicKey;
+  const ys = k=>{ const y = lyTopicYs(k); return y ? `<i class="bz-pro">・看${y}</i>` : ''; };
+  const two = !!(s && s.alt && s.alt!==s.k && (cur===s.k || cur===s.alt));
+  const hit = (s && s.hit && !castTopicManual && s.k===cur && cur!=='自己的事') ? `<small class="ta-hit">依問題裡的「${escapeHtml(s.hit)}」自動選</small>` : '';
+  box.innerHTML = two
+    ? `<div class="ta-row"><span class="ta-lab">這一卦看</span><span class="ta-hint">兩個角度選一個</span><button type="button" class="ta-chg">換一類</button></div>
+       <div class="ta-seg">${[s.k, s.alt].map(k=>`<button type="button" class="ta-opt${k===cur?' on':''}" data-k="${k}"><b>${k}</b><small>${LY_TOPIC_ANGLE[k]||''}${ys(k)}</small></button>`).join('')}</div>`
+    : `<div class="ta-row"><span class="ta-lab">這一卦看</span><b class="ta-k">${cur}</b><button type="button" class="ta-chg">換一類</button></div>
+       <div class="ta-ang">${LY_TOPIC_ANGLE[cur]||''}${ys(cur)}${hit}</div>`;
+  box.classList.remove('hidden');
+  box.querySelectorAll('[data-k]').forEach(b=> b.addEventListener('click', ()=>{ castTopicKey = b.dataset.k; castTopicManual = true; renderTopicGrid(); applyTopic(); lyTopicAutoRender(); }));
+  const c = box.querySelector('.ta-chg'); if(c) c.addEventListener('click', lyOpenTopicSheet);
+  lyNavH();
+};
+/* 「開始擲卦」黏在底部導覽列上方（被擠到畫面外時），需要導覽列的實際高度（會隨字級改變） */
+function lyNavH(){ const n = document.querySelector('.top-tabs'); const h = n ? Math.round(n.getBoundingClientRect().height) : 0; if(h) document.documentElement.style.setProperty('--ly-navh', h + 'px'); }
+window.addEventListener('resize', lyNavH);
+lyTopicAutoRender();
+
+/* 健康類：選了「健康」就一律不論好壞（不只看問題裡有沒有健康字眼） */
+{ const __ceHealth = castExtra;
+  castExtra = function(a){ const out = __ceHealth.apply(this, arguments); try{ if(a && !a.mode && castTopicKey==='健康') a.mode = 'health'; }catch(e){} return out; }; }
+/* 讓結論帶著原始分析（不列舉，不會被存進紀錄） */
+{ const __cvPlain = castVerdict;
+  castVerdict = function(a, movingArr){ const v = __cvPlain(a, movingArr); if(v){ try{ Object.defineProperty(v, '_a', {value:a, enumerable:false}); }catch(e){} } return v; }; }
+
+/* ---------- 白話用語 ---------- */
+const LY_SUBJ = {'自己的事':'你這邊','事業':'工作這件事','財運':'錢這件事','感情':'這段關係','考試':'這次考試','家人長輩':'長輩那邊',
+  '房屋文書':'房子、文件這件事','朋友合夥':'朋友、合夥這邊','子女寵物':'孩子（或寵物、下屬）那邊','健康':'這件事'};
+/* 動爻的六親，依「幫它」或「擋它」換成白話 */
+const LY_HELP = {'父母':'長輩、文件或消息','兄弟':'朋友、同輩','子孫':'晚輩、好點子或解決辦法','妻財':'錢或現實條件','官鬼':'上級、規範或工作上的推動'};
+const LY_BLOCK = {'父母':'文件、手續或長輩的意見','兄弟':'競爭者或開銷','子孫':'想放鬆、不想被綁住的心，或晚輩的事','妻財':'錢或現實條件的考量','官鬼':'壓力、規範或對手'};
+/* 六十四卦各一句白話（依卦名本義整理，不是古籍原文） */
+const LY_HEX_PLAIN = {
+  '乾為天':'剛健向前，但別太剛','坤為地':'順勢配合、穩穩承接','水雷屯':'剛起步，千頭萬緒慢慢理','山水蒙':'還看不清楚，多問多學',
+  '水天需':'等待時機，先別硬闖','天水訟':'容易有爭執，先把話講清楚','地水師':'要有人帶頭、照規矩來','水地比':'靠近、合作，找對的人',
+  '風天小畜':'小有累積，還差一點火候','天澤履':'步步小心，照規矩走','地天泰':'上下相通，好溝通','天地否':'上下不通，先守住',
+  '天火同人':'找志同道合的人一起做','火天大有':'收穫豐盛，記得謙虛','地山謙':'放低身段反而順','雷地豫':'氣氛好、有幹勁，但別鬆懈',
+  '澤雷隨':'順著情勢走，守住原則','山風蠱':'舊問題要整頓','地澤臨':'情勢漸漸靠近、變好','風地觀':'先觀察，看清楚再動',
+  '火雷噬嗑':'有阻礙要咬開，把事情講明','山火賁':'外表好看，內容更要紮實','山地剝':'正在剝落，先別動','地雷復':'開始回升，重新來過',
+  '天雷無妄':'照實做，不要想走捷徑','山天大畜':'累積實力，蓄勢待發','山雷頤':'先顧好基本，說話謹慎','澤風大過':'擔子太重，要找支撐',
+  '坎為水':'一關接一關，穩住、別冒險','離為火':'看清楚，依附對的人和事','澤山咸':'互相有感應、有吸引','雷風恆':'持之以恆，守得長久',
+  '天山遯':'該退一步就退','雷天大壯':'氣勢強，別太衝','火地晉':'往上走、受到賞識','地火明夷':'光芒先收起來，低調保護自己',
+  '風火家人':'先顧好家裡、內部','火澤睽':'意見不合，小事還可以','水山蹇':'路難走，先找人幫忙','雷水解':'難題開始解開',
+  '山澤損':'先捨一點、減少開銷','風雷益':'有增益，往好的方向改','澤天夬':'該下決斷、把話說開','天風姤':'意外的相遇，要分辨好壞',
+  '澤地萃':'人和事聚在一起','地風升':'一步步往上升','澤水困':'被困住，先守住心志','水風井':'守本分，細水長流',
+  '澤火革':'該改變了，等時機成熟','火風鼎':'新局面、新位置','震為雷':'突然的震動，穩住就過','艮為山':'該停就停',
+  '風山漸':'循序漸進，慢慢來','雷澤歸妹':'別操之過急，照規矩來','雷火豐':'正盛，記得留後路','火山旅':'在外奔波，謙和才順',
+  '巽為風':'柔軟溝通，慢慢深入','兌為澤':'愉快交流，別只說好聽話','風水渙':'有點散，要凝聚人心','水澤節':'要有節制、量力而為',
+  '風澤中孚':'以誠信打動人','雷山小過':'小事可以，大事放慢','水火既濟':'事情已成，別鬆懈','火水未濟':'還沒完成，再努力就有機會'
+};
+/* 你可以怎麼做：類別 × 五級，各兩句（健康類不在這裡，走「不論好壞」） */
+const LY_ACT = {
+  '自己的事':{5:['想做的事可以開始排進行程，先做第一步。','順的時候也留一點餘裕，別一次把力氣用完。'],
+    4:['照計畫一步一步來，先把細節列清楚。','每做完一步就停下來看一下，再決定下一步。'],
+    3:['先做小規模的嘗試，看反應再調整。','把「做」和「不做」各自的代價寫下來比一比。'],
+    2:['先別急著定案，把資訊和準備補齊。','這段時間顧好睡眠和作息，體力夠了再出手。'],
+    1:['這件事先放一放，不要硬推。','先處理手邊最基本的事，等狀況穩了再重新評估。']},
+  '事業':{5:['想談的條件、想提的案子，可以主動提出來。','順的時候也把紀錄留好、細節確認清楚。'],
+    4:['照步驟推進，先把手上的工作做完整。','重要的事用文字確認，避免之後認知不同。'],
+    3:['先私下多了解：行情、職缺或主管的想法。','可以先做小幅調整，不急著做大變動。'],
+    2:['先別急著做決定（例如遞辭呈、簽約）。','履歷、作品、證照先準備好，等條件更具體再談。'],
+    1:['先穩住手上的工作，不要衝動做大決定。','把壓力來源寫下來，找信任的人聊聊，再想下一步。']},
+  '財運':{5:['照原本的規劃進行，不因為順就把計畫放大。','該收的款、該談的條件，可以主動跟進。'],
+    4:['照計畫一步一步來，每一筆都留紀錄。','大筆支出先比價、把條件確認清楚。'],
+    3:['先別一次投入太多，多觀察、多比較。','把收入和支出列清楚，看看真正能動用的有多少。'],
+    2:['先保留現金，不急著投入，也先別借錢給人。','把最壞的情況想清楚，能承受再做決定。'],
+    1:['先停一停，不要借錢投入，也不急著把損失補回來。','等心情和資金都穩下來，再重新看。']},
+  '感情':{5:['想說的話、想約的事，可以主動一點。','順的時候也留意對方的步調，不只照自己的節奏。'],
+    4:['慢慢來，多一點相處和聊天的時間。','有在意的事，找個輕鬆的時候好好講。'],
+    3:['先多觀察，看對方的回應再決定下一步。','先照顧好自己的生活，不要全部繞著這件事轉。'],
+    2:['先別急著要答案或做決定。','把自己真正想要的寫下來，等心情穩了再談。'],
+    1:['先停一停，不要在情緒上做重大決定。','把心力放回自己身上：睡眠、朋友、自己的事。']},
+  '考試':{5:['照現在的節奏準備，把考古題再順一遍。','考前顧好睡眠，別臨時加太多新內容。'],
+    4:['把弱的科目或題型再補一輪。','做一次完整的模擬，抓好時間分配。'],
+    3:['先找出最常錯的地方，集中補強。','準備一個備案（下一梯次、其他學校或職缺）。'],
+    2:['這次要多花一點時間準備，計畫排得更紮實。','可以找老師、學長姐或讀書夥伴幫忙看盲點。'],
+    1:['先把基礎打穩，這一次不用給自己太大壓力。','把下一次或其他的路也列出來，心裡比較踏實。']},
+  '家人長輩':{5:['長輩那邊的事可以照計畫進行。','多一點陪伴和問候。'],
+    4:['時間、費用、行程這些細節先確認清楚。','有要商量的事，先把重點整理好再談。'],
+    3:['先問問長輩的想法和狀況，再決定怎麼安排。','可以找其他家人一起分擔、商量。'],
+    2:['先別急，安排上多留一點彈性和時間。','需要準備的資料、物品或安排，先備好。'],
+    1:['先不要勉強，計畫可以延後或調整。','先顧好彼此的作息和心情，之後再看。']},
+  '房屋文書':{5:['房子、合約或申請，可以進入下一步。','條款、費用逐項確認，簽之前再看一次。'],
+    4:['照流程走，每一份文件都留副本。','不確定的條款先問清楚（代書、律師或承辦人）。'],
+    3:['多看、多比較，不急著下訂或送件。','文件先帶回家看，不要當場簽。'],
+    2:['先別急著簽約、付訂金或送件。','把預算、條款和需要的資料再確認一輪。'],
+    1:['這次先不要簽，條件不清楚就先放著。','等資料齊全、心裡有底了再重新看。']},
+  '朋友合夥':{5:['想跟對方談的事，可以主動提。','合作或分工的事，順的時候也寫清楚。'],
+    4:['一步一步來，先從小事配合起。','牽涉到錢和分工的事，用文字確認。'],
+    3:['先多觀察對方的做事方式和回應。','先做小規模的合作或互動試試。'],
+    2:['先別急著投入金錢、簽約或攤牌。','把條件和退路先想清楚。'],
+    1:['先保持一點距離，不要硬綁在一起。','有疑慮的地方先放著，等情緒穩了再談。']},
+  '子女寵物':{5:['這邊的狀況不錯，可以照原本的安排。','多給一點肯定和陪伴。'],
+    4:['照原本的步調，留意小細節。','多聽聽孩子（或下屬）的想法，一起訂下一步。'],
+    3:['先多觀察一陣子，不急著下結論。','有疑問可以問老師、獸醫或相關的人。'],
+    2:['先別給太多壓力，給一點時間。','把要準備的事情先準備好，陪著慢慢來。'],
+    1:['先放慢步調，不要逼得太緊。','需要的話找專業的人（老師、醫師、獸醫）一起看。']}
+};
+/* 第一句：用問題自己的字回答 */
+const LY_HL = {
+  decide:{5:x=>`可以${x}`, 4:x=>`可以${x}，一步一步來`, 3:x=>`可以先準備，${x}還不急著定`, 2:x=>`先別急著${x}`, 1:x=>`這次先不要${x}`},
+  outcome:{5:'傾向順利', 4:'有機會順利，細節要顧好', 3:'有機會，但變數不少', 2:'要再加把勁，時間可能拉長', 1:'這次比較吃力，先想好備案'},
+  outcome感情:{5:'關係傾向順', 4:'有機會，慢慢來', 3:'還在變化，先觀察', 2:'現在還不是時候', 1:'先把心放回自己身上'},
+  outcome考試:{5:'傾向順利過關', 4:'有機會過，細節顧好', 3:'有機會，再穩一點', 2:'還要再加把勁', 1:'這次比較吃力，先想好下一步'},
+  general:{5:'時機不錯，可以往前', 4:'可以按部就班往前', 3:'先跨小步，邊走邊看', 2:'先放慢，補足準備', 1:'先停一停，調整做法'},
+  invest:{5:'你這邊的條件是齊的', 4:'照原本的計畫走', 3:'先觀察，不急著動', 2:'先別急著投入更多', 1:'先停下來，穩住心情'}
+};
+const LY_WHEN_RE = /什麼時候|甚麼時候|何時|多久|哪時|幾時|哪個月|幾月|哪一天|哪天/;
+const LY_DEC_Q_RE = /要不要|該不該|應不應該|適不適合|值不值得|可不可以|是否|適合/;
+const LY_SENS_RE = /分手|離婚|斷絕|絕交|墮胎|拿掉孩子|放棄治療/;   // 這類決定不替人說「可以／不要」
+const LY_OUT_RE = /會不會|能不能|可不可以|有沒有|順不順|順利|成功|考上|錄取|上榜|過關|通過|找得到|找到|回來|走下去|好不好|如何|怎麼樣|嗎|呢/;
+function lyIsInvest(q){ return !!q && (lyIsStock(q) || /投資|理財|報酬率|獲利/.test(q)); }
+function lyActPhrase(q){
+  const re = /(要不要|該不該|應不應該|適不適合|值不值得|可不可以|是否要|是否|適合)([^，。？?！!；;、,]{1,20})/g;
+  let m, last = null; while((m = re.exec(q))) last = m;
+  if(!last) return '';
+  let x = last[2].split(/還是|或是|或者|抑或/)[0];
+  x = x.replace(/(嗎|呢|啊|呀|吧|啦|比較好|好)+$/, '').replace(/^(現在|馬上|立刻|趕快|今年|明年|下個?月|這個?月|月底|年底|這週|下週|週末|最近)/, '').trim();
+  // 「適合我嗎」「可不可以考上」這類不是在問「要不要做」，交給「會不會」的說法
+  if(/^(我|你|他|她|自己|對方)/.test(x) || /考上|錄取|上榜|過關|通過|成功|順利|找到|回來|賺/.test(x)) return '';
+  return (x.length >= 1 && x.length <= 12) ? x : '';
+}
+function lyQType(q){
+  q = String(q||'').trim();
+  if(!q) return {t:'none'};
+  if(lyIsInvest(q)) return {t:'invest'};
+  if(LY_WHEN_RE.test(q)) return {t:'when'};
+  // 「A 還是 B」：照傳統，一卦回答最後問的那一個
+  { const cm = q.replace(/[？?！!。\s]+$/,'').match(/^([^，,；;]{2,})(還是|或是|或者|抑或)([^，,；;]{2,})$/);
+    // 「我還是很想他」的「還是」不是二選一：前面是人稱就不算
+    if(cm && !/(我|你|他|她|們)$/.test(cm[1]) && !LY_DEC_Q_RE.test(q)){
+      const x = cm[3].replace(/(嗎|呢|啊|呀|吧|比較好|好)+$/,'').trim();
+      if(x && x.length <= 12) return {t:'choice', x};
+    } }
+  if(LY_DEC_Q_RE.test(q) && !LY_SENS_RE.test(q)){ const x = lyActPhrase(q); if(x) return {t:'decide', x}; }
+  if(!LY_SENS_RE.test(q) && LY_OUT_RE.test(q)) return {t:'outcome'};
+  return {t:'general'};
+}
+/* 把判讀的每一項整理成白話（分數與 castVerdict 相同，只用來排序與正負號） */
+function lyFactors(a){
+  const F = [], P = (t, s)=> F.push({t, s});
+  if(!a || !a.useElem) return F;
+  const WS = {'旺':1.2,'相':1,'休':-0.3,'平':0,'囚':-0.7,'死':-1};
+  if(!a.yongLine && a.fuShen) P('還沒浮上檯面，時機未到', -1);
+  const m = WS[a.wsMonth]||0, d = WS[a.wsDay]||0;
+  if(a.yuePo){ const saved = a.yMoving || LY_STRONG(a.wsDay); P(saved ? '這個月被沖到，出了這個月才使得上力' : '這個月被沖到，使不上力', saved ? -.8 : -1.6); }
+  else if(m) P(m>0 ? '這個月的大環境有利' : '這個月的大環境不太幫忙', m);
+  if(a.zhiDay) P('今天正是最有力的時候', 1.4);
+  else if(a.riState==='日破') P('今天受到衝擊', -1.2);
+  else if(d) P(d>0 ? '今天的狀況也幫忙' : '今天的狀況不太幫忙', d);
+  const RI = {'暗動':['表面平靜，其實已經在變化', .3], '沖散':['過程容易反覆', -.5], '沖起':['動得更快', .2], '合絆':['暫時被卡住，要等時機鬆開', -.5], '合起':['有人或有事在牽動', .3]};
+  if(RI[a.riState]) P(RI[a.riState][0], RI[a.riState][1]);
+  if(a.inKong){
+    if(a.yMoving) P('雖然還虛著，但已經在動', 0);
+    else if(LY_STRONG(a.wsMonth) || a.zhiDay) P('目前還虛著（還在想、還沒落實）', -.4);
+    else P('目前虛而不實，落空的可能比較大', -1.2);
+  }
+  (a.movingEffects||[]).forEach(e=>{
+    let v = {'生':1.5,'比和':0.5,'剋':-1.5,'洩':-0.5,'耗':-0.3}[e.rel]||0;
+    if(e.po) v *= .4;
+    const weak = e.po ? '不大的' : '';
+    if(e.rel==='生') P(`有一股${weak}助力（${LY_HELP[e.relative]||'外力'}）`, v);
+    else if(e.rel==='剋') P(`有一股${weak}阻力（${LY_BLOCK[e.relative]||'外力'}）`, v);
+    else if(e.rel==='比和') P('有同類的力量幫一點忙', v);
+    else if(e.rel==='洩') P('要付出比預期多', v);
+  });
+  if(a.hua){
+    const H = {'化進神':'越走越有力','化退神':'力量慢慢退','伏吟':'容易反覆、進退兩難','回頭生':'越變越有力',
+      '回頭剋': a.hua.bWeak ? '後續的變化有點不利，但影響有限' : '後續的變化不太有利','化絕':'後繼無力','化墓':'容易卡住、拖延',
+      '化洩':'付出會多於收穫','化入合局':'原本的阻力反而轉成助力'};
+    if(H[a.hua.t]) P(H[a.hua.t], a.hua.s);
+  } else if(a.yMoving) P('本身正在動，近期會有動靜', 0);
+  if(a.sanhe){
+    const r = a.sanhe.rel;
+    if(r==='成用神局' || r.startsWith('成原神局')) P('幾股力量聚在一起幫忙', r==='成用神局' ? 1 : .8);
+    else if(r.startsWith('成忌神局')) P('幾股力量聚在一起擋住', -1.2);
+    else if(r==='成洩氣之局') P('力量被分散', -.4);
+  }
+  return F;
+}
+function lyBecause(F, subj){
+  const uniq = L=> L.filter((t,i)=> L.indexOf(t)===i);   // 兩個動爻講同一件事時只說一次
+  const pos = uniq(F.filter(f=>f.s>0).sort((x,y)=>y.s-x.s).map(f=>f.t)).slice(0,2);
+  const neg = uniq(F.filter(f=>f.s<0).sort((x,y)=>x.s-y.s).map(f=>f.t)).slice(0,2);
+  const neu = F.filter(f=>f.s===0).map(f=>f.t)[0];
+  let t = pos.length && neg.length ? `${pos.join('，')}；但${neg.join('，又')}`
+    : pos.length ? pos.join('，') : neg.length ? neg.join('，又') : '助力和壓力差不多';
+  if(neu) t += `。${neu}`;
+  return `${subj}：${t}。`;
+}
+/* ---------- 時間 ---------- */
+function lyFmtD(ms, yr){ const d = new Date(ms + 8*36e5); return (yr ? d.getUTCFullYear() + ' 年 ' : '') + (d.getUTCMonth()+1) + ' 月 ' + d.getUTCDate() + ' 日'; }
+function lyFmtPart(ms, yr){ const d = new Date(ms + 8*36e5), dd = d.getUTCDate(); return (yr ? '明年 ' : '') + (d.getUTCMonth()+1) + ' 月' + (dd<=10 ? '初' : dd<=20 ? '中' : '底'); }
+/* 用神五行當令的節氣月份，相連的月份合併成一段 */
+function lyElemRanges(ms, elem, n){
+  if(typeof baziJieMs!=='function' || !elem) return [];
+  const y = new Date(ms + 8*36e5).getUTCFullYear(), L = [];
+  for(let yy=y-1; yy<=y+2; yy++) for(let k=0;k<12;k++){ const t = baziJieMs(yy, k); if(t!==null) L.push({t, z:ZHI[(k+1)%12]}); }
+  L.sort((p,q)=> p.t-q.t);
+  const out = [];
+  for(let j=0; j+1<L.length; j++){
+    if(L[j+1].t <= ms || ZHI_ELEM[L[j].z]!==elem) continue;
+    const last = out[out.length-1];
+    if(last && last.next===L[j].t){ last.to = L[j+1].t - 864e5; last.next = L[j+1].t; continue; }
+    if(out.length >= n || (out.length && L[j].t > ms + 365*864e5)) break;   // 第二段只列一年內的
+    out.push({from:L[j].t, to:L[j+1].t - 864e5, next:L[j+1].t, cur:L[j].t<=ms});
+  }
+  return out;
+}
+function lyRangeTxt(r, ms){
+  const y0 = new Date(ms + 8*36e5).getUTCFullYear(), yf = new Date(r.from + 8*36e5).getUTCFullYear(), yt = new Date(r.to + 8*36e5).getUTCFullYear();
+  if(r.cur) return `現在這段（到 ${lyFmtD(r.to, yt!==y0)}）`;
+  return `${lyFmtD(r.from, yf!==y0)}～${lyFmtD(r.to, yt!==yf)}`;
+}
+function lyNum(s){ if(/^\d+$/.test(s)) return +s; const D = {一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10}; if(s.length===2 && s[0]==='十') return 10 + (D[s[1]]||0); return D[s]||0; }
+/* 問題裡問的是哪段時間 */
+function lyAskWindow(q, ms){
+  if(!q) return null;
+  const d = new Date(ms), Y = d.getFullYear(), M = d.getMonth();
+  const S = (y,m,dd)=> new Date(y,m,dd).getTime(), E = (y,m)=> new Date(y,m+1,1).getTime() - 1;
+  const mn = m=> (new Date(Y, m, 1).getMonth()+1) + ' 月';
+  let x;
+  if(/下下個?月/.test(q)) return {lab:`下下個月（${mn(M+2)}）`, from:S(Y,M+2,1), to:E(Y,M+2)};
+  if(/下個?月/.test(q)) return {lab:`下個月（${mn(M+1)}）`, from:S(Y,M+1,1), to:E(Y,M+1)};
+  if(/月底/.test(q)) return {lab:'月底', from:Math.max(ms, S(Y,M,21)), to:E(Y,M)};
+  if(/這個?月|本月/.test(q)) return {lab:'這個月', from:ms, to:E(Y,M)};
+  if((x = q.match(/([一二兩三四五六七八九十\d]{1,2})\s*個月(內|之內|以內)/))){ const n = lyNum(x[1]); if(n) return {lab:`${n} 個月內`, from:ms, to:S(Y,M+n,d.getDate())}; }
+  if(/半年(內|之內|以內)/.test(q)) return {lab:'半年內', from:ms, to:S(Y,M+6,d.getDate())};
+  if(/明年/.test(q)) return {lab:'明年', from:S(Y+1,0,1), to:E(Y+1,11)};
+  if(/年底|年尾/.test(q)) return {lab:'年底', from:Math.max(ms, S(Y,10,1)), to:E(Y,11)};
+  if(/今年|年內/.test(q)) return {lab:'今年', from:ms, to:E(Y,11)};
+  if(/下(週|周|禮拜|星期)/.test(q)){ const f = S(Y, M, d.getDate() + 7 - (d.getDay()+6)%7); return {lab:'下週', from:f, to:f + 7*864e5 - 1}; }
+  if(/這(週|周|禮拜|星期)|本(週|周)|週末|周末/.test(q)) return {lab:/週末|周末/.test(q) ? '這個週末' : '這週', from:ms, to:ms + 7*864e5};
+  if(/最近|近期|短期/.test(q)) return {lab:'最近', from:ms, to:ms + 30*864e5};
+  return null;
+}
+/* 旬空的「出旬」：下一個甲日 */
+function lyXunEnd(a){
+  try{ const base = new Date((a.castMs || Date.now()) + (a.ziHour ? 864e5 : 0)); return base.getTime() + (10 - getDayGanIdx(base)) * 864e5; }catch(e){ return 0; }
+}
+function lyTiming(a, k, q){
+  const out = {txt:'', head:''};
+  if(!a || !a.useElem) return out;
+  const ms = a.castMs || Date.now(), win = lyAskWindow(q, ms), R = lyElemRanges(ms, a.useElem, 2), parts = [];
+  if(k >= 4){ if(win) parts.push(`你問的${win.lab}：時機還不錯，可以照計畫進行。`); }
+  else if(R.length){
+    const rt = (R[0].cur ? '' : ' ') + R.map(r=> lyRangeTxt(r, ms)).join('，或 ');
+    const y0 = new Date(ms + 8*36e5).getUTCFullYear();
+    out.head = R[0].cur ? '' : `${lyFmtPart(R[0].from, new Date(R[0].from + 8*36e5).getUTCFullYear()!==y0)}～${lyFmtPart(R[0].to, false)}`;
+    if(win){
+      const hit = R.some(r=> r.from <= win.to && r.to + 864e5 > win.from), later = R.every(r=> r.from > win.to);
+      parts.push(hit ? `你問的${win.lab}，正好落在比較有轉機的時段：${rt.trim()}。`
+        : later ? `你問的${win.lab}偏早；比較有轉機的是${rt}。` : `比較有轉機的是${rt}，不在你問的${win.lab}裡。`);
+    } else parts.push(`比較有轉機的是${rt}。`);
+  }
+  if(a.inKong && !a.yuePo && (a.yMoving || LY_STRONG(a.wsMonth) || a.zhiDay)){ const xe = lyXunEnd(a); if(xe) parts.push(`短期來看，目前還虛著，${lyFmtD(xe)}之後會比較踏實。`); }
+  if(parts.length) out.txt = parts.join('') + '這是傳統象數推估，非精確預測。';
+  return out;
+}
+function lyHexLine(o, c){
+  if(!o) return '';
+  const P = n=> LY_HEX_PLAIN[n] ? `「${LY_HEX_PLAIN[n]}」` : '';
+  const body = c ? `<b>${o}</b> → <b>${c}</b>：現在是${P(o)}，之後轉向${P(c)}。`
+    : `<b>${o}</b>：${P(o)}。六爻都沒有變，短期內局面不太會有大變化。`;
+  return `<div class="vc-hexl"><span class="vc-hk">卦象</span><p>${body}</p><small>卦象說的是事情的樣子；上面的結論看的是這件事現在有沒有力、時機到了沒。</small></div>`;
+}
+/* ---------- 答案卡 ---------- */
+function lyTopicNow(){ return (typeof castTopicKey==='string' && castTopicKey) || '自己的事'; }
+function lyRenderAnswer(v, origName, chgName){
+  const el = document.getElementById('castVerdict'); if(!el || !v || v.neutral) return;
+  const a = v._a || {}, k = v.lv.k, tk = lyTopicNow(), actK = LY_ACT[tk] ? tk : '自己的事';
+  const q = (typeof questionText==='string' ? questionText : '').trim();
+  const qt = lyQType(q), invest = qt.t==='invest';
+  const tm = invest ? {txt:'', head:''} : lyTiming(a, k, q);
+  let hl;
+  if(qt.t==='decide') hl = LY_HL.decide[k](qt.x);
+  else if(invest) hl = LY_HL.invest[k];
+  else if(qt.t==='when') hl = k>=4 ? '近期就有機會' : tm.head ? `比較可能在${tm.head}` : LY_HL.general[k];
+  else if(qt.t==='outcome') hl = (LY_HL['outcome'+tk] || LY_HL.outcome)[k];
+  else if(qt.t==='choice') hl = `只看「${qt.x}」：${LY_HL.general[k]}`;
+  else hl = LY_HL.general[k];
+  const F = lyFactors(a);
+  const acts = invest ? [LY_STOCK_DESC[k]] : LY_ACT[actK][k];
+  const meter = [1,2,3,4,5].map(i=>`<i class="${i<=k?'on':''} lv${k}"></i>`).join('');
+  const nt = n=> `<p class="vc-note${/^23 時後/.test(n) ? ' bz-pro' : ''}">${escapeHtml(n)}</p>`;
+  const one = (v.notes||[]).filter(n=> /^一卦只答/.test(n)).map(nt).join('');   // 「A 還是 B」的提醒放在第一句下面
+  const notes = (v.notes||[]).filter(n=> !/^一卦只答/.test(n)).map(nt).join('');
+  el.innerHTML = `
+    <div class="vc-q">${q ? '「' + escapeHtml(q) + '」' : '你心中的問題'}<span>${escapeHtml(tk)}</span></div>
+    <div class="vc-ans lv${k}">${escapeHtml(hl)}</div>
+    ${one}
+    <div class="vc-main vc-sm lv${k}"><b class="vc-stamp">${v.lv.label}</b><span class="vc-scale"><em>暫緩</em><span class="vc-meter">${meter}</span><em>推進</em></span></div>
+    <p class="vc-bec">${escapeHtml(lyBecause(F, invest ? '你這邊' : (LY_SUBJ[tk] || '這件事')))}</p>
+    <div class="vc-sub">你可以怎麼做</div>
+    <ul class="vc-do">${acts.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>
+    ${tm.txt ? `<p class="vc-when"><b>時間</b>${escapeHtml(tm.txt)}</p>` : ''}
+    ${invest ? '<p class="vc-note vc-stock">這一卦看的是<b>你自己面對這筆錢的狀態</b>：心態穩不穩、時機是不是你準備好的時機。價格由整個市場決定，卦不預測漲跌；實際買賣請依自己的資金規劃，需要時請教有執照的專業人士。這只是傳統占卜的參考視角，不構成財務建議。</p>' : ''}
+    ${lyHexLine(origName, chgName)}
+    ${notes}
+    <div class="vc-actions"><button type="button" class="pc-btn primary" id="vcAiBtn">問 AI 深入解讀</button><button type="button" class="pc-btn" id="vcAgainBtn">問另一件事</button></div>
+    <button type="button" class="vc-link" id="vcMoreBtn">為什麼這樣說 ›</button>
+    <p class="vc-foot">依六爻傳統判讀整理，僅供參考；實際怎麼做，請依你自己的狀況決定。</p>`;
+  document.getElementById('vcMoreBtn').addEventListener('click', ()=> v2OpenChap('castWhySec'));
+  lyRenderWhy(v, F, tk);
+}
+function lyRenderWhy(v, F, tk){
+  const sec = document.getElementById('castWhySec'), box = document.getElementById('castWhyBlock'); if(!sec || !box) return;
+  sec.classList.remove('hidden');
+  const li = (t, s)=> `<li class="${s>0?'up':s<0?'down':''}">${t}</li>`;
+  box.innerHTML = `<p class="ly-why-intro">三才看的是卦裡代表「${LY_SUBJ[tk] || '這件事'}」的那一爻：這個月、今天有沒有幫它，卦裡有沒有其他力量在幫它或擋它。全部加起來，落在五級中的第 ${v.lv.k} 級「${v.lv.label}」。</p>
+    <ul class="vc-why ly-plain">${F.map(f=> li(escapeHtml(f.t), f.s)).join('') || '<li>卦裡沒有明顯的助力或阻力。</li>'}</ul>
+    <ul class="vc-why bz-pro">${(v.why||[]).map(w=> li(escapeHtml(w.t), w.s)).join('')}</ul>
+    <p class="ly-why-lv">五級由高到低：可以推進、穩步推進、邊走邊看、先蓄力、暫緩調整。<span class="ly-plain">切到「專業」模式，可以看到每一條對應的六爻術語。</span></p>
+    <p class="vc-foot">依六爻「用神旺衰、動變生剋、沖合空破」的傳統判讀（《增刪卜易》《卜筮正宗》通則）整理，僅供參考。</p>`;
+}
+/* 健康、壽命類：沿用原本「不論好壞」的卡片，只換按鈕與類別名稱 */
+function lyNeutralFix(el){
+  const chip = el.querySelector('.vc-q span'); if(chip) chip.textContent = lyTopicNow();
+  const acts = el.querySelector('.vc-actions');
+  if(acts && !acts.querySelector('#vcAgainBtn')) acts.insertAdjacentHTML('beforeend', '<button type="button" class="pc-btn" id="vcAgainBtn">問另一件事</button>');
+  const sec = document.getElementById('castWhySec'); if(sec) sec.classList.add('hidden');
+}
+function lyBindCard(el){
+  const ai = el.querySelector('#vcAiBtn');
+  if(ai){ const n = ai.cloneNode(true); ai.replaceWith(n); n.addEventListener('click', lyAskAI); }
+  const ag = el.querySelector('#vcAgainBtn'); if(ag) ag.addEventListener('click', ()=> document.getElementById('againBtn').click());
+}
+{ const __rcvPlain = renderCastVerdict;
+  renderCastVerdict = function(v, origName, chgName){
+    __rcvPlain(v, origName, chgName);
+    try{
+      const el = document.getElementById('castVerdict');
+      lyAiReset();
+      if(!v){ const s = document.getElementById('castWhySec'); if(s) s.classList.add('hidden'); return; }
+      if(v.neutral) lyNeutralFix(el); else lyRenderAnswer(v, origName, chgName);
+      lyBindCard(el);
+    }catch(e){ setTimeout(()=>{ throw e; }, 0); }   // 出錯時保留原本的卡片，錯誤照樣進錯誤紀錄
+  }; }
+
+/* ---------- AI：有金鑰直接解讀，沒有就一鍵複製 ---------- */
+function lyAiProv(){
+  const s = loadApiSettings(), has = p=> !!(p==='claude' ? s.claudeKey : p==='gemini' ? s.geminiKey : s.chatgptKey);
+  const d = s.defaultProvider || 'claude';
+  return has(d) ? d : (['claude','gemini','chatgpt'].find(has) || null);
+}
+let lyAiBusy = false, lyAiFor = null;
+function lyAiReset(){
+  const box = document.getElementById('castAiBox'); if(box){ box.classList.add('hidden'); box.innerHTML = ''; box.dataset.done = ''; }
+  lyAiFor = null;
+  const sec = document.getElementById('aiSection'); if(!sec) return;
+  let b = document.getElementById('castAiDirectBtn');
+  const prov = lyAiProv();
+  if(prov){
+    if(!b){ sec.querySelector('#copyBtn').insertAdjacentHTML('beforebegin', '<button class="mystic" id="castAiDirectBtn" type="button"></button>'); b = document.getElementById('castAiDirectBtn'); b.addEventListener('click', lyAskAI); }
+    b.textContent = `請 ${AI_PROV_NAME[prov]} 直接解讀`; b.classList.remove('hidden');
+  } else if(b) b.classList.add('hidden');
+  const sub = sec.querySelector('.chap-sub');
+  if(sub) sub.textContent = prov ? `用你設定的 ${AI_PROV_NAME[prov]} 金鑰，直接在這裡解讀` : '複製後貼到 ChatGPT、Gemini 或 Claude';
+}
+async function lyAskAI(){
+  if(typeof lastCastData==='undefined' || !lastCastData) return;
+  const prov = lyAiProv();
+  v2OpenChap('aiSection');
+  if(!prov){ document.getElementById('copyBtn').click(); return; }
+  const box = document.getElementById('castAiBox');
+  if((lyAiFor===lastCastData && box.dataset.done==='1') || lyAiBusy) return;
+  const text = buildAiPrompt(lastCastData);
+  if(sancaiBlocked(text)) return;
+  const forData = lastCastData; lyAiBusy = true; lyAiFor = forData;
+  box.classList.remove('hidden'); box.dataset.done = '';
+  box.innerHTML = `<p class="cast-ai-wait">${AI_PROV_NAME[prov]} 解讀中，大約 10～30 秒……</p>`;
+  try{
+    const r = await callAI(text, prov);
+    saveAiResult({provider:r.provider, model:r.model, text:r.text, role:((document.getElementById('castRoleInput')||{}).value||'').trim(),
+      sourceLabel:`銅錢問卦：${forData.question || '（沒有寫問題）'}`});
+    if(lyAiFor!==forData) return;   // 已經換成下一卦
+    box.innerHTML = `<div class="cast-ai-h">${AI_PROV_NAME[r.provider] || 'AI'} 的解讀<small>已存到「我的 → AI 解讀」</small></div><div class="cast-ai-t">${escapeHtml(r.text)}</div><p class="vc-small">AI 依卦象即時生成，僅供參考。</p>`;
+    box.dataset.done = '1';
+  }catch(err){
+    if(lyAiFor===forData) box.innerHTML = `<p class="cast-ai-err">${escapeHtml(err && err.message || String(err))}</p><p class="vc-small">也可以按下方「複製卦象內容」，貼到 AI 網頁版。</p>`;
+  }finally{ lyAiBusy = false; }
+}
+document.getElementById('againBtn').addEventListener('click', ()=>{ lyAiReset(); const s = document.getElementById('castWhySec'); if(s) s.classList.remove('open'); });
+
+/* ===== 2026-12-09 無障礙：欄位名稱、關閉鍵 =====
+   很多欄位旁的 <label> 沒有用 for 綁定，讀屏軟體（TalkBack）念不出這是什麼欄位；只有「✕」的按鈕會被念成「乘號」。
+   這裡自動補上 aria-label，之後動態產生的欄位也會補。 */
+function a11yFix(root){
+  try{
+    (root || document).querySelectorAll('select, input:not([type=hidden]):not([type=radio]):not([type=checkbox]), textarea').forEach(el=>{
+      if(el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || (el.labels && el.labels.length)) return;
+      const f = el.closest('.field'); const lab = f && f.querySelector('label');
+      let t = (lab && !lab.contains(el)) ? lab.textContent : '';
+      t = (t || el.getAttribute('placeholder') || el.getAttribute('title') || '').replace(/\s+/g, ' ').trim();
+      if(t) el.setAttribute('aria-label', t.slice(0, 40));
+    });
+    (root || document).querySelectorAll('button').forEach(b=>{
+      if(b.getAttribute('aria-label')) return;
+      const t = b.textContent.trim();
+      if(t === '✕' || t === '×' || t === '✖') b.setAttribute('aria-label', '關閉');
+    });
+  }catch(e){}
+}
+a11yFix();
+try{
+  let a11yT = 0;
+  new MutationObserver(()=>{ clearTimeout(a11yT); a11yT = setTimeout(()=> a11yFix(), 400); }).observe(document.body, {childList:true, subtree:true});
+}catch(e){}
+
 /* 網址捷徑：?go=cast 開問卦、?go=today 開今日 */
 window.addEventListener('load', ()=>{ try{
   const go = new URLSearchParams(location.search).get('go');
   if(go){ setTimeout(()=>{ try{ activateTopTab(go==='cast' ? 'renjian' : 'home'); history.replaceState(null, '', location.pathname); }catch(e){} }, 400); }
 }catch(e){} });
 if('serviceWorker' in navigator){
-  window.addEventListener('load', ()=>{
-    navigator.serviceWorker.register('sw.js').catch(()=>{});
-  });
+  /* 等頁面載完再註冊；但網路慢時字型會讓 load 拖很久（4G 實測約 18 秒），最多等 4 秒，免得第一次開就關掉的人沒有離線版 */
+  let swDone = false;
+  const swReg = ()=>{ if(swDone) return; swDone = true; navigator.serviceWorker.register('sw.js').catch(()=>{}); };
+  window.addEventListener('load', swReg);
+  setTimeout(swReg, 4000);
 }
 </script>
 
