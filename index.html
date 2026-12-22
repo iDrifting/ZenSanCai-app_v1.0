@@ -2992,6 +2992,15 @@
     </div>
 
     <div class="help-section">
+      <h3>晚子時（23:00–23:59）算哪一天</h3>
+      <p><b>算當天</b>：日子照出生當天（八字時干用次日起子）。<b>算隔天</b>：23 點就換日。兩派都有人用；影響紫微、八字、秤骨和由命盤算出的內容。切換後會重新載入。</p>
+      <div class="radiorow" id="ziShiRow" style="margin-top:10px;">
+        <label data-m="same"><input type="radio" name="ziShi" value="same"><span>算當天</span></label>
+        <label data-m="next"><input type="radio" name="ziShi" value="next"><span>算隔天</span></label>
+      </div>
+    </div>
+
+    <div class="help-section">
       <h3>API 設定</h3>
       <p>如果想用「🤖 直接請AI分析」功能，需要先貼上你自己的 Claude、Gemini 或 ChatGPT API 金鑰，只存在這支裝置的瀏覽器裡。設定一次之後就不用再管，這裡只是給你需要修改金鑰時使用的入口。</p>
       <button class="mystic" id="apiSettingsOpenBtn" style="width:100%;margin-top:8px;">前往設定 API 金鑰</button>
@@ -3240,7 +3249,7 @@
           <input type="time" id="birthClock" aria-label="出生時間">
           <span id="birthClockHint" class="clock-hint"></span>
         </div>
-        <p style="font-size:12.1px;color:var(--paper-dim);margin:6px 0 0;">晚子時（23:00 後）依命理慣例算隔日，農曆日期會自動往後推一天。台灣出生證明上通常有記載出生時間。</p>
+        <p id="ziShiNote" style="font-size:12.1px;color:var(--paper-dim);margin:6px 0 0;">台灣出生證明上通常有記載出生時間。</p>
         <p id="solarDstHint" class="dst-hint" style="display:none"></p>
       </div>
     </div>
@@ -3517,6 +3526,7 @@
           <span id="baziClockHint" class="clock-hint"></span>
         </div>
         <p style="font-size:12.1px;color:var(--paper-dim);margin:6px 0 0;">八字的月柱以「節氣交接的那一刻」為界，出生在交節當天前後時，幾點幾分會決定月柱。出生在夏令時間期間（臺灣 1945–1979 年間部分年份）請先減 1 小時。</p>
+        <p id="baziZiShiNote" style="font-size:12.1px;color:var(--paper-dim);margin:4px 0 0;"></p>
         <p id="baziDstHint" class="dst-hint" style="display:none"></p>
       </div>
       <div class="field">
@@ -4522,10 +4532,23 @@ function yearGanZhi(lunarYear){
 }
 
 /* ============ 命盤核心計算 ============ */
+/* ============ 晚子時（23:00–23:59 出生）算哪一天（2026-12-22） ============
+   'same'（預設）＝算當天：日子照出生當天；八字日柱用當天、時干照次日日干起子（夜子時）。
+   'next'＝子時換日：23 點起算隔天。兩派都有人用，在「說明・設定」可切換。
+   影響紫微、八字、秤骨（以及合盤、本月運勢等由命盤算出的部分）；問卦、今日頁看的是「現在」，照舊 23 點換日。 */
+function ziShiMode(){ try{ return localStorage.getItem('sancai_zishi_v1') === 'next' ? 'next' : 'same'; }catch(e){ return 'same'; } }
+function ziShiText(){ return ziShiMode()==='next' ? '算隔天' : '算當天'; }
+function syncZiShiUi(){
+  const m = ziShiMode();
+  document.querySelectorAll('#ziShiRow label').forEach(lb=>{ lb.classList.toggle('active', lb.dataset.m===m); lb.querySelector('input').checked = lb.dataset.m===m; });
+  const t = `晚子時（23:00 後）目前<b>${ziShiText()}</b>，可在右上角「說明・設定」改。`;
+  const a = document.getElementById('ziShiNote'); if(a) a.innerHTML = t + '台灣出生證明上通常有記載出生時間。';
+  const b = document.getElementById('baziZiShiNote'); if(b) b.innerHTML = t;
+}
 function calcChart(y,m,d,hourIdx,gender,dayShift){
   dayShift = dayShift || 0;
   let baseDate = new Date(Date.UTC(y,m-1,d));
-  if(dayShift){ baseDate.setUTCDate(baseDate.getUTCDate()+1); }
+  if(dayShift && ziShiMode()==='next'){ baseDate.setUTCDate(baseDate.getUTCDate()+1); }
   const sy=baseDate.getUTCFullYear(), sm=baseDate.getUTCMonth()+1, sd=baseDate.getUTCDate();
   const lunar = solar2lunar(sy,sm,sd);
   const yg = yearGanZhi(lunar.year);
@@ -5666,7 +5689,7 @@ document.getElementById('calcBtn').addEventListener('click', ()=>{
   const hourText = document.getElementById('hourSel').selectedOptions[0].textContent;
   hideCelebNote();
   const myOpts = {birthYear:y, save:!window.__sampleMode, isSample:!!window.__sampleMode, y, m, d,
-    summaryText:`${y}年${m}月${d}日　${hourText}　${gender==='M'?'男':'女'}`};
+    summaryText:`${y}年${m}月${d}日　${hourText}　${gender==='M'?'男':'女'}${dayShift ? '　晚子時' + ziShiText() : ''}`};
   if(!window.__sampleMode) window.__myChart = {c: CURRENT, opts: Object.assign({}, myOpts, {save:false}),
     role: document.getElementById('ziweiRoleInput').value.trim() || '我'};
   showZiweiResult(myOpts);
@@ -6011,6 +6034,23 @@ const CELEB_DATA = [{"k":"i","n":"史蒂夫・賈伯斯","e":"Steve Jobs","c":"�
 const CL_CATS = ['全部','國際名人','古籍命例','政治','企業家','藝人','皇室','科學','藝術','運動'];
 const CL_STARS = ['紫微','天機','太陽','武曲','天同','廉貞','天府','太陰','貪狼','巨門','天相','天梁','七殺','破軍','空宮'];
 let clCat = '全部', clStar = '', clSortMine = false;
+/* 名人庫裡 23 點後出生的（畢卡索、英迪拉・甘地）整理時是算隔天；選「算當天」時改用出生當天的農曆 */
+if(ziShiMode()==='same') CELEB_DATA.forEach(p=>{
+  if(p.k!=='i') return;
+  let changed = false;
+  [['L','tst','td'], ['CL','t','d']].forEach(([key, tk, dk])=>{
+    if(!String(p[tk]).startsWith('23')) return;
+    const [y, mo, dd] = String(p[dk]).split('-').map(Number), L = p[key].slice();
+    if(y>=1900){ const l = solar2lunar(y, mo, dd), yg = yearGanZhi(l.year); L.splice(0, 6, l.year, GAN[yg.ganIdx], ZHI[yg.zhiIdx], l.month, l.day, l.isLeap ? 1 : 0); }
+    else if(L[4] > 1) L[4] -= 1;   // 1900 以前沒有農曆表，往回一天（這一筆不在初一）
+    p[key] = L; changed = true;
+  });
+  if(!changed) return;
+  const c = calcChartLunar(GAN.indexOf(p.L[1]), ZHI.indexOf(p.L[2]), p.L[3], p.L[4], ZHI.indexOf(p.h), p.g||'M', !!p.L[5], p.L[0]);
+  const mains = q=> q.stars.filter(s=>s.type==='main').map(s=>s.name);
+  const own = mains(c.palaces.find(q=>q.isMing)), opp = mains(c.palaces.find(q=>q.idx===(c.mingIdx+6)%12));
+  p.ms = `${ZHI[c.mingIdx]}(${c.mingGanZhiStr}) ${own.length ? own.join('、') : '空宮借' + opp.join('、')}`;
+});
 /* ===== 命盤相似度比對 ===== */
 const __celebChartCache = {};
 function celebChart(i){
@@ -6206,7 +6246,7 @@ function backToMyChart(){
 document.getElementById('clCloseBtn').addEventListener('click', closeCelebLib);
 document.getElementById('celebModal').addEventListener('click', e=>{ if(e.target.id==='celebModal') closeCelebLib(); });
 document.getElementById('clInput').addEventListener('input', renderCelebList);
-/* 只知道幾點幾分：自動換算時辰（23:00 後為晚子時，日期往後推一天） */
+/* 只知道幾點幾分：自動換算時辰（23:00 後為晚子時；算當天或隔天看 ziShiMode） */
 function clockToHourSel(hhmm){
   if(!hhmm) return '';
   const hh = parseInt(hhmm.split(':')[0]);
@@ -8705,7 +8745,8 @@ const BACKUP_KEYS = {
   me: 'sancai_me_v1',
   proMode: 'sancai_pro_v1',
   huaMode: 'sancai_hua_mode',
-  adjust: 'sancai_adjust_v1'
+  adjust: 'sancai_adjust_v1',
+  zishi: 'sancai_zishi_v1'
 };
 const API_KEY_FIELDS = ['claudeKey','geminiKey','chatgptKey'];
 document.getElementById('exportDataBtn').addEventListener('click', async ()=>{
@@ -9416,14 +9457,16 @@ function calcBaziFull(y,m,d,hour,minute,gender){
   const preciseMonthCangGan = getPreciseCangGan(ZHI[monthZhiIdx], daysSinceJie);
 
   let dayY=y,dayM=m,dayD=d;
-  if(hour>=23){ const nd=new Date(y,m-1,d+1); dayY=nd.getFullYear(); dayM=nd.getMonth()+1; dayD=nd.getDate(); }
+  const nextDay = hour>=23 && ziShiMode()==='next';
+  if(nextDay){ const nd=new Date(y,m-1,d+1); dayY=nd.getFullYear(); dayM=nd.getMonth()+1; dayD=nd.getDate(); }
   const base=Date.UTC(1949,9,1);
   const target=Date.UTC(dayY,dayM-1,dayD);
   const diffDays=Math.round((target-base)/86400000);
   const dayGanIdx=((0+diffDays)%10+10)%10, dayZhiIdx=((0+diffDays)%12+12)%12;
 
   const hourZhiIdx = baziGetHourZhiIdx(hour);
-  const ziHourGanIdx = BAZI_DAY_TO_ZI_HOUR_GAN[dayGanIdx];
+  // 晚子時算當天時：日柱用當天，時干仍照「次日日干起子」（夜子時）
+  const ziHourGanIdx = BAZI_DAY_TO_ZI_HOUR_GAN[(hour>=23 && !nextDay) ? (dayGanIdx+1)%10 : dayGanIdx];
   const hourGanIdx = (ziHourGanIdx+hourZhiIdx)%10;
 
   const pillars = {
@@ -9832,7 +9875,7 @@ document.getElementById('baziCalcBtn').addEventListener('click', ()=>{
 
   // 排盤成功後自動收合輸入表單，改顯示精簡摘要
   const baziHourText = document.getElementById('baziHourSel').selectedOptions[0].textContent;
-  document.getElementById('baziInputSummaryText').textContent = bzSummaryText(y,m,d,baziHourText,gender);
+  document.getElementById('baziInputSummaryText').textContent = bzSummaryText(y,m,d,baziHourText,gender) + (+hour===23 ? '　晚子時' + ziShiText() : '');
   document.getElementById('baziInputBody').classList.add('hidden');
   document.getElementById('baziInputSummary').classList.remove('hidden');
   bzAfterCalc();
@@ -9951,6 +9994,15 @@ document.getElementById('baziCrossBtn').addEventListener('click', ()=>{
   statusEl.textContent = '✓ 已加入「我的」頁籤的 AI 綜合解讀清單，可去那邊勾選合併';
 });
 
+
+/* ============ 晚子時算哪一天 ============ */
+document.querySelectorAll('#ziShiRow label').forEach(lb=> lb.addEventListener('click', e=>{
+  e.preventDefault();
+  if(ziShiMode()===lb.dataset.m) return;
+  try{ localStorage.setItem('sancai_zishi_v1', lb.dataset.m); }catch(err){}
+  location.reload();   // 命盤、運勢、名人庫和快取都要重算
+}));
+syncZiShiUi();
 
 /* ============ 四化取干派別切換 ============ */
 function syncHuaModeRow(){
@@ -13242,7 +13294,7 @@ document.addEventListener('click', e=>{
   renderCastVerdict = function(v, origName, chgName){ __rcvLog(v, origName, chgName); try{ if(lyCastOpen){ lyCastOpen = false; lyLogAdd(questionText); } }catch(e){} }; }
 
 /* ===== 長期維運（2026-11-25）：版本號、錯誤紀錄、資料保存、備份提醒 ===== */
-const APP_VERSION = '2026.12.22.4';
+const APP_VERSION = '2026.12.22.5';
 const FEEDBACK_URL = 'https://github.com/iDrifting/ZenSanCai-app_v1.0/issues';
 const ERRLOG_KEY = 'sancai_errlog_v1';
 function errLogAdd(msg, where){
@@ -13344,7 +13396,7 @@ function chengguOf(lunar, hourIdx){
 function chengguOfSolar(dateISO, hourVal){
   const [y,m,d] = String(dateISO).split('-').map(Number);
   const [hi, sh] = String(hourVal||'0-0').split('-').map(Number);
-  const dt = new Date(Date.UTC(y, m-1, d)); if(sh) dt.setUTCDate(dt.getUTCDate()+1);
+  const dt = new Date(Date.UTC(y, m-1, d)); if(sh && ziShiMode()==='next') dt.setUTCDate(dt.getUTCDate()+1);
   const lu = solar2lunar(dt.getUTCFullYear(), dt.getUTCMonth()+1, dt.getUTCDate());
   return chengguOf(lu, hi||0);
 }
