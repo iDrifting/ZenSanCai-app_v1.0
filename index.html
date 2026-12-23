@@ -100,7 +100,7 @@
 
   .gate-kicker{
     text-align:center; font-size:11px; letter-spacing:0.34em;
-    color:var(--brass-bright,#a08356); text-transform:uppercase; margin:0 0 10px;
+    color:var(--brass,#7a6440); text-transform:uppercase; margin:0 0 10px;
     font-family:'Noto Sans TC';
   }
   .disclaimer-box h3, .onboard-box h3{
@@ -362,7 +362,7 @@
   }
   .help-modal-inner .help-kicker{
     text-align:center; font-size:11px; letter-spacing:0.34em;
-    color:var(--brass-bright,#a08356); text-transform:uppercase; margin:0 0 10px;
+    color:var(--brass,#7a6440); text-transform:uppercase; margin:0 0 10px;
     font-family:'Noto Sans TC';
   }
   .help-modal-inner > h2{
@@ -700,7 +700,7 @@
   button.primary:hover{background:var(--vermilion-deep); color:#f2e6cf; filter:none;}
   button.ghost:hover{border-color:var(--gold);color:var(--gold-bright);}
   .presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
-  .presets button{font-size:13.2px;padding:7px 12px;color:var(--gold);border-color:var(--line);}
+  .presets button{font-size:13.2px;padding:7px 12px;color:var(--brass);border-color:var(--line);}
 
   /* summary */
   .summary{
@@ -738,7 +738,7 @@
   .palace.is-ming{box-shadow:0 0 0 1px var(--red-bright) inset;}
   .palace.is-shen::after{
     content:'身';
-    position:absolute;top:3px;right:5px;
+    position:absolute;top:24px;right:4px;   /* 放在宮名那一行，才不蓋到大限歲數 */
     font-size:11px;color:var(--red-bright);
     border:1px solid var(--red-bright);
     border-radius:50%;width:14px;height:14px;
@@ -751,7 +751,7 @@
   }
   .palace .pname{
     font-family:'Noto Serif TC';font-weight:700;font-size:14.3px;
-    color:var(--gold-bright);margin:2px 0 4px;
+    color:var(--brass);margin:2px 0 4px;
   }
   .palace .pname.mingtag{color:var(--red-bright);}
   .palace .stars{flex:1;font-size:12.1px;line-height:1.55;}
@@ -766,12 +766,12 @@
   }
   .mwTag{
     font-size:9px;vertical-align:2px;color:var(--paper-dim);
-    margin-left:1px;font-family:'Noto Serif TC';opacity:0.75;
+    margin-left:1px;font-family:'Noto Serif TC';
   }
-  .mw-廟{color:#a8433a;font-weight:700;opacity:1;}
-  .mw-旺{color:#c9a45c;font-weight:700;opacity:1;}
+  .mw-廟{color:#a8433a;font-weight:700;}
+  .mw-旺{color:#8a6414;font-weight:700;}
   .mw-xian{color:#7d6f58;}
-  .mw-budedi{color:#9a9080;}
+  .mw-budedi{color:#807560;}
   .hua-祿{background:var(--green);color:#0f1420;}
   .hua-權{background:var(--blue);color:#fff;}
   .hua-科{background:var(--purple);color:#fff;}
@@ -808,7 +808,7 @@
     align-items:center;text-align:center;
     gap:6px;
   }
-  .center-info .cname{font-family:'Noto Serif TC';font-size:22px;color:var(--gold-bright);letter-spacing:.1em;}
+  .center-info .cname{font-family:'Noto Serif TC';font-size:22px;color:var(--brass);letter-spacing:.1em;}
   .center-info .csub{font-size:12.1px;color:var(--ink-soft);line-height:1.8;}
 
   /* detail panel */
@@ -1583,6 +1583,7 @@
   .pc-btn{ flex:1 1 auto; padding:10px 14px; border-radius:20px; border:1px solid var(--calm-jade); background:transparent; color:var(--calm-jade);
     font-size:13.5px; font-weight:600; cursor:pointer; font-family:'Noto Sans TC'; white-space:nowrap; }
   .pc-btn.primary{ background:var(--calm-jade); color:#f2ecd9; }
+  button.pc-btn.primary, button.pc-btn.primary:hover{ border-color:var(--calm-jade); background:var(--calm-jade); color:#f2ecd9; }   /* 不套用一般主按鈕的朱紅框與停留色 */
   .pc-btn:active{ opacity:0.75; }
   .pc-foot, .vc-foot{ font-size:11.5px; color:var(--paper-dim); margin:10px 0 0; line-height:1.6; }
 
@@ -1902,7 +1903,7 @@
     box-shadow:0 -10px 30px rgba(32,29,23,.2); transform:translateY(102%); transition:transform .3s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column; }
   #sheetLayer.show{ pointer-events:auto; } #sheetLayer.show .sheet-dim{ opacity:1; } #sheetLayer.show .sheet{ transform:none; }
   .sheet-grab{ width:42px; height:4px; border-radius:2px; background:rgba(32,29,23,.2); margin:9px auto 2px; flex-shrink:0; }
-  .sheet-close{ position:absolute; right:10px; top:8px; width:34px; height:34px; border-radius:50%; border:none; background:rgba(32,29,23,.06); color:var(--ink-soft); font-size:15px; cursor:pointer; z-index:2; }
+  .sheet-close{ position:absolute; right:8px; top:6px; width:40px; height:40px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:50%; border:none; background:rgba(32,29,23,.06); color:var(--ink-soft); font-size:15px; cursor:pointer; z-index:2; }
   .sheet-scroll{ overflow-y:auto; -webkit-overflow-scrolling:touch; padding:6px 18px calc(22px + env(safe-area-inset-bottom,0px)); }
   #sheetBody [data-slot] > section{ display:block !important; margin:0 !important; padding:0 !important; border:none !important; background:transparent !important; }
   #sheetBody [data-slot] > section > h2{ display:none; }
@@ -2191,7 +2192,7 @@
   .bz-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
   .bz-chip{ display:inline-flex; align-items:center; gap:4px; font-size:14px; font-family:'Noto Serif TC'; font-weight:900; color:var(--c); background:var(--b); border:1px solid var(--c); border-radius:16px; padding:2px 10px 2px 3px; }
   .bz-chip i{ font-style:normal; font-family:'Noto Sans TC'; font-size:10.5px; font-weight:700; color:#fff; background:var(--celadon-deep,#4f7068); border-radius:50%; width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; }
-  .bz-chip.r-喜 i{ background:#7fa596; } .bz-chip.r-忌 i{ background:var(--seal,#b5352a); }
+  .bz-chip.r-喜 i{ background:#5d8a7a; } .bz-chip.r-忌 i{ background:var(--seal,#b5352a); }
   .bz-chip small{ font-family:'Noto Sans TC'; font-weight:400; font-size:10.5px; color:var(--ink-soft); }
   .bz-hero-act{ display:flex; gap:8px; margin-top:12px; }
   .bz-hero-act .pc-btn{ flex:1; }
@@ -2268,7 +2269,7 @@
   .bz-yrows{ display:flex; flex-direction:column; gap:6px; border-top:1px dashed var(--line-strong); padding-top:10px; }
   .bz-yr{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
   .bz-yr > b{ font-size:11.5px; color:#fff; border-radius:4px; padding:1px 6px; flex-shrink:0; min-width:3.2em; text-align:center; }
-  .bz-yr.r-用 > b{ background:#4f7068; } .bz-yr.r-喜 > b{ background:#7fa596; } .bz-yr.r-閒 > b{ background:#a59d8c; } .bz-yr.r-忌 > b{ background:var(--seal,#b5352a); }
+  .bz-yr.r-用 > b{ background:#4f7068; } .bz-yr.r-喜 > b{ background:#5d8a7a; } .bz-yr.r-閒 > b{ background:#a59d8c; } .bz-yr.r-忌 > b{ background:var(--seal,#b5352a); }
   .bz-yr span{ font-family:'Noto Serif TC'; font-weight:900; font-size:15px; color:var(--c); background:var(--b); border-radius:8px; padding:1px 8px; }
   .bz-yr span small{ font-family:'Noto Sans TC'; font-weight:400; font-size:10.5px; color:var(--ink-soft); margin-left:4px; }
   .bz-th{ font-size:13px; line-height:1.8; color:var(--ink); background:rgba(79,112,104,.07); border-radius:8px; padding:8px 10px; margin:8px 0 0; }
@@ -2303,7 +2304,7 @@
   .bzd-seg.now i{ opacity:1; height:14px; box-shadow:0 0 0 2px var(--paper,#f3eee2), 0 0 0 3.5px var(--ink); }
   .bzd-seg.now b{ color:var(--seal,#b5352a); }
   .bz-tn{ display:inline-block; font-size:11px; font-weight:700; border-radius:8px; padding:0 7px; margin-left:6px; color:#fff; vertical-align:1px; }
-  .bz-tn.t-good{ background:#4f7068; } .bz-tn.t-mid{ background:#c9a45c; } .bz-tn.t-warn{ background:#b5352a; }
+  .bz-tn.t-good{ background:#4f7068; } .bz-tn.t-mid{ background:#9c7830; } .bz-tn.t-warn{ background:#b5352a; }
   .bzy-list{ display:flex; flex-direction:column; gap:4px; }
   .bzy-row{ display:grid; grid-template-columns:44px 40px 44px 52px 1fr; align-items:center; gap:4px; background:#fbf7ee; border:1px solid var(--line); border-left:4px solid; border-radius:8px; padding:7px 8px; cursor:pointer; font-family:inherit; color:var(--ink); text-align:left; }
   .bzy-row.t-good{ border-left-color:#4f7068; } .bzy-row.t-mid{ border-left-color:#c9a45c; } .bzy-row.t-warn{ border-left-color:#b5352a; }
@@ -2691,7 +2692,7 @@
   .tl-good{fill:#1d8a6c;}
   .tl-ask{fill:none;stroke:#3a2f22;stroke-width:1.5;}
   .tl-t{stroke:#9a8f7a;stroke-width:1;}
-  .tl-m{font-size:9.5px;fill:#6f624d;}
+  .tl-m{font-size:11px;fill:#6f624d;}
   .tl-now{fill:#3a2f22;}
   .tl-key{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11.5px;color:var(--ink-soft);margin-bottom:4px;}
   .tl-key span{white-space:nowrap;}
@@ -2717,6 +2718,94 @@
   .pc-tile small{font-size:11.5px;letter-spacing:.14em;color:var(--brass);}
   .pc-tile b{font-family:'Noto Serif TC';font-size:14px;color:var(--ink);line-height:1.4;}
   .pc-tile > span:last-child{font-size:11px;color:var(--ink-soft);line-height:1.4;}
+  /* 2026-12-23 不知道時辰、時辰交界 */
+  .hg-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;}
+  .hg-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;text-align:left;padding:10px;border:1px solid var(--line-strong);border-radius:12px;background:transparent;cursor:pointer;font-family:'Noto Sans TC';}
+  .hg-card small{font-size:11.5px;color:var(--brass);}
+  .hg-card b{font-family:'Noto Serif TC';font-size:16px;color:var(--ink);}
+  .hg-card span{font-size:12px;line-height:1.5;color:var(--ink-soft);}
+  .hg-pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;text-align:center;}
+  .hg-p{display:flex;flex-direction:column;padding:8px;border:1px solid var(--line);border-radius:10px;}
+  .hg-p small{font-size:11.5px;color:var(--ink-soft);}
+  .hg-p b{font-family:'Noto Serif TC';font-size:24px;line-height:1.35;}
+  .hg-bar{display:grid;grid-template-columns:1.5em 1fr 1.5em;gap:8px;align-items:center;font-size:12.5px;color:var(--ink);margin:3px 0;}
+  .hg-bar i{display:block;height:8px;border-radius:0 4px 4px 0;}
+  .hg-edge{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:rgba(122,100,64,.1);font-size:12.5px;line-height:1.7;color:var(--ink);}
+  .hg-edge button{margin-left:6px;}
+  /* 2026-12-23 地：指南針、身分、做法 */
+  .fs-tools{display:flex;gap:8px;margin:4px 0 8px;}
+  .fs-tools .pc-btn{white-space:normal;line-height:1.4;}
+  .fs-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 10px;}
+  .fs-acts.one{grid-template-columns:1fr;}
+  .fs-act{padding:10px 12px;border:1px solid var(--line-strong);border-radius:12px;font-size:13px;line-height:1.6;color:var(--ink-soft);}
+  .fs-act small{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--brass);}
+  .fs-act b{display:block;font-family:'Noto Serif TC';font-size:15px;color:var(--ink);}
+  .fs-env{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px;text-align:center;}
+  .fs-env div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;color:var(--ink-soft);}
+  .fs-env .zy-ic{margin:0;}
+  .cp{display:block;width:240px;max-width:100%;margin:6px auto;}
+  .cp-ring{fill:#fbf7ee;stroke:#cdbf9f;stroke-width:1.5;}
+  .cp-sec{fill:transparent;stroke:#cdbf9f;stroke-width:1;}
+  .cp-sec.on{fill:#e3e7d9;}
+  .cp-d{font-size:13px;fill:#6f624d;font-family:'Noto Serif TC',serif;}
+  .cp-d.on{fill:#3a2f22;font-weight:900;font-size:15px;}
+  .cp-n{fill:#b5352a;}
+  .cp-mark{fill:#3a2f22;}
+  .cp-read{text-align:center;font-family:'Noto Serif TC';font-size:17px;color:var(--ink);margin:4px 0 10px;min-height:26px;}
+  .rh-row{display:grid;grid-template-columns:3.2em repeat(3,1fr);gap:8px;align-items:center;margin:8px 0;font-size:13.5px;color:var(--ink);}
+  .rh-row .pc-btn{padding:8px 4px;}
+  /* 2026-12-23 人：三問、大事、回頭看 */
+  .ly-three{margin:6px 0 2px;}
+  .ly-three summary{font-size:12.5px;color:var(--ink-soft);cursor:pointer;padding:4px 0;}
+  .ly-three ol{margin:4px 0 6px;padding-left:20px;font-size:13px;line-height:1.8;color:var(--ink);}
+  .vc-big{margin:8px 0 0;padding:6px 10px;border-radius:8px;background:rgba(122,100,64,.1);font-size:13px;color:var(--ink);}
+  .vc-follow{margin-top:8px;}
+  .fu-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+  .fu-due button{flex:1 1 0;min-width:0;padding-left:2px;padding-right:2px;white-space:nowrap;}
+  .fu-chips button.on{background:var(--calm-jade);color:#f2ecd9;border-color:var(--calm-jade);}
+  .hf{margin:0 0 14px;}
+  .hf p{margin:4px 0;font-size:13.5px;line-height:1.7;color:var(--ink);}
+  .hf .q{font-family:'Noto Serif TC';font-size:15.5px;}
+  .hf .a{color:var(--ink-soft);}
+  .fu-item{border-bottom:1px solid var(--line);padding:8px 0;font-size:13px;line-height:1.7;color:var(--ink);}
+  .fu-item small{color:var(--ink-soft);}
+  /* 2026-12-23 一件事，三才看 */
+  .home-tile.sc3{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;text-align:left;}
+  .sc3-seal{display:flex;gap:4px;flex-shrink:0;}
+  .sc3-seal i{font-style:normal;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--celadon-deep,#4f7068);font-family:'Noto Serif TC';font-weight:900;font-size:15px;color:var(--ink);}
+  .sc3-tabs{display:flex;gap:6px;margin:4px 0 12px;}
+  .sc3-tabs button{flex:1 1 0;min-width:0;min-height:40px;padding:4px 2px;white-space:nowrap;}
+  .sc3-tabs button.on{background:var(--calm-jade);color:#f2ecd9;border-color:var(--calm-jade);}
+  .sc3-row{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);}
+  .sc3-row > i{font-style:normal;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(83,108,82,.13);font-family:'Noto Serif TC';font-weight:900;font-size:17px;color:var(--ink);}
+  .sc3-row p{margin:0 0 4px;font-size:13.5px;line-height:1.75;color:var(--ink);}
+  .sc3-row ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.75;color:var(--ink);}
+  .sc3-row .zy-gauge{margin:16px 0 4px;}
+  /* ===== 手指好點、字不斷開（2026-12-23） ===== */
+  /* 文字型的小按鈕：樣子不變，只把可以按到的範圍加大 */
+  .cm-go, button.ghostlink, .preset-del, .ta-chg, button.link, .bz-sha, .obj-mode-btn, .zy-link{position:relative;}
+  .cm-go::after, button.ghostlink::after, .preset-del::after, .ta-chg::after, button.link::after, .bz-sha::after, .obj-mode-btn::after, .zy-link::after{content:'';position:absolute;inset:-10px -6px;}
+  .mm-chip, .people-chips button, .lib-row button, .nine-more button, #hepanToCombine{min-height:36px;}
+  button.vc-link{padding:9px 0;margin-top:4px;}
+  .result-nav button{min-height:38px;}
+  .help-close{width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;}
+  .ht-more summary{margin-top:2px;padding:7px 0;}
+  .zr-more > summary{padding:8px 0;}
+  .bzy-nav{width:40px;height:40px;padding:0;}
+  #baziInputEditBtn, #ziweiInputEditBtn{white-space:nowrap;flex-shrink:0;}
+  .dx-lg{flex-wrap:wrap;gap:4px 12px;}
+  .dx-lg span{white-space:nowrap;}
+  .palace .zhi span, .palace .star{white-space:nowrap;}   /* 干支、星名不拆成兩行 */
+  .fam-av span{max-width:5.5em;}
+  #feedbackBtn, #copyDiagBtn, #leapRow label{white-space:nowrap;}
+  #leapRow{flex-wrap:wrap;}
+  @media (max-width:420px){ .palace .zhi .sui{display:none;} }
+  .center-info .cname, .sh-t, h1, h2, h3{text-wrap:balance;}
+  p, li{text-wrap:pretty;}
+  .adv-note{border-left:3px solid var(--calm-jade);background:rgba(83,108,82,.08);border-radius:0 8px 8px 0;padding:8px 12px;font-size:13.5px;line-height:1.8;color:var(--ink);margin:0 0 14px;}
+  /* 深色模式裡換算後對比不夠的地方，直接指定（這種規則不再換算） */
+  html.sc-dark .radiorow label.active, html.sc-dark .radiorow label.active span{color:#17130d;}
+  html.sc-dark .hua-祿, html.sc-dark .huaTag-ln.huaTag-祿, html.sc-dark .huaTag-ly.huaTag-祿{color:#10150f;}
 </style>
 <script>
 /* ===== 顯示設定（2026-11-25）：字的大小、深色模式 =====
@@ -2755,32 +2844,38 @@
   function hsl2rgb(h, s, l){ if(!s){ var v = Math.round(l*255); return [v,v,v]; }
     function f(p, q, t){ if(t<0) t+=1; if(t>1) t-=1; if(t<1/6) return p+(q-p)*6*t; if(t<1/2) return q; if(t<2/3) return p+(q-p)*(2/3-t)*6; return p; }
     var q = l < .5 ? l*(1+s) : l+s-l*s, p = 2*l-q; return [Math.round(f(p,q,h+1/3)*255), Math.round(f(p,q,h)*255), Math.round(f(p,q,h-1/3)*255)]; }
+  /* 換算結果用 color(srgb …) 寫出：換算只認 # 和 rgb()，寫過的顏色就不會再換一次（不然改一下行內樣式或複製元素，顏色又翻回淺色）。舊瀏覽器不支援時退回 rgba。 */
+  var P3 = !!(window.CSS && CSS.supports && CSS.supports('color', 'color(srgb 0 0 0 / 1)'));
+  function out(r, g, b, a){
+    if(P3) return 'color(srgb ' + (r/255).toFixed(4) + ' ' + (g/255).toFixed(4) + ' ' + (b/255).toFixed(4) + (a < 1 ? ' / ' + (+a.toFixed(3)) : '') + ')';
+    return a < 1 ? 'rgba(' + r + ',' + g + ',' + b + ',' + (+a.toFixed(3)) + ')' : 'rgb(' + r + ',' + g + ',' + b + ')';
+  }
   function darkColor(c, kind){
-    if(kind === 'shadow') return 'rgba(0,0,0,' + Math.min(0.85, c[3]*2.4).toFixed(3) + ')';
+    if(kind === 'shadow') return out(0, 0, 0, Math.min(0.85, c[3]*2.4));
     var hsl = rgb2hsl(c[0], c[1], c[2]), L = hsl[2], S = hsl[1], L2, S2 = S;
-    if(kind === 'bg' && c[3] < 1 && c[3] >= 0.3 && L <= 0.3) return 'rgba(0,0,0,' + Math.min(0.85, c[3]*1.3).toFixed(3) + ')';  /* 半透明深色遮罩維持深色 */
+    if(kind === 'bg' && c[3] < 1 && c[3] >= 0.3 && L <= 0.3) return out(0, 0, 0, Math.min(0.85, c[3]*1.3));  /* 半透明深色遮罩維持深色 */
     if(L >= 0.8){ L2 = 0.105 + (L - 0.8) * 0.42; S2 = S * 0.38; }      /* 紙、卡片：深色，原本越亮的稍微淺一點 */
     else if(L <= 0.25){ L2 = 0.87 - L * 0.4; S2 = S * 0.55; }         /* 墨色文字：轉成米白 */
     else { L2 = 1 - L; S2 = Math.min(1, S * 0.9); }                    /* 中間色：朱紅、銅、青變亮；淺色底的標籤變深 */
     var o = hsl2rgb(hsl[0], S2, L2);
-    return c[3] < 1 ? 'rgba(' + o[0] + ',' + o[1] + ',' + o[2] + ',' + (+c[3].toFixed(3)) + ')' : 'rgb(' + o[0] + ',' + o[1] + ',' + o[2] + ')';
+    return out(o[0], o[1], o[2], c[3]);
   }
   var COLOR_RE = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|\b(?:white|black)\b/g;
   function tx(v, kind){ return v.replace(COLOR_RE, function(m){ var c = parseColor(m); return c ? darkColor(c, kind) : m; }); }
   function kindOf(p){ return /shadow/.test(p) ? 'shadow' : /^background/.test(p) ? 'bg' : ''; }
   var COLOR_PROP = /color|background|border|outline|fill|stroke|shadow|caret|column-rule|text-decoration|^--/;
   var PX_FS = /^\s*-?[\d.]+px\s*$/;
-  function procDecl(st){
+  function procDecl(st, done){
     var props = []; for(var i = 0; i < st.length; i++) props.push(st[i]);
     for(var j = 0; j < props.length; j++){
       var p = props[j], v = st.getPropertyValue(p), pr = st.getPropertyPriority(p), nv = v;
-      if(!v) continue;
+      if(!v || (done && done[p] === v)) continue;   /* 換算過、之後沒改的不再換一次（否則顏色會翻回淺色） */
       if(p === 'font-size' && PX_FS.test(v)) nv = 'calc(' + v.trim() + ' * var(--fs, 1))';
       else if(dark && COLOR_PROP.test(p) && /#|rgb|white|black/i.test(v)) nv = tx(v, kindOf(p));
-      if(nv !== v) st.setProperty(p, nv, pr);
+      if(nv !== v){ st.setProperty(p, nv, pr); if(done) done[p] = st.getPropertyValue(p); }
     }
   }
-  function procRules(rules){ for(var i = 0; i < rules.length; i++){ var r = rules[i]; if(r.cssRules) procRules(r.cssRules); if(r.style) procDecl(r.style); } }
+  function procRules(rules){ for(var i = 0; i < rules.length; i++){ var r = rules[i]; if(r.cssRules) procRules(r.cssRules); if(r.style && !/\.sc-dark/.test(r.selectorText || '')) procDecl(r.style); } }   /* 專為深色寫的規則不再換算 */
 
   var extra = document.createElement('style');
   extra.textContent =
@@ -2795,12 +2890,12 @@
 
   /* ---- 行內樣式與 SVG 顏色屬性 ---- */
   var seen = new WeakMap(), SVG_ATTR = ['fill', 'stroke', 'stop-color', 'flood-color'];
-  function skipSvg(el){ return el.closest && el.closest('mask,filter,clipPath,pattern'); }
+  function skipSvg(el){ return el.closest && el.closest('mask,filter,clipPath,pattern,.hd-moon'); }   /* 月相保留原色：深色底下滿月仍要是亮的 */
   function procEl(el){
     if(!el || el.nodeType !== 1) return;
     var rec = seen.get(el) || {};
     var st = el.getAttribute('style');
-    if(st && rec.style !== st && !skipSvg(el)){ procDecl(el.style); rec.style = el.getAttribute('style'); }
+    if(st && rec.style !== st && !skipSvg(el)){ procDecl(el.style, rec.done || (rec.done = {})); rec.style = el.getAttribute('style'); }
     if(dark && el.namespaceURI === 'http://www.w3.org/2000/svg' && !skipSvg(el)){
       for(var i = 0; i < SVG_ATTR.length; i++){ var a = SVG_ATTR[i], v = el.getAttribute(a);
         if(v && rec[a] !== v && /#|rgb|white|black/i.test(v)){ var nv = tx(v, ''); rec[a] = nv; if(nv !== v) el.setAttribute(a, nv); } }
@@ -2933,22 +3028,26 @@
     <div class="help-section">
       <h3>今日</h3>
       <p>打開 App 的首頁。上面是節氣輪與今天的宜忌。設定「我」之後有「知運・順時」：尺看該進該緩，時間條看每月或每年（點一格看內容），兩張卡是把握和用心的面向；也可以記一件想做的事，時段過了回頭問你。下方家人頭像標出各自的本月運勢。</p>
+      <p>「一件事，三才看」：挑工作、財運、感情、家人或自己，一次看天（今年節奏）、地（環境）、人（可以怎麼做）。</p>
     </div>
 
     <div class="help-section">
       <h3>命盤（紫微斗數 / 八字）</h3>
       <p>排完盤先看「人生九宮」：命宮在中間，事業、財運、感情、健康等八個面向圍繞，標出生年（一生）、大限（這十年）、流年（今年）的祿權科忌落在哪裡；點任一格或命盤上任一宮，下方會滑出白話說明。總論、四大面向、完整大限流年等內容收在「深入閱讀」，點了才展開（設定裡可切換成「專業」模式全部展開）。</p>
       <p>輸入生辰即可排盤。紫微看十二宮格局與大限流年；八字看四柱十神與大運。兩者用同一組生辰輸入，可以互相切換查看，也可以「＋儲存目前為快捷」把常查的人（自己、家人）存起來，下次一鍵載入。</p>
+      <p>不知道出生時辰，點「不知道時辰？比一比」：看 12 個時辰的性格描述挑最像的，或只看八字三柱。</p>
     </div>
 
     <div class="help-section">
       <h3>問卦</h3>
       <p>心中想著問題，用「銅錢問卦」連續擲六次銅錢起卦；或用「小六壬」快速判斷單一問題。六神參考、六十四卦命卦查詢收在「我的・書庫」。問完卦會自動存進「我的」頁籤的 AI 綜合解讀，方便之後整合分析。</p>
+      <p>看完結果可以「記下我打算怎麼做」，時間到了首頁回頭問你。換工作、買房這類大事，卦只當參謀，決定看實際條件。</p>
     </div>
 
     <div class="help-section">
       <h3>風水</h3>
       <p>先點家人身分，再點羅盤上臥房所在的方位，查詢對應卦象解讀；陽宅六十四卦與堪輿學基礎理論收在「我的・書庫」。</p>
+      <p>不確定算哪個身分，點「身分怎麼選？」；臥房方位可以用「指南針量」，站在房子中心量。</p>
     </div>
 
     <div class="help-section">
@@ -2997,6 +3096,16 @@
       <div class="radiorow" id="ziShiRow" style="margin-top:10px;">
         <label data-m="same"><input type="radio" name="ziShi" value="same"><span>算當天</span></label>
         <label data-m="next"><input type="radio" name="ziShi" value="next"><span>算隔天</span></label>
+      </div>
+    </div>
+
+    <div class="help-section">
+      <h3>閏月出生怎麼算</h3>
+      <p>排紫微時閏月算哪個月，各派不同；只影響閏月出生的人。切換後會重新載入。</p>
+      <div class="radiorow" id="leapRow" style="margin-top:10px;">
+        <label data-m="same"><input type="radio" name="leap" value="same"><span>算本月</span></label>
+        <label data-m="half"><input type="radio" name="leap" value="half"><span>分前後半月</span></label>
+        <label data-m="next"><input type="radio" name="leap" value="next"><span>算下月</span></label>
       </div>
     </div>
 
@@ -3178,6 +3287,7 @@
     <div id="homeDate" class="home-date"></div>
     <div id="homeToday" class="home-today"></div>
     <div id="homeBackupTip"></div>
+    <div id="homeFollow"></div>
     <div id="homeMine"></div>
     <details id="homeMonthMore" class="home-more hidden">
       <summary>本月完整分析・12 個月走勢表</summary>
@@ -3249,6 +3359,8 @@
           <input type="time" id="birthClock" aria-label="出生時間">
           <span id="birthClockHint" class="clock-hint"></span>
         </div>
+        <div id="hgEdge"></div>
+        <button type="button" class="ghostlink" id="hgOpenBtn">不知道時辰？比一比</button>
         <p id="ziShiNote" style="font-size:12.1px;color:var(--paper-dim);margin:6px 0 0;">台灣出生證明上通常有記載出生時間。</p>
         <p id="solarDstHint" class="dst-hint" style="display:none"></p>
       </div>
@@ -3427,12 +3539,13 @@
     <p style="font-size:13.8px;color:var(--paper-dim);margin-top:0;">
       傳統相學與紫微斗數可互為印證，用於補足命盤未盡之處，內容依傳統面相學、手相學重新整理撰寫，與紫微排盤本身無直接關聯，僅供有興趣時延伸參考。
     </p>
+    <p class="adv-note">看相看的是傾向，不是判決。一條紋路、一顆痣、左右不太對稱，多半是天生或生活習慣，不必為它焦慮。</p>
     <div class="subsec">
       <h4>面相對照</h4>
       <ul style="font-size:14.3px;line-height:2;color:var(--ink);padding-left:20px;">
         <li>額頭左側（日角）對應父親、右側（月角）對應母親，額角豐潤飽滿，多主祖蔭深厚。</li>
         <li>雙眉分屬手足宮，眉形濃淡疏密可略窺兄弟姊妹緣分之厚薄。</li>
-        <li>眼下臥蠶部位傳統上左右分屬子女，兩眼大小、高低若明顯不對稱，命書上多作特殊身世的參考線索之一。</li>
+        <li>眼下臥蠶部位傳統上左右分屬子女。兩眼大小、高低略有差異很常見，不宜據此推斷身世或家人關係。</li>
         <li>眼尾至髮際區域（奸門）傳統相書視為夫妻宮位，紋路走向與色澤深淺，常被用來觀察婚姻感情的穩定度。</li>
         <li>顴骨與鼻樑的相對比例，相書上有「顴鼻相配」之說，過於失衡者，傳統上認為較易顯得性格孤僻、不易與人親近。</li>
         <li>男命傳統上以鼻相論財帛根基，女命則多以鼻相參看夫緣，鼻樑挺直、鼻頭豐潤者相對受相書看重。</li>
@@ -3525,6 +3638,7 @@
           <input type="time" id="baziClock" aria-label="精確出生時間">
           <span id="baziClockHint" class="clock-hint"></span>
         </div>
+        <div id="bzEdge"></div>
         <p style="font-size:12.1px;color:var(--paper-dim);margin:6px 0 0;">八字的月柱以「節氣交接的那一刻」為界，出生在交節當天前後時，幾點幾分會決定月柱。出生在夏令時間期間（臺灣 1945–1979 年間部分年份）請先減 1 小時。</p>
         <p id="baziZiShiNote" style="font-size:12.1px;color:var(--paper-dim);margin:4px 0 0;"></p>
         <p id="baziDstHint" class="dst-hint" style="display:none"></p>
@@ -3638,6 +3752,10 @@
       <div class="cast-steps"><span class="on">① 想問什麼</span><span>② 擲銅錢</span><span>③ 看結果</span></div>
       <div class="v2-sec-t" style="margin-top:0">你想問什麼？<small>一事一問，寫具體一點</small></div>
       <textarea id="questionInput" placeholder="例：要不要報名這個課程？"></textarea>
+      <details class="ly-three"><summary>問之前三問</summary><ol>
+        <li>這件事自己就能決定嗎？能，就直接決定。</li>
+        <li>想聽實話，還是只想聽好話？想聽好話，找朋友聊更好。</li>
+        <li>不管卦怎麼說，做法會變嗎？不會，就不用問。</li></ol></details>
       <div class="topic-auto" id="topicAuto"></div>
       <div class="topic-gender hidden" id="topicGender"><span>你是</span><button type="button" data-g="M">男生（問女方）</button><button type="button" data-g="F">女生（問男方）</button></div>
       <div class="topic-ys" id="topicYs"></div>
@@ -3891,7 +4009,8 @@
         <div class="v2-sec-t" style="margin-top:0">誰的房間？</div>
         <div class="fs-roles" id="fsRoles"></div>
         <div id="fsWheel"></div>
-        <p class="fs-tip">站在房子中心，用手機指南針看臥房在哪個方位，再點羅盤上對應的格子。虛線框是這位家人的「本位」。</p>
+        <p class="fs-tip">站在房子中心量臥房方位，再點羅盤上的格子。虛線框是這位家人的「本位」。</p>
+        <div class="fs-tools"><button type="button" class="pc-btn" id="fsCompassBtn">用指南針量</button><button type="button" class="pc-btn" id="fsWhoBtn">身分怎麼選？</button></div>
         <div class="fs-hidden">
         <div class="field" style="text-align:left;max-width:340px;margin:0 auto 16px;">
           <label style="text-align:center;color:var(--brass);">家庭身分</label>
@@ -3935,7 +4054,8 @@
       <div class="reading-section">
         <h3>解讀</h3>
         <p id="fsReading"></p>
-        <p class="zw-frame">這是依卦象推演的傾向，幫助你觀察和溝通，不是對這個人的定論。睡得好不好，採光、通風、安靜一樣重要。</p>
+        <p class="zw-frame">這是依卦象推演的傾向，幫助你觀察和溝通，不是對這個人的定論。</p>
+        <div id="fsActions"></div>
       </div>
     </div>
   </div>
@@ -4462,16 +4582,18 @@ function huoLingBase(yearZhiIdx){
   if(haiMaoWei.includes(yearZhiIdx)) return {huo:9, ling:10};
 }
 
-/* ============ 農曆轉換 (1900-2059, 資料來源: 香港天文台/公版曆表) ============ */
+/* ============ 農曆轉換 (1900-2098, 資料來源: 香港天文台/公版曆表) ============ */
 const lunarInfo=[ // 1900–2098。2026-11-11 依 lunardate 校正 1956、1996、2033（閏十一月）三年，並延伸到 2098 年
+// 2026-12-23 依香港天文台逐日比對，修正 1933（閏五月 30 天、六月 29）、1954（十月 29、十一月 30）、1978（七月 30、八月 29）：
+// 這三段的朔日落在午夜前後（例 1933-07-23 00:03、1978-09-03 00:08），舊表判早／晚了一天。
 0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
 0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
 0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
-0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+0x06566,0x0d4a0,0x0ea50,0x16a95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
 0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
-0x06ca0,0x0b550,0x15355,0x04da0,0x0a5d0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
 0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
-0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b5a0,0x195a6,
+0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
 0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
 0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x05ac0,0x0ab60,0x096d5,0x092e0,
 0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
@@ -4559,10 +4681,18 @@ function calcChartLunar(yearGanIdx, yearZhiIdx, lunarMonth, lunarDay, hourIdx, g
   const lunar = {year: lunarYear || null, month: lunarMonth, day: lunarDay, isLeap: !!isLeap};
   return calcChartCore(lunar, yearGanIdx, yearZhiIdx, hourIdx, gender);
 }
+/* 閏月出生用哪個月排紫微（2026-12-23，設定可改）：'same' 算本月（預設）、'half' 前半月算本月後半算下月、'next' 算下月 */
+function leapRule(){ try{ const v = localStorage.getItem('sancai_leap_v1'); return v==='half' || v==='next' ? v : 'same'; }catch(e){ return 'same'; } }
+function effMonth(lunar){
+  if(!lunar.isLeap) return lunar.month;
+  const r = leapRule();
+  return (r==='next' || (r==='half' && lunar.day > 15)) ? lunar.month % 12 + 1 : lunar.month;
+}
 function calcChartCore(lunar, yearGan, yearZhi, hourIdx, gender){
+  const mm = effMonth(lunar);
 
   // 命宮 / 身宮
-  const monthPalace = ((lunar.month+1)%12+12)%12; // 從寅起正月順數到生月
+  const monthPalace = ((mm+1)%12+12)%12; // 從寅起正月順數到生月
   const mingIdx = (((monthPalace - hourIdx)%12)+12)%12;
   const shenIdx = ((monthPalace + hourIdx)%12+12)%12;
 
@@ -4618,8 +4748,8 @@ function calcChartCore(lunar, yearGan, yearZhi, hourIdx, gender){
   const quIdx = (4+hourIdx)%12; // 辰起子時順數
 
   // 左輔 右弼（從生月）
-  const zuoIdx = ((4+(lunar.month-1))%12+12)%12; // 辰起正月順數
-  const youIdx = ((10-(lunar.month-1))%12+12)%12; // 戌起正月逆數
+  const zuoIdx = ((4+(mm-1))%12+12)%12; // 辰起正月順數
+  const youIdx = ((10-(mm-1))%12+12)%12; // 戌起正月逆數
 
   // 地空 地劫（從時辰）
   const dijieIdx = (11+hourIdx)%12; // 亥起子時順數 -> 地劫
@@ -4691,7 +4821,7 @@ function calcChartCore(lunar, yearGan, yearZhi, hourIdx, gender){
   });
 
   return {
-    lunar, yearGan, yearZhi, mingIdx, shenIdx, ju, wuxing, mingGanZhiStr,
+    lunar, effMonth: mm, yearGan, yearZhi, mingIdx, shenIdx, ju, wuxing, mingGanZhiStr,
     ziweiIdx, tianfuIdx, mainStars, palaces, huaList, huaMap,
     isYangMale, daxianForward,
     lucunIdx, qingyangIdx, tuoluoIdx, kuiIdx, yueIdx, tmIdx,
@@ -5649,12 +5779,21 @@ function syncDateFields(prefix){
   const m = document.getElementById(prefix+'Month').value;
   const d = document.getElementById(prefix+'Day').value;
   const hidden = document.getElementById(prefix+'Date');
-  if(y && m && d){
+  if(y && m && d && validYMD(y,m,d)){
     const mm = String(m).padStart(2,'0'), dd = String(d).padStart(2,'0');
     hidden.value = `${y}-${mm}-${dd}`;
   } else {
     hidden.value = '';
   }
+}
+/* 2 月 30 日、13 月這種不存在的日子不排盤（以前會默默算成另一天） */
+function validYMD(y,m,d){
+  y = +y; m = +m; d = +d;
+  return Number.isInteger(y) && Number.isInteger(m) && Number.isInteger(d) && m>=1 && m<=12 && d>=1 && d<=new Date(y, m, 0).getDate();
+}
+function dateMsg(prefix){
+  const filled = ['Year','Month','Day'].every(k=> document.getElementById(prefix+k).value);
+  return filled ? '沒有這一天，請檢查年、月、日' : '請填出生年、月、日';
 }
 function setDateFieldsFromISO(prefix, isoStr){
   if(!isoStr) return;
@@ -5673,7 +5812,7 @@ function setDateFieldsFromISO(prefix, isoStr){
 
 document.getElementById('calcBtn').addEventListener('click', ()=>{
   const dateVal = document.getElementById('solarDate').value;
-  if(!dateVal){ appNotice('請選擇出生日期'); return; }
+  if(!dateVal){ appNotice(dateMsg('solar')); return; }
   const [y,m,d] = dateVal.split('-').map(Number);
   if(!document.getElementById('hourSel').value){
     appNotice('請選擇出生時辰。\n只知道幾點幾分的話，可以直接填在下方「只知道幾點幾分？」，會自動換算成時辰。').then(()=> document.getElementById('hourSel').focus());
@@ -5689,7 +5828,7 @@ document.getElementById('calcBtn').addEventListener('click', ()=>{
   const hourText = document.getElementById('hourSel').selectedOptions[0].textContent;
   hideCelebNote();
   const myOpts = {birthYear:y, save:!window.__sampleMode, isSample:!!window.__sampleMode, y, m, d,
-    summaryText:`${y}年${m}月${d}日　${hourText}　${gender==='M'?'男':'女'}${dayShift ? '　晚子時' + ziShiText() : ''}`};
+    summaryText:`${y}年${m}月${d}日　${hourText}　${gender==='M'?'男':'女'}${dayShift ? '　晚子時' + ziShiText() : ''}${CURRENT.lunar.isLeap ? '　閏月算' + MM_MONTHS[CURRENT.effMonth-1] + '月' : ''}${window.__hourGuess && window.__hourGuess.d===dateVal && window.__hourGuess.v===document.getElementById('hourSel').value ? '　時辰為推測' : ''}`};
   if(!window.__sampleMode) window.__myChart = {c: CURRENT, opts: Object.assign({}, myOpts, {save:false}),
     role: document.getElementById('ziweiRoleInput').value.trim() || '我'};
   showZiweiResult(myOpts);
@@ -6377,7 +6516,7 @@ function renderChart(c){
       return `<span class="star ${cls}" data-star="${s.name}">${s.name}${mwHtml}${huaHtml}</span>`;
     }).join(' ');
     div.innerHTML = `
-      <div class="zhi"><span>${p.gan}${p.zhi}</span><span>${p.daxianStart}-${p.daxianEnd}歲</span></div>
+      <div class="zhi"><span>${p.gan}${p.zhi}</span><span>${p.daxianStart}-${p.daxianEnd}<span class="sui">歲</span></span></div>
       <div class="pname ${p.isMing?'mingtag':''}">${p.name}</div>
       <div class="stars">${starsHtml||'<span style="color:var(--paper-dim)">（空宮）</span>'}</div>
     `;
@@ -6865,7 +7004,7 @@ function calcDouJun(c){
   // 生年斗君：以生年地支所在宮起正月，逆數到出生月宮，再從該宮起子時，順數到出生時辰
   // 本App慣例：off遞增＝逆時針(地支idx遞減)；off遞減＝順時針(地支idx遞增)
   const yearZhiPalace = c.palaces.find(p=>p.idx===c.yearZhi);
-  const monthRefOff = ((yearZhiPalace.off + (c.lunar.month - 1)) % 12 + 12) % 12;
+  const monthRefOff = ((yearZhiPalace.off + ((c.effMonth || c.lunar.month) - 1)) % 12 + 12) % 12;
   const birthDouJunOff = ((monthRefOff - c.hourIdx) % 12 + 12) % 12;
   return birthDouJunOff;
 }
@@ -8746,7 +8885,9 @@ const BACKUP_KEYS = {
   proMode: 'sancai_pro_v1',
   huaMode: 'sancai_hua_mode',
   adjust: 'sancai_adjust_v1',
-  zishi: 'sancai_zishi_v1'
+  zishi: 'sancai_zishi_v1',
+  leap: 'sancai_leap_v1',
+  follow: 'sancai_follow_v1'
 };
 const API_KEY_FIELDS = ['claudeKey','geminiKey','chatgptKey'];
 document.getElementById('exportDataBtn').addEventListener('click', async ()=>{
@@ -8814,7 +8955,7 @@ document.getElementById('importDataFile').addEventListener('change', (e)=>{
         /* 2026-12-09：只收三才自己的資料鍵，清單／物件格式不對的略過（舊版照單全收，壞掉的備份會讓 App 一打開就停擺）；
            備份檔沒有金鑰時，保留這支手機原本的金鑰。 */
         const allowed = Object.values(BACKUP_KEYS);
-        const LISTS = ['ziwei_my_presets_v1','ziwei_history_v1','divination_history_v1','sancai_ai_results_v1','sancai_adjust_v1'];
+        const LISTS = ['ziwei_my_presets_v1','ziwei_history_v1','divination_history_v1','sancai_ai_results_v1','sancai_adjust_v1','sancai_follow_v1'];
         const OBJS = ['sancai_api_settings_v1','sancai_me_v1'];
         let skipped = 0, failed = 0;
         Object.entries(backup.data).forEach(([key, value])=>{
@@ -9859,7 +10000,7 @@ ${buildBaziPromptBlock(bz)}
 let CURRENT_BAZI = null;
 document.getElementById('baziCalcBtn').addEventListener('click', ()=>{
   const dateVal = document.getElementById('baziDate').value;
-  if(!dateVal){ appNotice('請選擇出生日期'); return; }
+  if(!dateVal){ appNotice(dateMsg('bazi')); return; }
   const [y,m,d] = dateVal.split('-').map(Number);
   const hour = parseInt(document.getElementById('baziHourSel').value);
   const gender = document.querySelector('#baziGenderRow input:checked').value;
@@ -10075,6 +10216,8 @@ const V2_IC = {
   '自身':'<circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.2-4 3.8-6 7-6s5.8 2 7 6"/>',
   '書':'<path d="M5 4.5h10.5L19 8v11.5H5z"/><path d="M8 11h8M8 14.5h6"/>',
   '時':'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+  '羅盤':'<circle cx="12" cy="12" r="8.5"/><path d="M15.4 8.6l-2 4.8-4.8 2 2-4.8z"/>',
+  '三才':'<circle cx="12" cy="6.4" r="3"/><circle cx="6.4" cy="16.4" r="3"/><circle cx="17.6" cy="16.4" r="3"/>',
   '月':'<path d="M15.5 4.5a8 8 0 1 0 4 12.5 6.5 6.5 0 0 1-4-12.5z"/>',
   'AI':'<rect x="4.5" y="6" width="15" height="12" rx="3"/><path d="M9 11.5h.01M15 11.5h.01"/><path d="M9.5 15c1.4.9 3.6.9 5 0"/><path d="M12 3.5V6"/>'
 };
@@ -10444,7 +10587,7 @@ function v2Moon(day){
     <circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(32,29,23,.10)"/>${lit?`<path d="${lit}" fill="url(#v2moon)" style="filter:drop-shadow(0 0 6px rgba(201,164,92,.45))"/>`:''}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(138,114,72,.35)"/></svg>`;
 }
 function v2MonthLevel(t){ return t.luStack ? 'good' : t.jiStack ? 'warn' : 'mid'; }
-const V2_LV = {good:{t:'順勢', c:'#4f7068', h:44, f:.85}, mid:{t:'平穩', c:'#c9a45c', h:28, f:.55}, warn:{t:'宜留意', c:'#b5352a', h:18, f:.3}};
+const V2_LV = {good:{t:'順勢', c:'#4f7068', h:44, f:.85}, mid:{t:'平穩', c:'#8f6a1f', h:28, f:.55}, warn:{t:'宜留意', c:'#b5352a', h:18, f:.3}};
 function v2MonthSheet(t, k){
   const lv = V2_LV[v2MonthLevel(t)];
   const head = `<div class="sh-hd"><div class="sh-ic">${v2Ic('月','')}</div><div><div class="sh-k">${t.lyear} 年・${GAN[t.gIdx]}${ZHI[t.zIdx]}年</div><div class="sh-t">農曆${t.short}${k===0?'（本月）':''}</div></div></div>`;
@@ -11085,7 +11228,7 @@ jumpToBookEntry = function(starName){
          《神峰通考》、倪海廈《天紀》；出處見各段說明。
    ===================================================================== */
 const BZ_WX = ['木','火','土','金','水'];
-const BZ_C  = {木:'#4f7a52',火:'#b0503a',土:'#9a7436',金:'#6f737c',水:'#3d6683'};
+const BZ_C  = {木:'#4f7a52',火:'#b0503a',土:'#865f22',金:'#6f737c',水:'#3d6683'};
 const BZ_BG = {木:'#e3ece0',火:'#f6e2db',土:'#f1e6d1',金:'#e8e8eb',水:'#dde7ef'};
 const BZ_ZWX = {子:'水',丑:'土',寅:'木',卯:'木',辰:'土',巳:'火',午:'火',未:'土',申:'金',酉:'金',戌:'土',亥:'水'};
 function bzGW(g){ return BZ_WX[Math.floor(GAN.indexOf(g)/2)]; }
@@ -11245,7 +11388,7 @@ function bzAnalyze(bz){
   A.pillarTone = k => k==='day' ? tone(null, P.day.zhi) : tone(P[k].gan, P[k].zhi);
   return A;
 }
-const BZ_TONE = {good:{t:'喜', w:'順勢', c:'#4f7068'}, mid:{t:'平', w:'平穩', c:'#c9a45c'}, warn:{t:'忌', w:'宜留意', c:'#b5352a'}};
+const BZ_TONE = {good:{t:'喜', w:'順勢', c:'#4f7068'}, mid:{t:'平', w:'平穩', c:'#8f6a1f'}, warn:{t:'忌', w:'宜留意', c:'#b5352a'}};
 
 /* ---------- 原局干支關係 ---------- */
 function bzNatalRel(P){
@@ -13294,7 +13437,7 @@ document.addEventListener('click', e=>{
   renderCastVerdict = function(v, origName, chgName){ __rcvLog(v, origName, chgName); try{ if(lyCastOpen){ lyCastOpen = false; lyLogAdd(questionText); } }catch(e){} }; }
 
 /* ===== 長期維運（2026-11-25）：版本號、錯誤紀錄、資料保存、備份提醒 ===== */
-const APP_VERSION = '2026.12.22.6';
+const APP_VERSION = '2026.12.23';
 const FEEDBACK_URL = 'https://github.com/iDrifting/ZenSanCai-app_v1.0/issues';
 const ERRLOG_KEY = 'sancai_errlog_v1';
 function errLogAdd(msg, where){
@@ -13870,6 +14013,7 @@ function lyTiming(a, k, q){
   if(parts.length) out.txt = parts.join('') + '這是傳統象數推估，非精確預測。';
   return out;
 }
+const LY_BIG = /買房|賣房|購屋|房貸|貸款|換工作|離職|辭職|轉職|創業|結婚|離婚|合夥|移民/;
 /* 「為什麼」畫成左右長條：右邊是助力、左邊是阻力，長度是判讀裡用的份量 */
 function lyForceChart(F){
   const L = F.filter((f,i)=> F.findIndex(g=>g.t===f.t)===i);
@@ -13893,11 +14037,11 @@ function lyTimeBar(a, k, q){
   let ticks = '';
   const m = new Date(d0.getFullYear(), d0.getMonth()+1, 1);
   while(m.getTime() < s1){ const x = X(m.getTime()); ticks += `<line class="tl-t" x1="${x}" x2="${x}" y1="20" y2="34"/>`;
-    if(x < W-12) ticks += `<text class="tl-m" x="${x+2}" y="45">${m.getMonth()+1}${m.getMonth()===0 ? '月' : ''}</text>`; m.setMonth(m.getMonth()+1); }
+    if(x < W-12) ticks += `<text class="tl-m" x="${x+2}" y="47">${m.getMonth()+1}${m.getMonth()===0 ? '月' : ''}</text>`; m.setMonth(m.getMonth()+1); }
   const good = R.map(r=>`<rect class="tl-good" x="${X(r.from)}" y="23" width="${Math.max(4, X(r.to+864e5)-X(r.from))}" height="9" rx="4"/>`).join('')
     + (k>=4 && win ? `<rect class="tl-good" x="${X(win.from)}" y="23" width="${Math.max(4, X(win.to)-X(win.from))}" height="9" rx="4"/>` : '');
   const ask = win ? `<rect class="tl-ask" x="${X(win.from)}" y="18" width="${Math.max(6, X(win.to)-X(win.from))}" height="19" rx="4"/>` : '';
-  return `<svg class="tl" viewBox="0 0 320 48" role="img" aria-label="時間軸：今天起一年，綠色是較有轉機的時段"><rect class="tl-base" x="0" y="25" width="320" height="5" rx="2.5"/>${ticks}${good}${ask}<path class="tl-now" d="M${X(ms)} 16 l-4.5 -7 h9 z"/></svg>
+  return `<svg class="tl" viewBox="0 0 320 50" role="img" aria-label="時間軸：今天起一年，綠色是較有轉機的時段"><rect class="tl-base" x="0" y="25" width="320" height="5" rx="2.5"/>${ticks}${good}${ask}<path class="tl-now" d="M${X(ms)} 16 l-4.5 -7 h9 z"/></svg>
     <div class="tl-key">${good ? '<span><i class="g"></i>較有轉機</span>' : ''}${win ? '<span><i class="a"></i>你問的時間</span>' : ''}<span>▼ 今天</span></div>`;
 }
 function hexGlyph(vals, moving){   // vals[0] 是初爻（最下面）
@@ -13946,6 +14090,8 @@ function lyRenderAnswer(v, origName, chgName){
     <p class="vc-bec">${escapeHtml(lyBecause(F, invest ? '你這邊' : (LY_SUBJ[tk] || '這件事')))}</p>
     <div class="vc-sub">你可以怎麼做</div>
     <ul class="vc-do">${acts.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>
+    ${!invest && LY_BIG.test(q) ? '<p class="vc-big">這是大事：卦只當參謀，決定看實際條件。</p>' : ''}
+    <div class="vc-follow" id="vcFollow"></div>
     ${tm.txt ? `<div class="vc-when"><b>時間</b>${invest ? '' : lyTimeBar(a, k, q)}<p>${escapeHtml(tm.txt)}</p></div>` : ''}
     ${invest ? '<p class="vc-note vc-stock">這一卦看的是<b>你自己面對這筆錢的狀態</b>：心態穩不穩、時機是不是你準備好的時機。價格由整個市場決定，卦不預測漲跌；實際買賣請依自己的資金規劃，需要時請教有執照的專業人士。這只是傳統占卜的參考視角，不構成財務建議。</p>' : ''}
     ${lyHexLine(origName, chgName)}
@@ -13954,6 +14100,7 @@ function lyRenderAnswer(v, origName, chgName){
     <button type="button" class="vc-link" id="vcMoreBtn">為什麼這樣說 ›</button>
     <p class="vc-foot">依六爻傳統判讀整理，僅供參考；實際怎麼做，請依你自己的狀況決定。</p>`;
   document.getElementById('vcMoreBtn').addEventListener('click', ()=> v2OpenChap('castWhySec'));
+  if(typeof fuInit==='function') fuInit(q, v.lv.label);
   lyRenderWhy(v, F, tk);
 }
 function lyRenderWhy(v, F, tk){
@@ -14225,6 +14372,271 @@ zyRender();
   const i = full.indexOf('<ol class="bj-list">');
   return `<div class="v2-sec-t" style="margin:14px 0 4px;font-size:14.5px">本・夾・對・合</div>${map}<div class="zr-chips">${chips}</div><details class="zr-more"><summary>逐條說明</summary>${full.slice(i)}</details>`;
 }; }
+
+/* ============ 不知道出生時辰、時辰交界（2026-12-23） ============
+   把同一天各時辰的命盤性格並排讓人比對，或只看八字三柱；只是參考，不替人定時辰。 */
+const HG_RANGE = ['00–01','01–03','03–05','05–07','07–09','09–11','11–13','13–15','15–17','17–19','19–21','21–23'];
+function hgList(){
+  const L = HG_RANGE.map((r,i)=>({v:`${i}-0`, r: i===0 && ziShiMode()==='same' ? '00–01、23–24' : r, n: ZHI[i]+'時'}));
+  if(ziShiMode()==='next') L.push({v:'0-1', r:'23–24', n:'晚子時'});
+  return L;
+}
+function hgCard(y, m, d, g, it){
+  const [h, sh] = it.v.split('-').map(Number), c = calcChart(y, m, d, h, g, sh), P = personaOf(c);
+  const mains = c.palaces.find(p=>p.isMing).stars.filter(x=>x.type==='main').map(x=>x.name);
+  return `<button type="button" class="hg-card" data-v="${it.v}"><small>${it.n}　${it.r}</small><b>${mains.length ? mains.join('・') : '命宮空宮'}</b><span>${P ? P.kws.slice(0,3).join('・') : ''}</span></button>`;
+}
+/* 只用年、月、日三柱：日主、三柱、五行個數；交節當天月柱要看時間，照實說 */
+function hgThreeHtml(y, m, d, g){
+  const bz = calcBaziFull(y, m, d, 12, 0, g), early = calcBaziFull(y, m, d, 0, 30, g), late = calcBaziFull(y, m, d, 22, 30, g);
+  const P = bz.pillars, elOfZhi = z=> bzGW(BAZI_CANG_GAN[z][0][0]);
+  const cells = [['年',P.year],['月',P.month],['日',P.day]].map(([n,p])=>`<div class="hg-p"><small>${n}柱</small><b style="color:${BZ_C[bzGW(p.gan)]}">${p.gan}</b><b style="color:${BZ_C[elOfZhi(p.zhi)]}">${p.zhi}</b></div>`).join('');
+  const count = {木:0,火:0,土:0,金:0,水:0};
+  [P.year, P.month, P.day].forEach(p=>{ count[bzGW(p.gan)]++; count[elOfZhi(p.zhi)]++; });
+  const bars = Object.entries(count).map(([e,n])=>`<div class="hg-bar"><span>${e}</span><span><i style="width:${n/6*100}%;background:${BZ_C[e]}"></i></span><span>${n}</span></div>`).join('');
+  const jie = early.pillars.month.gan+early.pillars.month.zhi !== late.pillars.month.gan+late.pillars.month.zhi;
+  const dm = BZ_DM[P.day.gan];
+  return `<div class="hg-pillars">${cells}</div><p class="sh-p"><b>日主 ${P.day.gan}・${dm.img}</b></p><p class="sh-p">${dm.p}</p>${bars}
+    <p class="sh-p" style="color:var(--ink-soft);font-size:12.5px">${jie ? '出生這天剛好交節，月柱要看幾點才能確定。' : ''}缺時柱，只能看基本盤；強弱、大運要有時辰才準。</p>`;
+}
+function hgOpen(only){
+  const d = document.getElementById('solarDate').value, g = (document.querySelector('#genderRow input:checked')||{}).value || 'M';
+  if(!d){ appNotice(dateMsg('solar')); return; }
+  const [y, m, dd] = d.split('-').map(Number);
+  if(y<1900 || y>2059){ appNotice('本工具農曆換算範圍為西元1900–2059年'); return; }
+  const list = only ? hgList().filter(x=> only.includes(x.v)) : hgList();
+  openSheet({head:`<div class="sh-hd"><div class="sh-ic">${v2Ic('時','')}</div><div><div class="sh-k">出生時辰</div><div class="sh-t">比一比</div></div></div>`,
+    html:`<p class="sh-p">看哪一個比較像你（或他）。這只是參考：同一天不同時辰差很多，最好找出生證明或問家人。</p>
+      <div class="hg-grid">${list.map(it=>hgCard(y, m, dd, g, it)).join('')}</div>
+      ${only ? '' : '<button type="button" class="pc-btn" id="hgBazi">完全沒頭緒：只看八字三柱</button><div id="hgBaziOut"></div>'}`});
+  const body = document.getElementById('sheetBody');
+  body.querySelectorAll('.hg-card').forEach(b=> b.addEventListener('click', ()=>{
+    closeSheet();
+    document.getElementById('hourSel').value = b.dataset.v;
+    document.getElementById('birthClock').value = ''; document.getElementById('birthClockHint').textContent = '';
+    document.getElementById('hgEdge').innerHTML = '';
+    window.__hourGuess = {d, v:b.dataset.v};
+    document.getElementById('calcBtn').click();
+  }));
+  const bz = document.getElementById('hgBazi');
+  if(bz) bz.addEventListener('click', ()=>{ const out = document.getElementById('hgBaziOut'); out.innerHTML = hgThreeHtml(y, m, dd, g); bz.style.display = 'none'; out.scrollIntoView({behavior:'smooth', block:'nearest'}); });
+}
+/* 時辰交界：單數整點換時辰；差 20 分鐘內就提醒（各地真太陽時也可能差十幾分鐘） */
+function hgEdgeInfo(hhmm){
+  if(!hhmm) return null;
+  const [h, mi] = hhmm.split(':').map(Number), t = h*60 + mi;
+  let best = null;
+  for(let e=60; e<=23*60; e+=120){ const dist = Math.abs(t-e); if(!best || dist<best.dist) best = {e, dist}; }
+  if(!best || best.dist>20) return null;
+  const f = x=> `${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`;
+  const before = clockToHourSel(f(best.e-1)), after = clockToHourSel(f(best.e));
+  const other = t >= best.e ? before : after;
+  const name = v=> (hgList().find(x=>x.v===v) || hgList().find(x=>x.v.split('-')[0]===v.split('-')[0]) || {n:''}).n;
+  return {dist:best.dist, pair:[before, after], other, name:name(other)};
+}
+function hgEdgeShow(boxId, hhmm, withButton){
+  const box = document.getElementById(boxId); if(!box) return;
+  const e = hgEdgeInfo(hhmm);
+  if(!e){ box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="hg-edge">離時辰交界只有 ${e.dist} 分鐘，另一邊是${e.name}。各地真太陽時可能差十幾分鐘，建議兩個都看看。${withButton ? '<button type="button" class="pc-btn" data-edge>比一比</button>' : ''}</div>`;
+  const b = box.querySelector('[data-edge]');
+  if(b) b.addEventListener('click', ()=> hgOpen(e.pair));
+}
+document.getElementById('hgOpenBtn').addEventListener('click', ()=> hgOpen());
+document.getElementById('birthClock').addEventListener('change', e=> hgEdgeShow('hgEdge', e.target.value, true));
+document.getElementById('hourSel').addEventListener('change', ()=>{ document.getElementById('hgEdge').innerHTML = ''; window.__hourGuess = null; });
+{ const bc = document.getElementById('baziClock'); if(bc) bc.addEventListener('change', e=> hgEdgeShow('bzEdge', e.target.value, false)); }
+/* 閏月算法 */
+{ const m = leapRule();
+  document.querySelectorAll('#leapRow label').forEach(lb=>{ lb.classList.toggle('active', lb.dataset.m===m); lb.querySelector('input').checked = lb.dataset.m===m;
+    lb.addEventListener('click', e=>{ e.preventDefault(); if(leapRule()===lb.dataset.m) return; try{ localStorage.setItem('sancai_leap_v1', lb.dataset.m); }catch(err){} location.reload(); }); }); }
+
+/* ============ 地：身分怎麼選、手機指南針、結果附做法（2026-12-23） ============ */
+const FS_ENV = [['採光','<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'],
+  ['通風','<path d="M3 9h11a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/><path d="M3 19h7"/>'],
+  ['安靜','<path d="M15.5 4.5a8 8 0 1 0 4 12.5 6.5 6.5 0 0 1-4-12.5z"/>'],
+  ['床頭靠牆','<path d="M4 4v16M4 14h16v6M4 11h7a3 3 0 0 1 3 3"/><circle cx="8" cy="9" r="1.6"/>']];
+const fsEnvIc = d=> `<span class="zy-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span>`;
+function fsActionsRender(){
+  const box = document.getElementById('fsActions'); if(!box) return;
+  const idn = document.getElementById('fsIdentity').value, pos = document.getElementById('fsPosition').value, home = fsHomeOf(idn);
+  const acts = pos===home
+    ? `<div class="fs-acts one"><div class="fs-act"><small>做法</small><b>房間就在本位</b>維持整潔，把睡覺環境顧好。</div></div>`
+    : `<div class="fs-acts"><div class="fs-act"><small>能換房間</small><b>${home}</b>換到本位；先看家人作息和空間合不合適。</div><div class="fs-act"><small>不能換</small><b>顧好睡眠</b>睡得好，比方位重要。</div></div>`;
+  box.innerHTML = acts + `<div class="fs-env">${FS_ENV.map(([n,d])=>`<div>${fsEnvIc(d)}${n}</div>`).join('')}</div>`;
+}
+document.getElementById('fsQueryBtn').addEventListener('click', fsActionsRender);
+function fsPickRole(r){
+  document.getElementById('fsIdentity').value = r; renderFsRoles(); renderFsWheel(); if(fsPicked) fsRunQuery();
+}
+function fsWhoOpen(){
+  const row = (label, list)=> `<div class="rh-row"><b>${label}</b>${list.map(([t,r])=> t ? `<button type="button" class="pc-btn" data-role="${r}">${t}</button>` : '<span></span>').join('')}</div>`;
+  openSheet({head:`<div class="sh-hd"><div class="sh-ic">${v2Ic('家宅','')}</div><div><div class="sh-k">風水</div><div class="sh-t">身分怎麼選</div></div></div>`,
+    html:`<p class="sh-p">照性別和排行選：</p>${row('長輩', [['爸爸','父'],['媽媽','母'],['','']])}${row('兒子', [['老大','長子'],['中間','次子'],['老么','少男']])}${row('女兒', [['老大','長女'],['中間','次女'],['老么','少女']])}
+      <p class="sh-p" style="color:var(--ink-soft);font-size:12.5px">一個人住或只有夫妻：男生選爸爸、女生選媽媽。只有一個孩子算老大；超過三個，中間的都算中間。</p>`});
+  document.querySelectorAll('#sheetBody [data-role]').forEach(b=> b.addEventListener('click', ()=>{ closeSheet(); fsPickRole(b.dataset.role); }));
+}
+/* 手機指南針：Android 用 deviceorientationabsolute、iPhone 用 webkitCompassHeading；讀不到就說明 */
+const CP_DIRS = ['正北','東北','正東','東南','正南','西南','正西','西北'];
+let cpListener = null, cpHeading = null;
+function cpFrom(e){
+  if(typeof e.webkitCompassHeading === 'number') return e.webkitCompassHeading;
+  if((e.type==='deviceorientationabsolute' || e.absolute) && e.alpha!==null && e.alpha!==undefined) return (360 - e.alpha) % 360;
+  return null;
+}
+function cpSvg(){
+  const C = 120, pt = (a, r)=> [C + r*Math.sin(a*Math.PI/180), C - r*Math.cos(a*Math.PI/180)].map(v=>v.toFixed(1));
+  const secs = CP_DIRS.map((d,i)=>{ const a = i*45, [x1,y1] = pt(a-22.5, 46), [x2,y2] = pt(a-22.5, 108), [x3,y3] = pt(a+22.5, 108), [x4,y4] = pt(a+22.5, 46), [tx,ty] = pt(a, 80);
+    return `<path class="cp-sec" data-d="${d}" d="M${x1} ${y1} L${x2} ${y2} A108 108 0 0 1 ${x3} ${y3} L${x4} ${y4} A46 46 0 0 0 ${x1} ${y1}Z"/><text class="cp-d" data-t="${d}" x="${tx}" y="${(parseFloat(ty)+5).toFixed(1)}" text-anchor="middle">${d.replace('正','')}</text>`; }).join('');
+  return `<svg class="cp" viewBox="0 0 240 240" role="img" aria-label="指南針"><circle class="cp-ring" cx="120" cy="120" r="110"/><g id="cpDial">${secs}<path class="cp-n" d="M120 14 l-6 12 h12 z"/></g><path class="cp-mark" d="M120 2 l-7 12 h14 z"/></svg>`;
+}
+function cpUpdate(h){
+  cpHeading = h;
+  const dial = document.getElementById('cpDial'); if(!dial) return;
+  dial.setAttribute('transform', `rotate(${(-h).toFixed(1)} 120 120)`);
+  const i = Math.round(h/45) % 8, dir = CP_DIRS[i], off = Math.abs(((h - i*45 + 540) % 360) - 180);
+  document.querySelectorAll('.cp-sec, .cp-d').forEach(el=> el.classList.toggle('on', (el.dataset.d || el.dataset.t) === dir));
+  document.getElementById('cpRead').textContent = `${dir}・${Math.round(h)}°${off > 15 ? '（靠近交界，多量一次）' : ''}`;
+  const use = document.getElementById('cpUse'); use.disabled = false; use.dataset.dir = dir;
+}
+function cpStop(){ if(cpListener){ window.removeEventListener('deviceorientationabsolute', cpListener); window.removeEventListener('deviceorientation', cpListener); cpListener = null; } }
+function cpOpen(){
+  cpStop(); cpHeading = null;
+  openSheet({head:`<div class="sh-hd"><div class="sh-ic">${v2Ic('羅盤','')}</div><div><div class="sh-k">風水</div><div class="sh-t">指南針</div></div></div>`,
+    html:`<p class="sh-p">站在房子中心，手機平放，頂端指向臥房。</p>${cpSvg()}<p class="cp-read" id="cpRead">讀取方向中…</p><div class="sh-actions"><button type="button" class="pc-btn primary" id="cpUse" disabled>就是這個方位</button></div>
+      <p class="sh-p" style="color:var(--ink-soft);font-size:12.5px">靠近鐵窗、冰箱或磁鐵時方向會偏。</p>`, onClose: cpStop});
+  const fail = ()=>{ const r = document.getElementById('cpRead'); if(r && cpHeading===null) r.textContent = '這支手機讀不到方向，請改用內建指南針。'; };
+  const listen = ()=>{ cpListener = e=>{ const h = cpFrom(e); if(h!==null) cpUpdate(h); }; window.addEventListener('deviceorientationabsolute', cpListener); window.addEventListener('deviceorientation', cpListener); };
+  const D = window.DeviceOrientationEvent;
+  listen();   // Android 直接就會送方向；iPhone 另外要按一次「允許」
+  if(D && typeof D.requestPermission === 'function') D.requestPermission().catch(()=>{});
+  setTimeout(fail, 3000);
+  document.getElementById('cpUse').addEventListener('click', e=>{
+    const dir = e.currentTarget.dataset.dir; if(!dir) return;
+    closeSheet(); cpStop();
+    fsPicked = dir; document.getElementById('fsPosition').value = dir; renderFsWheel(); fsRunQuery();
+  });
+}
+document.getElementById('fsCompassBtn').addEventListener('click', cpOpen);
+document.getElementById('fsWhoBtn').addEventListener('click', fsWhoOpen);
+
+/* ============ 人：問完記下打算怎麼做，到期回頭看（2026-12-23） ============
+   只存在手機（sancai_follow_v1），會進備份，不進 AI 提詞。 */
+const FU_KEY = 'sancai_follow_v1';
+const FU_WHEN = [['一週後', 7], ['一個月後', 30], ['三個月後', 90]];
+const FU_OUT = {good:'比預期好', same:'差不多', bad:'比預期差'};
+function fuLoad(){ return lsArr(FU_KEY, r=> typeof r.q==='string' && typeof r.act==='string' && typeof r.due==='number'); }
+function fuSave(list){ lsSaveList(FU_KEY, list.slice(0, 200), 10); }
+function fuDate(ms){ const d = new Date(ms); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`; }
+function fuInit(q, level){
+  const box = document.getElementById('vcFollow'); if(!box || !q) return;
+  box.innerHTML = '<button type="button" class="zy-add" id="fuOpen">＋ 記下我打算怎麼做，到時回頭看</button>';
+  box.querySelector('#fuOpen').addEventListener('click', ()=>{
+    let days = 30;
+    try{ const w = lyAskWindow(q, Date.now()); if(w){ const n = (w.to - Date.now()) / 864e5; days = n <= 10 ? 7 : n > 60 ? 90 : 30; } }catch(e){}
+    box.innerHTML = `<div class="field" style="margin:0"><label for="fuAct">我打算怎麼做</label><div class="zy-row"><input id="fuAct" type="text" maxlength="80" autocomplete="off" placeholder="例：先備好履歷"><button type="button" class="pc-btn" id="fuSaveBtn">記下</button></div></div>
+      <div class="fu-chips fu-due">${FU_WHEN.map(([t,n])=>`<button type="button" class="mm-chip${n===days?' on':''}" data-d="${n}">${t}</button>`).join('')}</div><p class="zy-note" id="fuStatus">到時首頁會問你結果。只存在這支手機。</p>`;
+    box.querySelectorAll('[data-d]').forEach(b=> b.addEventListener('click', ()=>{ days = +b.dataset.d; box.querySelectorAll('[data-d]').forEach(x=> x.classList.toggle('on', x===b)); }));
+    box.querySelector('#fuSaveBtn').addEventListener('click', ()=>{
+      const act = box.querySelector('#fuAct').value.trim();
+      if(!act){ box.querySelector('#fuStatus').textContent = '先寫一句打算怎麼做。'; return; }
+      const care = sancaiLocalCare(act);
+      if(care){ care==='dv' ? sancaiDvCare('note') : sancaiCare(care); return; }
+      const due = Date.now() + days*864e5;
+      const list = fuLoad(); list.unshift({q, level, act, at:Date.now(), due}); fuSave(list);
+      box.innerHTML = `<p class="zy-note">已記下。${fuDate(due)} 之後，首頁會問你結果。</p>`;
+    });
+    box.querySelector('#fuAct').focus({preventScroll:true});
+  });
+}
+function fuListOpen(){
+  const list = fuLoad();
+  openSheet({head:`<div class="sh-hd"><div class="sh-ic">${v2Ic('辭','')}</div><div><div class="sh-k">問卦</div><div class="sh-t">回頭看</div></div></div>`,
+    html: list.length ? list.slice(0, 50).map(r=>`<div class="fu-item"><b>${escapeHtml(r.q)}</b><br>打算：${escapeHtml(r.act)}<br><small>${fuDate(r.at)} 問・當時「${escapeHtml(r.level||'')}」・${r.out ? '結果' + FU_OUT[r.out] : fuDate(r.due) + ' 回頭看'}</small></div>`).join('') : '<p class="sh-p">還沒有紀錄。</p>'});
+}
+function fuHomeRender(){
+  const el = document.getElementById('homeFollow'); if(!el) return;
+  const list = fuLoad(), i = list.findIndex(r=> !r.out && r.due <= Date.now());
+  if(i < 0){ el.innerHTML = ''; return; }
+  const r = list[i];
+  el.innerHTML = `<div class="v2-card hf"><p style="font-size:11.5px;color:var(--brass);letter-spacing:.14em">回頭看</p><p class="q">「${escapeHtml(r.q)}」</p><p class="a">${fuDate(r.at)} 你打算：${escapeHtml(r.act)}</p><p>結果如何？</p>
+    <div class="fu-chips">${Object.entries(FU_OUT).map(([k,t])=>`<button type="button" class="mm-chip" data-out="${k}">${t}</button>`).join('')}<button type="button" class="mm-chip" data-later>還沒有結果</button></div>
+    <button type="button" class="zy-link" data-all>看全部 ›</button></div>`;
+  const update = fn=>{ const all = fuLoad(), x = all.find(y=> y.at===r.at && y.q===r.q); if(x){ fn(x); fuSave(all); } fuHomeRender(); };
+  el.querySelectorAll('[data-out]').forEach(b=> b.addEventListener('click', ()=> update(x=> x.out = b.dataset.out)));
+  el.querySelector('[data-later]').addEventListener('click', ()=> update(x=> x.due = Date.now() + 7*864e5));
+  el.querySelector('[data-all]').addEventListener('click', fuListOpen);
+}
+{ const __fuHome = renderHome; renderHome = function(){ __fuHome.apply(this, arguments); fuHomeRender(); }; }
+fuHomeRender();
+
+/* ============ 一件事，三才看（2026-12-23） ============
+   天：今年的節奏（八字流年）＋紫微大限、流年的祿忌有沒有落到這件事的宮；地：住處做得到的一件事；
+   人：兩個行動（沿用問卦的建議，依節奏取級），可以接著問一卦、或記下打算怎麼做。不另算新分數。 */
+const SC3 = {
+  '工作':{pals:['官祿宮'], act:'事業', env:'工作的位子背後有靠、看得到門口。'},
+  '財運':{pals:['財帛宮','田宅宮'], act:'財運', env:'帳單和合約固定收一處，每個月看一次。'},
+  '感情':{pals:['夫妻宮'], act:'感情', env:'留一個兩人都不看手機的角落。'},
+  '家人':{pals:['父母宮','子女宮','兄弟宮'], act:'家人長輩', env:'找一個全家坐得下、看得到彼此的地方。'},
+  '自己':{pals:['命宮','福德宮'], act:'自己的事', env:'睡覺的地方採光通風、夜裡安靜。'}
+};
+let sc3Tab = '自己';
+function sc3Heaven(me, t){
+  const D = zyData(me), c = D.c, cur = D.y, names = SC3[t].pals;
+  const gz = mmYearGZ(D.lu.year), ln = flowYearHua(c, gz.gIdx, gz.zIdx).list;
+  const lines = [];
+  const hit = (list, when)=>{ [[0,'祿','有機會'],[3,'忌','要費心']].forEach(([k,tag,word])=>{ const p = mmFindPal(c, list[k]); if(p && names.includes(p.name)) lines.push(`${when}化${tag}落在${p.name.replace('宮','')}：${word}`); }); };
+  hit(ln, `今年`);
+  const age = new Date().getFullYear() - parseInt(me.date) + 1, dx = c.palaces.find(p=> age>=p.daxianStart && age<=p.daxianEnd);
+  if(dx){ const fly = sihuaFlyFromGan(c, GAN.indexOf(dx.gan)); hit([fly['祿'].star, '', '', fly['忌'].star], '這十年'); }
+  const gauge = cur.st ? `<div class="zy-gauge" role="img" aria-label="今年節奏：${V2_LV[cur.st].t}">${['warn','mid','good'].map(k=>`<span class="${k===cur.st?'on':''}"><i class="st-${k}"></i><em>${V2_LV[k].t}</em></span>`).join('')}</div>` : '';
+  return {st:cur.st, html:`${gauge}<p>${cur.st ? ZY_CAP[cur.st] : ''}</p><p>${lines.length ? lines.join('；') + '。' : '今年和這十年的祿、忌沒有直接落在這一面。'}</p>`};
+}
+function sc3Render(){
+  const out = document.getElementById('sc3Out'); if(!out) return;
+  const me = loadMe(), t = sc3Tab, S = SC3[t];
+  let heaven = null;
+  try{ if(me) heaven = sc3Heaven(me, t); }catch(e){}
+  const lv = heaven && heaven.st ? {good:4, mid:3, warn:2}[heaven.st] : 3;
+  const acts = LY_ACT[S.act][lv];
+  out.innerHTML = `
+    <div class="sc3-row"><i>天</i><div>${heaven ? heaven.html : '<p>先在首頁設定「我」，這裡才看得到你的節奏。</p>'}</div></div>
+    <div class="sc3-row"><i>地</i><div><p>${S.env}</p></div></div>
+    <div class="sc3-row"><i>人</i><div><ul>${acts.map(a=>`<li>${escapeHtml(a)}</li>`).join('')}</ul></div></div>
+    <div class="sh-actions"><button type="button" class="pc-btn primary" id="sc3Cast">就這件事問一卦</button><button type="button" class="pc-btn" id="sc3Note">記下打算</button></div>
+    <div id="sc3NoteBox"></div>`;
+  out.querySelector('#sc3Cast').addEventListener('click', ()=>{
+    closeSheet(); activateTopTab('renjian');
+    setTimeout(()=>{ const q = document.getElementById('questionInput'); if(!q) return; const tile = TOPIC_TILES.find(x=>x.k===S.act); if(tile) q.placeholder = tile.ph; q.scrollIntoView({block:'center'}); q.focus({preventScroll:true}); }, 200);
+  });
+  out.querySelector('#sc3Note').addEventListener('click', ()=>{
+    const box = out.querySelector('#sc3NoteBox');
+    box.innerHTML = `<div class="field" style="margin:10px 0 0"><label for="sc3Act">關於${t}，我打算做的一件事</label><div class="zy-row"><input id="sc3Act" type="text" maxlength="80" autocomplete="off"><button type="button" class="pc-btn" id="sc3Save">記下</button></div></div><p class="zy-note" id="sc3Status">一個月後首頁會問你結果。</p>`;
+    box.querySelector('#sc3Save').addEventListener('click', ()=>{
+      const act = box.querySelector('#sc3Act').value.trim();
+      if(!act){ box.querySelector('#sc3Status').textContent = '先寫一句打算怎麼做。'; return; }
+      const care = sancaiLocalCare(act);
+      if(care){ care==='dv' ? sancaiDvCare('note') : sancaiCare(care); return; }
+      const list = fuLoad(); list.unshift({q:`${t}（三才看）`, level:'', act, at:Date.now(), due:Date.now() + 30*864e5}); fuSave(list);
+      box.innerHTML = `<p class="zy-note">已記下，${fuDate(Date.now() + 30*864e5)} 之後首頁會問你結果。</p>`;
+    });
+  });
+}
+function sc3Open(){
+  openSheet({head:`<div class="sh-hd"><div class="sh-ic">${v2Ic('三才','')}</div><div><div class="sh-k">天時・地利・人和</div><div class="sh-t">一件事，三才看</div></div></div>`,
+    html:`<div class="sc3-tabs">${Object.keys(SC3).map(k=>`<button type="button" class="mm-chip${k===sc3Tab?' on':''}" data-t="${k}">${k}</button>`).join('')}</div><div id="sc3Out"></div>`});
+  document.querySelectorAll('.sc3-tabs [data-t]').forEach(b=> b.addEventListener('click', ()=>{ sc3Tab = b.dataset.t; document.querySelectorAll('.sc3-tabs [data-t]').forEach(x=>x.classList.toggle('on', x===b)); sc3Render(); }));
+  sc3Render();
+}
+function sc3Tile(){
+  const box = document.getElementById('homeTiles'); if(!box || box.querySelector('.sc3')) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'home-tile sc3';
+  b.innerHTML = '<span class="sc3-seal" aria-hidden="true"><i>天</i><i>地</i><i>人</i></span><span><b>一件事，三才看</b><br><small>工作・財運・感情・家人・自己</small></span>';
+  b.addEventListener('click', sc3Open);
+  box.prepend(b);
+}
+{ const __sc3Home = renderHome; renderHome = function(){ __sc3Home.apply(this, arguments); sc3Tile(); }; }
+sc3Tile();
 
 /* 網址捷徑：?go=cast 開問卦、?go=today 開今日 */
 window.addEventListener('load', ()=>{ try{
